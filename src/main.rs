@@ -145,21 +145,55 @@ impl App {
     }
     fn set_compact(&mut self, compact: bool) {
         self.commit(); self.compact = compact; self.refresh();
+        if !compact { self.mini.set_chime_active(false); }
         if let Some(ui) = self.ui.upgrade() {
             if compact {
                 native::configure_chrome(self.mini.window(), true);
                 if !self.mini_positioned {
-                    native::place_mini(self.mini.window(), ui.window()); self.mini_positioned = true;
+                    native::place_mini(self.mini.window(), ui.window());
+                    self.mini_positioned = true;
                 }
-                let _ = self.mini.show(); let _ = ui.hide();
-                apply_native_theme(&self.mini, None);
+                let _ = self.mini.show();
+                native::apply_mini_layered(self.mini.window());
+                let _ = ui.hide();
             } else {
                 native::show(ui.window()); let _ = self.mini.hide();
             }
         }
     }
+    fn toggle_mini_pause(&mut self) {
+        if self.engine.mini_uses_stopwatch() {
+            self.engine.stopwatch_action("toggle");
+        } else {
+            let mini_timer_id = self.engine.focus_timer()
+                .or_else(|| if self.engine.doc.settings.single_focus { None } else {
+                    self.engine.doc.countdowns.iter().rev().find(|timer| !timer.finished && !timer.paused)
+                        .or_else(|| self.engine.doc.countdowns.iter().rev().find(|timer| !timer.finished))
+                })
+                .map(|t| t.id.clone());
+            if let Some(id) = mini_timer_id {
+                let is_finished = self.engine.doc.countdowns.iter().find(|t| t.id == id).is_some_and(|t| t.finished);
+                if is_finished {
+                    self.engine.timer_action(&id, "reset");
+                } else {
+                    self.engine.timer_action(&id, "toggle");
+                }
+            } else {
+                let _ = self.engine.start(
+                    self.engine.doc.settings.focus_duration_seconds,
+                    "",
+                    self.engine.doc.settings.default_sound,
+                );
+            }
+        }
+        self.commit();
+        self.refresh();
+    }
     fn show_current_window(&self) {
-        if self.compact { native::show(self.mini.window()); }
+        if self.compact {
+            native::show(self.mini.window());
+            native::apply_mini_layered(self.mini.window());
+        }
         else if let Some(ui) = self.ui.upgrade() { native::show(ui.window()); }
         self.apply_theme();
     }
@@ -303,11 +337,13 @@ impl App {
         let mini_stopwatch = self.engine.mini_uses_stopwatch();
         self.mini.set_is_stopwatch(mini_stopwatch);
         if mini_stopwatch {
+            self.mini.set_is_paused(!self.engine.doc.stopwatch.running);
             self.mini.set_focus_time(clock_duration(stopwatch_ms, false).into());
             self.mini.set_focus_label(i18n::t("正计时").into()); self.mini.set_finish_label("".into());
             self.mini.set_focus_status(i18n::t(if self.engine.doc.stopwatch.running { "进行中" } else if stopwatch_ms > 0 { "已暂停" } else { "尚未开始" }).into());
             self.mini.set_progress(0.);
         } else if let Some(timer) = mini_timer {
+            self.mini.set_is_paused(timer.paused);
             let remaining = self.engine.remaining(timer);
             self.mini.set_focus_time(clock_duration(remaining, true).into());
             self.mini.set_finish_label(if !timer.finished && !timer.paused { finish_label(&self.engine, timer).into() } else { "".into() });
@@ -315,6 +351,7 @@ impl App {
             self.mini.set_focus_status(i18n::t(if timer.finished { "已完成" } else if timer.paused { "已暂停" } else { "进行中" }).into());
             self.mini.set_progress((1. - remaining as f64 / timer.original_ms.max(1) as f64).clamp(0., 1.) as f32);
         } else {
+            self.mini.set_is_paused(true);
             self.mini.set_focus_time(clock_duration(self.engine.doc.settings.focus_duration_seconds * 1000, true).into());
             self.mini.set_focus_label(i18n::t("专注计时").into()); self.mini.set_finish_label("".into());
             self.mini.set_focus_status(i18n::t("尚未开始").into()); self.mini.set_progress(0.);
@@ -458,6 +495,7 @@ impl App {
         self.alerts.clear(); self.player.stop(); self.sound_owner = None;
     }
     fn close_clock_alert(&mut self) {
+        self.mini.set_chime_active(false);
         if let Some(alert) = self.clock_alert.take() {
             if self.sound_owner.as_deref() == Some(alert.token.as_str()) { self.player.stop(); self.sound_owner = None; }
             if let Some(ui) = &self.alert_ui { let _ = ui.hide(); }
@@ -585,7 +623,7 @@ fn present_clock_alert(controller: &Controller) {
         }
         if state.alert.is_some() || !state.alerts.is_empty() || state.pending_clock.is_none() { return; }
     }
-    let Some(ui) = ensure_alert_window(controller) else { return; };
+    let is_compact = controller.borrow().compact;
     let alert = {
         let mut state = controller.borrow_mut();
         // The shared window shows one reminder at a time; the tick loop retries.
@@ -594,6 +632,23 @@ fn present_clock_alert(controller: &Controller) {
         state.pending_clock_deadline = None;
         state.close_clock_alert(); alert
     };
+    if is_compact {
+        {
+            let mut state = controller.borrow_mut();
+            state.mini.set_chime_active(true);
+            state.mini.set_chime_title(i18n::t(&alert.title).into());
+            state.mini.set_chime_time(alert.label.clone().into());
+            state.clock_alert = Some(alert);
+        }
+        let weak = Rc::downgrade(controller);
+        slint::Timer::single_shot(Duration::from_secs(8), move || {
+            if let Some(app) = weak.upgrade() {
+                app.borrow_mut().close_clock_alert();
+            }
+        });
+        return;
+    }
+    let Some(ui) = ensure_alert_window(controller) else { return; };
     {
         let app = controller.borrow();
         ui.global::<Theme>().set_dark(app.engine.doc.settings.theme == 0);
@@ -1024,7 +1079,7 @@ fn bind(controller: &Controller, ui: &MainWindow) {
         // before the OS call. Dragging is handled entirely by WindowMoveArea.
         if let Some(app) = weak.upgrade() {
             match verb.as_str() {
-                "compact" => app.borrow_mut().set_compact(true),
+                "compact" | "minimize" => app.borrow_mut().set_compact(true),
                 "close" => app.borrow_mut().hide_current_window(),
                 action => if let Some(ui) = main_weak.upgrade() { native::caption_action(ui.window(), action); },
             }
@@ -1032,9 +1087,48 @@ fn bind(controller: &Controller, ui: &MainWindow) {
     });
     let weak = Rc::downgrade(controller);
     let mini_weak = controller.borrow().mini.as_weak();
+    let click_state = Rc::new(RefCell::new(Option::<(Instant, slint::Timer)>::None));
     controller.borrow().mini.on_caption_action(move |verb| {
         if let Some(app) = weak.upgrade() {
             match verb.as_str() {
+                "click" => {
+                    let is_chime = app.borrow().mini.get_chime_active();
+                    if is_chime {
+                        let is_double_click = if let Some((instant, timer)) = click_state.borrow_mut().take() {
+                            timer.stop();
+                            instant.elapsed() < Duration::from_millis(320)
+                        } else {
+                            false
+                        };
+                        app.borrow_mut().close_clock_alert();
+                        if is_double_click {
+                            app.borrow_mut().set_compact(false);
+                        }
+                        return;
+                    }
+
+                    let is_double_click = if let Some((instant, timer)) = click_state.borrow_mut().take() {
+                        timer.stop();
+                        instant.elapsed() < Duration::from_millis(320)
+                    } else {
+                        false
+                    };
+
+                    if is_double_click {
+                        app.borrow_mut().set_compact(false);
+                    } else {
+                        let weak_timer = Rc::downgrade(&app);
+                        let state_clone = Rc::clone(&click_state);
+                        let timer = slint::Timer::default();
+                        timer.start(slint::TimerMode::SingleShot, Duration::from_millis(280), move || {
+                            let _ = state_clone.borrow_mut().take();
+                            if let Some(app_ref) = weak_timer.upgrade() {
+                                app_ref.borrow_mut().toggle_mini_pause();
+                            }
+                        });
+                        *click_state.borrow_mut() = Some((Instant::now(), timer));
+                    }
+                }
                 "restore" => app.borrow_mut().set_compact(false),
                 "close" => app.borrow_mut().hide_current_window(),
                 action => if let Some(ui) = mini_weak.upgrade() { native::caption_action(ui.window(), action); },

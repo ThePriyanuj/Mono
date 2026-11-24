@@ -912,9 +912,9 @@ export component MainWindow inherits Window {
 
 export component MiniWindow inherits Window {
     title: "Timoa"; no-frame: true; always-on-top: true;
-    preferred-width: 280px; preferred-height: root.upcoming-count > 0 ? 148px : 116px;
-    min-width: 248px; min-height: root.upcoming-count > 0 ? 148px : 116px;
-    background: Theme.card; default-font-family: Typography.body-family;
+    preferred-width: 180px; preferred-height: 52px;
+    min-width: 150px; min-height: 40px;
+    background: #010101; default-font-family: Typography.body-family;
     icon: @image-url("../assets/logo.svg");
     in property<string> focus-time: "00:25:00";
     in property<string> focus-label;
@@ -922,40 +922,93 @@ export component MiniWindow inherits Window {
     in property<string> focus-status;
     in property<float> progress;
     in property<bool> is-stopwatch;
+    in property<bool> is-paused: false;
     in property<int> upcoming-count;
     in property<string> upcoming-text;
+    in property<bool> chime-active: false;
+    in property<string> chime-title: "半点报时";
+    in property<string> chime-time: "18:30";
     callback caption-action(string);
-    // The native DWM frame is the only rounded edge. A second painted radius
-    // creates mismatched dark wedges and jagged double borders at the corners.
-    Rectangle { background: Theme.card;
-        property<length> body-height: root.height - (root.upcoming-count > 0 ? 76px : 44px);
-        property<length> digits-size: min(54px, min(max(28px, self.body-height - 29px), max(28px, (root.width - 84px) / 5.75)));
-        property<length> digits-height: self.digits-size + 7px;
-        property<length> time-y: 30px + max(0px, (self.body-height - self.digits-height - 18px) / 2);
-        WindowMoveArea { }
-        HorizontalLayout { x: parent.width - 80px; y: 4px; width: 64px; height: 28px; spacing: 0px;
-            CaptionButton { kind: "restore"; label: @tr("返回完整窗口"); width: 32px; height: 28px; clicked => { root.caption-action("restore"); } }
-            CaptionButton { kind: "close"; label: @tr("关闭"); width: 32px; height: 28px; clicked => { root.caption-action("close"); } }
+
+    Rectangle {
+        background: #010101;
+        width: 100%;
+        height: 100%;
+
+        WindowMoveArea {
+            width: 100%;
+            height: 100%;
+
+            TouchArea {
+                width: 100%;
+                height: 100%;
+                mouse-cursor: pointer;
+                clicked => {
+                    root.caption-action("click");
+                }
+
+                if root.chime-active: VerticalLayout {
+                    width: 100%; height: 100%;
+                    alignment: center;
+                    spacing: 2px;
+
+                    Rectangle {
+                        background: #010101;
+                        height: 18px;
+                        Text { x: 1px; y: 0px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: -1px; y: 0px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: 0px; y: 1px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: 0px; y: -1px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: 1px; y: 1px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: -1px; y: 1px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: 1px; y: -1px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: -1px; y: -1px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { width: 100%; height: 100%; text: root.chime-title; color: #f5c042; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                    }
+
+                    Rectangle {
+                        background: #010101;
+                        height: 38px;
+                        Text { x: 2px; y: 0px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: -2px; y: 0px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: 0px; y: 2px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: 0px; y: -2px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: 2px; y: 2px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: -2px; y: -2px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: 2px; y: -2px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { x: -2px; y: 2px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { width: 100%; height: 100%; text: root.chime-time; color: #ffffff; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                    }
+                }
+
+                if !root.chime-active: Rectangle {
+                    background: #010101;
+                    width: 100%; height: 100%;
+
+                    // 8-direction shadow / outline text in pure black #000000 so numbers are 100% visible on light/white backgrounds
+                    Text { x: 2px; y: 0px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                    Text { x: -2px; y: 0px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                    Text { x: 0px; y: 2px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                    Text { x: 0px; y: -2px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                    Text { x: 2px; y: 2px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                    Text { x: -2px; y: -2px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                    Text { x: 2px; y: -2px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                    Text { x: -2px; y: 2px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+
+                    // Main crisp white timer numbers (amber/gold #f5c042 when paused)
+                    Text {
+                        width: 100%; height: 100%;
+                        text: root.focus-time;
+                        color: root.is-paused ? #f5c042 : #ffffff;
+                        font-family: "Bahnschrift";
+                        font-size: 42px;
+                        font-weight: 700;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                }
+            }
         }
-        AppLogo { x: 16px; y: parent.time-y + (parent.digits-height - 40px) / 2; width: 40px; height: 40px; }
-        HorizontalLayout { x: 16px; y: 12px; width: parent.width - 108px; height: 18px;
-            spacing: root.finish-label == "" ? 0px : 12px; alignment: start;
-            Text { text: root.focus-label; min-width: 0px; horizontal-stretch: 0;
-                color: Theme.muted; font-size: Typography.caption-size; overflow: elide; }
-            if root.finish-label != "": Text { text: root.finish-label; horizontal-stretch: 0;
-                color: Theme.muted; font-size: Typography.caption-size; }
-        }
-        Text { x: 68px; y: parent.time-y; width: parent.width - 84px; height: parent.digits-height;
-            text: root.focus-time; color: Theme.text; font-family: "Bahnschrift"; font-size: parent.digits-size; font-weight: 300; }
-        Text { x: 68px; y: parent.time-y + parent.digits-height; width: parent.width - 84px; height: 16px;
-            text: root.focus-status; color: Theme.faint; font-size: Typography.small-size; }
-        Rectangle { x: 16px; y: parent.height - (root.upcoming-count > 0 ? 45px : 13px); width: parent.width - 32px; height: 3px;
-            visible: !root.is-stopwatch; border-radius: 2px; background: Theme.line;
-            Rectangle { width: parent.width * root.progress; height: parent.height; border-radius: 2px; background: Theme.accent-text;
-                animate width { duration: 150ms; } }
-        }
-        if root.upcoming-count > 0: Text { x: 16px; y: parent.height - 31px; width: parent.width - 32px; height: 18px;
-            text: root.upcoming-text; color: Theme.accent-text; font-size: Typography.small-size; overflow: elide; }
     }
 }
 

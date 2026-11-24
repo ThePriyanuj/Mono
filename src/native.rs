@@ -143,9 +143,42 @@ fn color_ref(color: slint::Color) -> u32 {
     // Windows COLORREF is 0x00BBGGRR, unlike Slint's ARGB representation.
     color.red() as u32 | (color.green() as u32) << 8 | (color.blue() as u32) << 16
 }
+pub fn apply_mini_layered(window: &slint::Window) {
+    let Some(hwnd) = hwnd(window) else { return; };
+    unsafe {
+        let mut style = GetWindowLongPtrW(hwnd, GWL_STYLE) as u32;
+        style &= !(WS_CAPTION | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_SYSMENU | WS_BORDER | WS_DLGFRAME);
+        style |= WS_POPUP;
+        SetWindowLongPtrW(hwnd, GWL_STYLE, style as _);
+
+        let mut ex_style = GetWindowLongPtrW(hwnd, GWL_EXSTYLE) as u32;
+        ex_style &= !(WS_EX_WINDOWEDGE | WS_EX_CLIENTEDGE | WS_EX_STATICEDGE | WS_EX_DLGMODALFRAME | WS_EX_APPWINDOW);
+        ex_style |= WS_EX_TOOLWINDOW | WS_EX_LAYERED;
+        SetWindowLongPtrW(hwnd, GWL_EXSTYLE, ex_style as _);
+
+        // Turn off DWM non-client rendering, borders, shadows, and rounded corners
+        let ncrp_disabled: i32 = 1;
+        DwmSetWindowAttribute(hwnd, 2, (&ncrp_disabled as *const i32).cast(), 4);
+        let border_none: u32 = 0xFFFFFFFE;
+        DwmSetWindowAttribute(hwnd, 34, (&border_none as *const u32).cast(), 4);
+        let corner_square: i32 = 1;
+        DwmSetWindowAttribute(hwnd, 33, (&corner_square as *const i32).cast(), 4);
+        let zero_margins = MARGINS { cxLeftWidth: 0, cxRightWidth: 0, cyTopHeight: 0, cyBottomHeight: 0 };
+        DwmExtendFrameIntoClientArea(hwnd, &zero_margins);
+
+        SetWindowPos(hwnd, std::ptr::null_mut(), 0, 0, 0, 0,
+            SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        SetLayeredWindowAttributes(hwnd, 0x00010101, 0, LWA_COLORKEY);
+    }
+}
+
 pub fn theme_frame(window: &slint::Window, owner: Option<HWND>, palette: FramePalette) {
     let Some(hwnd) = hwnd(window) else { return; };
     unsafe {
+        if !GetPropW(hwnd, wide(MINI_FRAME).as_ptr()).is_null() {
+            apply_mini_layered(window);
+            return;
+        }
         let dark: i32 = palette.dark as i32;
         let color = color_ref(palette.caption);
         let border = color_ref(palette.border);
@@ -176,22 +209,23 @@ const MINI_FRAME: &str = "Timoa.MiniWindow";
 pub fn configure_chrome(window: &slint::Window, mini: bool) {
     let Some(hwnd) = hwnd(window) else { return; };
     unsafe {
+        if mini {
+            SetPropW(hwnd, wide(MINI_FRAME).as_ptr(), 1usize as HANDLE);
+            apply_mini_layered(window);
+        }
         if !GetPropW(hwnd, wide(FRAME_PROC).as_ptr()).is_null() { return; }
         let original = GetWindowLongPtrW(hwnd, GWLP_WNDPROC);
         if original == 0 || SetPropW(hwnd, wide(FRAME_PROC).as_ptr(), original as HANDLE) == 0 { return; }
-        if mini { SetPropW(hwnd, wide(MINI_FRAME).as_ptr(), 1usize as HANDLE); }
         SetWindowLongPtrW(hwnd, GWLP_WNDPROC, frame_proc as *const () as _);
-        let mut style = GetWindowLongPtrW(hwnd, GWL_STYLE) as u32 | WS_CAPTION | WS_THICKFRAME | WS_SYSMENU;
-        if mini {
-            style &= !(WS_MINIMIZEBOX | WS_MAXIMIZEBOX);
-            let ex_style = GetWindowLongPtrW(hwnd, GWL_EXSTYLE) as u32;
-            SetWindowLongPtrW(hwnd, GWL_EXSTYLE, ((ex_style | WS_EX_TOOLWINDOW) & !WS_EX_APPWINDOW) as _);
-        } else { style |= WS_MINIMIZEBOX | WS_MAXIMIZEBOX; }
-        SetWindowLongPtrW(hwnd, GWL_STYLE, style as _);
-        let margins = MARGINS { cxLeftWidth: 1, cxRightWidth: 1, cyTopHeight: 1, cyBottomHeight: 1 };
-        DwmExtendFrameIntoClientArea(hwnd, &margins);
-        SetWindowPos(hwnd, std::ptr::null_mut(), 0, 0, 0, 0,
-            SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        if !mini {
+            let mut style = GetWindowLongPtrW(hwnd, GWL_STYLE) as u32;
+            style |= WS_CAPTION | WS_THICKFRAME | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX;
+            SetWindowLongPtrW(hwnd, GWL_STYLE, style as _);
+            let margins = MARGINS { cxLeftWidth: 1, cxRightWidth: 1, cyTopHeight: 1, cyBottomHeight: 1 };
+            DwmExtendFrameIntoClientArea(hwnd, &margins);
+            SetWindowPos(hwnd, std::ptr::null_mut(), 0, 0, 0, 0,
+                SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        }
     }
 }
 
@@ -200,6 +234,22 @@ unsafe extern "system" fn frame_proc(hwnd: HWND, message: u32, w: WPARAM, l: LPA
         let original = GetPropW(hwnd, wide(FRAME_PROC).as_ptr());
         if original.is_null() { return DefWindowProcW(hwnd, message, w, l); }
         let original: unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT = std::mem::transmute(original);
+        if !GetPropW(hwnd, wide(MINI_FRAME).as_ptr()).is_null() {
+            if message == WM_NCDESTROY {
+                RemovePropW(hwnd, wide(FRAME_PROC).as_ptr());
+                RemovePropW(hwnd, wide(MINI_FRAME).as_ptr());
+            }
+            if message == WM_ERASEBKGND {
+                return 1;
+            }
+            if message == WM_NCPAINT {
+                return 0;
+            }
+            if message == WM_NCACTIVATE {
+                return 1;
+            }
+            return CallWindowProcW(Some(original), hwnd, message, w, l);
+        }
         if message == WM_NCCALCSIZE && w != 0 {
             if IsZoomed(hwnd) != 0 {
                 let mut info: MONITORINFO = std::mem::zeroed(); info.cbSize = std::mem::size_of_val(&info) as u32;
@@ -294,10 +344,12 @@ pub fn place_mini(window: &slint::Window, parent: &slint::Window) {
     unsafe {
         let mut info: MONITORINFO = std::mem::zeroed(); info.cbSize = std::mem::size_of_val(&info) as u32;
         if GetMonitorInfoW(MonitorFromWindow(parent_hwnd, MONITOR_DEFAULTTONEAREST), &mut info) == 0 { return; }
-        let scale = window.scale_factor(); let size = window.size(); let pos = parent.position();
-        let x = (pos.x + parent.size().width as i32 - size.width as i32 - (24. * scale) as i32)
-            .clamp(info.rcWork.left, (info.rcWork.right - size.width as i32).max(info.rcWork.left));
-        let y = (pos.y + (64. * scale) as i32).clamp(info.rcWork.top, (info.rcWork.bottom - size.height as i32).max(info.rcWork.top));
+        let scale = window.scale_factor();
+        let size = window.size();
+        let margin_right = (8.0 * scale) as i32;
+        let margin_top = (42.0 * scale) as i32;
+        let x = (info.rcWork.right - size.width as i32 - margin_right).clamp(info.rcWork.left, (info.rcWork.right - size.width as i32).max(info.rcWork.left));
+        let y = (info.rcWork.top + margin_top).clamp(info.rcWork.top, (info.rcWork.bottom - size.height as i32).max(info.rcWork.top));
         window.set_position(slint::PhysicalPosition::new(x, y));
     }
 }
