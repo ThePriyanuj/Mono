@@ -296,7 +296,7 @@ export component MainWindow inherits Window {
             }
             VerticalLayout {
                 alignment: end; spacing: 0px;
-                Text { text: root.clock-text; color: Theme.muted; font-family: "Bahnschrift"; font-size: 22px; height: 27px; horizontal-alignment: right; }
+                Text { text: root.clock-text; color: Theme.muted; font-family: Typography.number-family; font-size: 22px; height: 27px; horizontal-alignment: right; }
                 Text { text: root.date-text; color: Theme.faint; font-size: Typography.small-size; height: Typography.cjk ? 16px : 15px; horizontal-alignment: right; }
             }
         }
@@ -352,7 +352,7 @@ export component MainWindow inherits Window {
                         }
                         if root.single-focus && root.focus-active: Text {
                             text: root.focus-time; height: 82px; color: root.focus-finished ? Theme.accent-text : Theme.text;
-                            font-family: "Bahnschrift"; font-size: 58px; font-weight: 300; letter-spacing: 1px;
+                            font-family: Typography.number-family; font-size: 58px; font-weight: 300; letter-spacing: 1px;
                             horizontal-alignment: center; vertical-alignment: center;
                         }
                         if root.single-focus: Rectangle { height: 3px; border-radius: 2px; background: Theme.line;
@@ -410,7 +410,7 @@ export component MainWindow inherits Window {
                             EmphasisText { text: item.label; color: Theme.text; font-size: 13px; overflow: elide; }
                             Text { text: item.status; color: item.paused ? Theme.faint : Theme.accent-text; font-size: Typography.caption-size; horizontal-alignment: right; }
                         }
-                        Text { text: item.remaining; color: item.finished ? Theme.accent-text : Theme.text; font-family: "Bahnschrift"; font-size: 34px; height: 38px; }
+                        Text { text: item.remaining; color: item.finished ? Theme.accent-text : Theme.text; font-family: Typography.number-family; font-size: 34px; height: 38px; }
                         Rectangle { height: 3px; border-radius: 2px; background: Theme.line;
                             Rectangle { width: parent.width * item.progress; height: parent.height; border-radius: 2px; background: Theme.accent-text; animate width { duration: 150ms; } }
                         }
@@ -438,7 +438,7 @@ export component MainWindow inherits Window {
                             Text { text: root.stopwatch-running ? @tr("进行中") : root.stopwatch-has-time ? @tr("已暂停") : @tr("准备好就开始");
                                 color: Theme.faint; font-size: Typography.caption-size; horizontal-alignment: right; vertical-alignment: center; }
                         }
-                        Text { text: root.stopwatch-time; font-family: "Bahnschrift"; font-size: 56px; font-weight: 300;
+                        Text { text: root.stopwatch-time; font-family: Typography.number-family; font-size: 56px; font-weight: 300;
                             color: Theme.text; height: 100px; horizontal-alignment: center; vertical-alignment: center; }
                         Text { text: @tr("从零开始，记录这一段专注。"); color: Theme.muted; font-size: 12px; horizontal-alignment: center; height: 24px; }
                         HorizontalLayout { height: 40px; spacing: 8px;
@@ -470,7 +470,7 @@ export component MainWindow inherits Window {
                         VerticalLayout {
                             spacing: 4px;
                             Text { text: @tr("下一项提醒"); color: Theme.faint; font-size: Typography.caption-size; height: 16px; }
-                            Text { text: root.next-time; font-family: "Bahnschrift"; color: Theme.accent-text; font-size: 30px; height: 34px; }
+                            Text { text: root.next-time; font-family: Typography.number-family; color: Theme.accent-text; font-size: 30px; height: 34px; }
                             Text { text: root.next-label; color: Theme.muted; font-size: 12px; overflow: elide; height: 18px; }
                         }
                     }
@@ -493,7 +493,7 @@ export component MainWindow inherits Window {
                         padding: 16px; spacing: 6px;
                         HorizontalLayout {
                             height: 34px;
-                            Text { text: alarm.time; color: alarm.enabled ? Theme.text : Theme.faint; font-family: "Bahnschrift"; font-size: 30px; }
+                            Text { text: alarm.time; color: alarm.enabled ? Theme.text : Theme.faint; font-family: Typography.number-family; font-size: 30px; }
                             Text { text: alarm.meta; color: Theme.faint; font-size: Typography.small-size; vertical-alignment: center; horizontal-alignment: right; }
                             Rectangle { width: 12px; }
                             VerticalLayout { width: 42px; alignment: center; Toggle { checked: alarm.enabled; label: @tr("启用闹钟"); toggled => { root.alarm-action(alarm.id, "toggle"); } } }
@@ -553,7 +553,7 @@ export component MainWindow inherits Window {
                         VerticalLayout {
                             padding-top: 11px; padding-bottom: 9px; spacing: 5px;
                             Text { text: day.label; color: Theme.muted; font-size: Typography.small-size; horizontal-alignment: center; height: Typography.cjk ? 16px : 14px; }
-                            Text { text: day.date; color: root.week-day == index ? Theme.accent-text : Theme.text; font-family: "Bahnschrift"; font-size: 22px; horizontal-alignment: center; height: 24px; }
+                            Text { text: day.date; color: root.week-day == index ? Theme.accent-text : Theme.text; font-family: Typography.number-family; font-size: 22px; horizontal-alignment: center; height: 24px; }
                             Text { text: day.count; color: day.today ? Theme.accent-text : Theme.faint; font-size: 9px; horizontal-alignment: center; height: 12px; }
                         }
                         TouchArea { mouse-cursor: pointer; clicked => { root.choose-week(index); } }
@@ -568,7 +568,7 @@ export component MainWindow inherits Window {
                                 horizontal-alignment: right; vertical-alignment: center; }
                         }
                         HorizontalLayout { height: 38px; spacing: 12px; alignment: start;
-                            Text { text: root.stats-total; color: Theme.accent-text; font-family: "Bahnschrift";
+                            Text { text: root.stats-total; color: Theme.accent-text; font-family: Typography.number-family;
                                 font-size: 32px; vertical-alignment: center; }
                             Text { text: root.stats-rounds; color: Theme.muted; font-size: Typography.caption-size; vertical-alignment: center; }
                         }
@@ -642,7 +642,7 @@ export component MainWindow inherits Window {
                     HorizontalLayout { padding: 16px; spacing: 14px;
                         Rectangle { width: 3px; border-radius: 2px; background: item.enabled ? Theme.accent-text : Theme.faint; }
                         VerticalLayout { spacing: 5px;
-                            Text { text: item.time; color: item.enabled ? Theme.accent-text : Theme.faint; font-family: "Bahnschrift"; font-size: 22px; height: 26px; }
+                            Text { text: item.time; color: item.enabled ? Theme.accent-text : Theme.faint; font-family: Typography.number-family; font-size: 22px; height: 26px; }
                             Text { text: item.label; color: Theme.text; font-size: 13px; overflow: elide; height: 20px; }
                             Text { text: item.detail; color: Theme.faint; font-size: Typography.small-size; height: 16px; }
                         }
@@ -661,7 +661,7 @@ export component MainWindow inherits Window {
                     height: 146px;
                     VerticalLayout { padding: 18px; spacing: 8px;
                         SectionTitle { text: @tr("总专注时长"); horizontal-alignment: center; }
-                        Text { text: root.total-focus; font-family: "Bahnschrift"; font-size: 32px; color: Theme.accent-text; height: 40px; horizontal-alignment: center; }
+                        Text { text: root.total-focus; font-family: Typography.number-family; font-size: 32px; color: Theme.accent-text; height: 40px; horizontal-alignment: center; }
                         Text { text: @tr("累计已完成的专注计时，删除记录后仍会保留。"); color: Theme.faint; font-size: Typography.caption-size; wrap: word-wrap; horizontal-alignment: center; }
                     }
                 }
@@ -942,7 +942,7 @@ export component MiniWindow inherits Window {
                     Text {
                         text: root.chime-time;
                         color: #ffffff;
-                        font-family: "Bahnschrift";
+                        font-family: Typography.number-family;
                         font-size: 30px;
                         font-weight: 600;
                         horizontal-alignment: center;
@@ -961,7 +961,7 @@ export component MiniWindow inherits Window {
                         height: 100%;
                         text: root.focus-time;
                         color: root.is-paused ? #888888 : #ffffff;
-                        font-family: "Bahnschrift";
+                        font-family: Typography.number-family;
                         font-size: 36px;
                         font-weight: 600;
                         horizontal-alignment: center;

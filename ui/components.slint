@@ -9,8 +9,9 @@ import "../assets/fonts/SarasaUiSC-Bold.ttf";
 // Keep the bundled language signal and use the actual Regular/Bold font faces.
 export global Typography {
     private property<string> language-family: @tr("Microsoft YaHei UI");
-    out property<string> latin-family: "Segoe UI";
+    out property<string> latin-family: "Peyton";
     out property<string> body-family: self.language-family == "Nirmala UI" ? "Nirmala UI" : (self.language-family == self.latin-family ? self.latin-family : "Mono Sarasa UI SC");
+    out property<string> number-family: self.body-family == "Peyton" ? "Peyton" : "Bahnschrift";
     out property<bool> cjk: self.body-family == "Mono Sarasa UI SC";
     // Sarasa UI SC ships its own Bold face at 700.
     out property<int> emphasis-weight: self.cjk ? 700 : 600;
@@ -504,7 +505,7 @@ export component Wheel inherits Rectangle {
         x: 0px; y: row * 36px; width: parent.width; height: 36px;
         text: self.number < 10 ? "0\{self.number}" : "\{self.number}";
         color: row == 2 ? Theme.accent-text : row == 1 || row == 3 ? Theme.muted : Theme.faint;
-        font-family: "Bahnschrift";
+        font-family: Typography.number-family;
         font-size: row == 2 ? 28px : 22px;
         font-weight: row == 2 ? 600 : 400;
         horizontal-alignment: center; vertical-alignment: center;
@@ -571,7 +572,7 @@ export component TimePicker inherits Rectangle {
     Text {
         text: root.with-seconds ? root.hour-text + ":" + root.minute-text + ":" + root.second-text : root.hour-text + ":" + root.minute-text;
         color: Theme.text;
-        font-family: "Bahnschrift";
+        font-family: Typography.number-family;
         font-weight: 300;
         font-size: root.large ? (root.with-seconds ? 58px : 68px) : 20px;
         letter-spacing: root.large ? 1px : 0px;
@@ -624,7 +625,7 @@ export component DurationPicker inherits Rectangle {
     property<int> seconds-part: Math.mod(root.seconds, 60);
     Text {
         text: (root.minutes < 10 ? "0" : "") + root.minutes + ":" + (root.seconds-part < 10 ? "0" : "") + root.seconds-part;
-        font-family: "Bahnschrift"; font-size: 20px; font-weight: 300;
+        font-family: Typography.number-family; font-size: 20px; font-weight: 300;
         color: Theme.text; horizontal-alignment: center; vertical-alignment: center;
     }
     function open-picker() {
