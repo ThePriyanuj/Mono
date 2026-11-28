@@ -259,7 +259,7 @@ pub fn configure_chrome(window: &slint::Window, mini: bool) {
             let mut style = GetWindowLongPtrW(hwnd, GWL_STYLE) as u32;
             style |= WS_CAPTION | WS_THICKFRAME | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX;
             SetWindowLongPtrW(hwnd, GWL_STYLE, style as _);
-            let margins = MARGINS { cxLeftWidth: 1, cxRightWidth: 1, cyTopHeight: 1, cyBottomHeight: 1 };
+            let margins = MARGINS { cxLeftWidth: 0, cxRightWidth: 0, cyTopHeight: 1, cyBottomHeight: 0 };
             DwmExtendFrameIntoClientArea(hwnd, &margins);
             SetWindowPos(hwnd, std::ptr::null_mut(), 0, 0, 0, 0,
                 SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
@@ -287,6 +287,9 @@ unsafe extern "system" fn frame_proc(hwnd: HWND, message: u32, w: WPARAM, l: LPA
                 return 1;
             }
             return CallWindowProcW(Some(original), hwnd, message, w, l);
+        }
+        if message == WM_ERASEBKGND {
+            return 1;
         }
         if message == WM_NCCALCSIZE && w != 0 {
             if IsZoomed(hwnd) != 0 {
