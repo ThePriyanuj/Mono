@@ -200,7 +200,7 @@ pub fn theme_frame(window: &slint::Window, owner: Option<HWND>, palette: FramePa
         let color = color_ref(palette.caption);
         let border = color_ref(palette.border);
         let text = color_ref(palette.text);
-        let corner: i32 = 2;
+        let corner: i32 = 1;
         // Prefer the current dark-frame attribute. Older Windows 10 builds
         // expose attribute 19 instead; unsupported attributes are harmless on 7.
         if DwmSetWindowAttribute(hwnd, 20, (&dark as *const i32).cast(), 4) < 0 {

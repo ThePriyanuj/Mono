@@ -829,15 +829,14 @@ export component MainWindow inherits Window {
                     }
                 }
                 ActionButton { label: @tr("关于 Mono"); quiet: true; clicked => { root.about(); } }
-            }
-        }
-
-        if root.page == 3: HorizontalLayout {
-            height: 20px; padding-right: 20px;
-            Text {
-                text: "Built by Priyanuj Das";
-                font-family: Typography.latin-family; font-size: 11px; letter-spacing: 1px;
-                color: Theme.faint; horizontal-alignment: center;
+                HorizontalLayout {
+                    height: 24px; padding-top: 8px;
+                    Text {
+                        text: "Built by Priyanuj Das";
+                        font-family: Typography.latin-family; font-size: 11px; letter-spacing: 1px;
+                        color: Theme.faint; horizontal-alignment: center;
+                    }
+                }
             }
         }
 
@@ -1011,7 +1010,7 @@ export component AlertWindow inherits Window {
 }
 
 export component ConfirmWindow inherits Window {
-    title: "Mono"; width: 400px; height: root.show-import-settings ? 292px : 240px;
+    title: "Mono"; width: 400px; height: root.show-import-settings ? 310px : 260px;
     background: Theme.bg; default-font-family: Typography.body-family;
     icon: @image-url("../assets/logo.svg");
     in property<string> heading;
@@ -1035,7 +1034,7 @@ export component ConfirmWindow inherits Window {
 }
 
 export component AboutWindow inherits Window {
-    title: @tr("关于 Mono"); width: 380px; height: 320px;
+    title: @tr("关于 Mono"); width: 400px; height: 390px;
     background: Theme.bg; default-font-family: Typography.body-family;
     icon: @image-url("../assets/logo.svg");
     callback licenses(); callback dismiss-about();
