@@ -268,6 +268,7 @@ export component MainWindow inherits Window {
     callback clear-alarms();
     callback reset-settings();
     callback about();
+    callback gestures();
     callback open-data();
 
     VerticalLayout {
@@ -828,6 +829,16 @@ export component MainWindow inherits Window {
                         ActionButton { label: @tr("打开数据文件夹"); quiet: true; preferred-height: 30px; min-height: 28px; clicked => { root.open-data(); } }
                     }
                 }
+                Panel {
+                    height: gestures-content.preferred-height;
+                    gestures-content := VerticalLayout { padding: 18px; spacing: 10px; alignment: start;
+                        SectionTitle { text: "Gestures & Shortcuts"; }
+                        Text { text: "Mouse controls and shortcuts for the floating transparent HUD."; color: Theme.faint; font-size: Typography.caption-size; wrap: word-wrap; }
+                        HorizontalLayout { height: 36px;
+                            ActionButton { label: "Mini Window Gestures"; quiet: true; clicked => { root.gestures(); } }
+                        }
+                    }
+                }
                 ActionButton { label: @tr("关于 Mono"); quiet: true; clicked => { root.about(); } }
                 HorizontalLayout {
                     height: 24px; padding-top: 8px;
@@ -1113,6 +1124,72 @@ export component AboutWindow inherits Window {
         HorizontalLayout { spacing: 10px; height: 40px;
             ActionButton { label: @tr("第三方许可证"); clicked => { root.licenses(); } }
             ActionButton { label: @tr("关闭"); primary: true; clicked => { root.dismiss-about(); } }
+        }
+    }
+}
+
+export component GesturesWindow inherits Window {
+    title: "Mini Window Gestures"; width: 440px; height: 480px;
+    background: Theme.bg; default-font-family: Typography.body-family;
+    icon: @image-url("../assets/logo.svg");
+    callback dismiss();
+    VerticalLayout { padding: 24px; spacing: 14px;
+        HorizontalLayout { spacing: 12px; height: 36px; alignment: start;
+            AppLogo { width: 36px; height: 36px; }
+            VerticalLayout { alignment: center;
+                Text { text: "Mini Window Gestures"; color: Theme.text; font-family: Typography.latin-family; font-size: 18px; font-weight: 600; letter-spacing: 0.5px; }
+            }
+        }
+        Text { text: "Shortcuts & mouse controls for the floating transparent HUD."; color: Theme.muted; font-size: 12px; }
+        VerticalLayout { spacing: 8px; vertical-stretch: 1;
+            Rectangle {
+                background: Theme.panel; border-radius: 8px; border-width: 0.8px; border-color: Theme.line;
+                HorizontalLayout { padding: 8px; padding-left: 12px; padding-right: 12px; spacing: 12px;
+                    Rectangle { width: 95px; height: 26px; border-radius: 6px; background: Theme.control;
+                        Text { text: "Single Click"; color: Theme.accent-text; font-family: Typography.latin-family; font-size: 11px; font-weight: 600; horizontal-alignment: center; vertical-alignment: center; }
+                    }
+                    Text { text: "Pause / resume timer, or dismiss active chime & alarm"; color: Theme.muted; font-size: 12px; overflow: elide; vertical-alignment: center; horizontal-stretch: 1; }
+                }
+            }
+            Rectangle {
+                background: Theme.panel; border-radius: 8px; border-width: 0.8px; border-color: Theme.line;
+                HorizontalLayout { padding: 8px; padding-left: 12px; padding-right: 12px; spacing: 12px;
+                    Rectangle { width: 95px; height: 26px; border-radius: 6px; background: Theme.control;
+                        Text { text: "Double Click"; color: Theme.accent-text; font-family: Typography.latin-family; font-size: 11px; font-weight: 600; horizontal-alignment: center; vertical-alignment: center; }
+                    }
+                    Text { text: "Restore and expand back to full Mono window"; color: Theme.muted; font-size: 12px; overflow: elide; vertical-alignment: center; horizontal-stretch: 1; }
+                }
+            }
+            Rectangle {
+                background: Theme.panel; border-radius: 8px; border-width: 0.8px; border-color: Theme.line;
+                HorizontalLayout { padding: 8px; padding-left: 12px; padding-right: 12px; spacing: 12px;
+                    Rectangle { width: 95px; height: 26px; border-radius: 6px; background: Theme.control;
+                        Text { text: "Click & Drag"; color: Theme.accent-text; font-family: Typography.latin-family; font-size: 11px; font-weight: 600; horizontal-alignment: center; vertical-alignment: center; }
+                    }
+                    Text { text: "Hold anywhere on the numerals to move around desktop"; color: Theme.muted; font-size: 12px; overflow: elide; vertical-alignment: center; horizontal-stretch: 1; }
+                }
+            }
+            Rectangle {
+                background: Theme.panel; border-radius: 8px; border-width: 0.8px; border-color: Theme.line;
+                HorizontalLayout { padding: 8px; padding-left: 12px; padding-right: 12px; spacing: 12px;
+                    Rectangle { width: 95px; height: 26px; border-radius: 6px; background: Theme.control;
+                        Text { text: "Ctrl+Alt+T"; color: Theme.accent-text; font-family: Typography.latin-family; font-size: 11px; font-weight: 600; horizontal-alignment: center; vertical-alignment: center; }
+                    }
+                    Text { text: "Global hotkey: summon or hide Mono from anywhere"; color: Theme.muted; font-size: 12px; overflow: elide; vertical-alignment: center; horizontal-stretch: 1; }
+                }
+            }
+            Rectangle {
+                background: Theme.panel; border-radius: 8px; border-width: 0.8px; border-color: Theme.line;
+                HorizontalLayout { padding: 8px; padding-left: 12px; padding-right: 12px; spacing: 12px;
+                    Rectangle { width: 95px; height: 26px; border-radius: 6px; background: Theme.control;
+                        Text { text: "Tap M / N"; color: Theme.accent-text; font-family: Typography.latin-family; font-size: 11px; font-weight: 600; horizontal-alignment: center; vertical-alignment: center; }
+                    }
+                    Text { text: "Tap M (x3) to start focus; tap N to quickly pause"; color: Theme.muted; font-size: 12px; overflow: elide; vertical-alignment: center; horizontal-stretch: 1; }
+                }
+            }
+        }
+        HorizontalLayout { height: 40px; alignment: end;
+            ActionButton { label: "Got it"; primary: true; width: 120px; clicked => { root.dismiss(); } }
         }
     }
 }

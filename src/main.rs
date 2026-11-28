@@ -40,6 +40,7 @@ struct App {
     editor: Option<Editor>,
     confirm: Option<(ConfirmWindow, Confirmation)>,
     about: Option<AboutWindow>,
+    gestures: Option<GesturesWindow>,
     alerts: VecDeque<Alert>,
     // One reminder window, created on first use and then reused. A Slint window
     // owns a full render surface and scene graph, so allocating a fresh one per
@@ -143,6 +144,7 @@ impl App {
             }
         }
         if let Some(ui) = &self.about { ui.global::<Theme>().set_dark(dark); ui.global::<Theme>().set_variant(variant); apply_native_theme(ui, None); }
+        if let Some(ui) = &self.gestures { ui.global::<Theme>().set_dark(dark); ui.global::<Theme>().set_variant(variant); apply_native_theme(ui, None); }
     }
     fn set_compact(&mut self, compact: bool) {
         self.commit(); self.compact = compact; self.refresh();
@@ -907,6 +909,19 @@ fn about(controller: &Controller) {
     controller.borrow_mut().about = Some(ui.clone_strong()); show_owned(&ui, parent.as_ref().map(|p| p.window()));
 }
 
+fn gestures(controller: &Controller) {
+    if let Some(window) = &controller.borrow().gestures { native::show(window.window()); return; }
+    let Ok(ui) = GesturesWindow::new() else { return; };
+    ui.global::<Theme>().set_dark(controller.borrow().engine.doc.settings.theme == 0);
+    ui.global::<Theme>().set_variant(controller.borrow().engine.doc.settings.color_theme);
+    let parent = controller.borrow().ui.upgrade();
+    let weak = Rc::downgrade(controller);
+    ui.on_dismiss(move || { if let Some(app) = weak.upgrade() { if let Some(window) = app.borrow_mut().gestures.take() { let _ = window.hide(); } } });
+    let weak = Rc::downgrade(controller);
+    ui.window().on_close_requested(move || { if let Some(app) = weak.upgrade() { app.borrow_mut().gestures = None; } slint::CloseRequestResponse::HideWindow });
+    controller.borrow_mut().gestures = Some(ui.clone_strong()); show_owned(&ui, parent.as_ref().map(|p| p.window()));
+}
+
 fn bind(controller: &Controller, ui: &MainWindow) {
     macro_rules! action {
         ($setter:ident, |$app:ident $(, $argument:ident)*| $body:block) => {{
@@ -1070,6 +1085,7 @@ fn bind(controller: &Controller, ui: &MainWindow) {
     action!(on_clear_alarms, |app| { confirm(&app, Confirmation::Clear); });
     action!(on_reset_settings, |app| { confirm(&app, Confirmation::Reset); });
     action!(on_about, |app| { about(&app); });
+    action!(on_gestures, |app| { gestures(&app); });
     action!(on_open_data, |app| { let folder = app.borrow().folders.roaming.clone(); let _ = fs::create_dir_all(&folder); native::open(&folder); });
     let hint_weak = ui.as_weak();
     ui.on_info_hint(move |kind, visible| {
@@ -1209,7 +1225,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     ui.set_countdown_names(countdown_names.clone().into()); ui.set_alarm_names(alarm_names.clone().into());
     let app = Rc::new(RefCell::new(App { ui: ui.as_weak(), mini, compact: false, mini_positioned: false, engine: Engine::new(document, message), folders,
         player: audio::Player::default(), import: None, timer_rows, alarm_rows, day_rows, week_rows, focus_bars, countdown_names, alarm_names, week_offset: 0,
-        week_day: Local::now().weekday().num_days_from_monday() as i32, editor: None, confirm: None, about: None,
+        week_day: Local::now().weekday().num_days_from_monday() as i32, editor: None, confirm: None, about: None, gestures: None,
         alerts: VecDeque::new(), alert_ui: None, alert: None, clock_alert: None, pending_clock: None, pending_clock_deadline: None, sound_owner: None, quit_pending: false, import_notice: String::new(), preview_index: -1, preview_deadline: None,
         message_seen: String::new(), message_deadline: None }));
     app.borrow().restore_focus_draft();
