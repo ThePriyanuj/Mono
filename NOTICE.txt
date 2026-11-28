@@ -1,51 +1,26 @@
-Mono 1.3.1 / 2026-11-14
+Mono
+Version 1.3.1
 
-应用源码：Apache License 2.0（见 LICENSE）
-界面设计署名：Designed By MOTAN
+Built by Priyanuj Das
 
-致谢：Malin Fossum（GitHub: @malinfossum）及 Tidsro 项目，提供最初灵感与内置铃声。
-Acknowledgements: @malinfossum and Tidsro for the initial inspiration and built-in chimes.
-https://github.com/malinfossum/tidsro
+Application Source Code: Apache License 2.0 (see LICENSE)
 
-功能包括倒计时、正计时、精简悬浮窗、闹钟、每周计划、数据迁移、音频导入与 Windows 托盘。
-应用调用的系统字体属于 Windows，不随软件重新分发。
-中文界面使用更纱黑体 Sarasa UI SC 的 Regular / Bold 字库子集，英文采用 Segoe UI。
-Sarasa Gothic Copyright (c) 2015-2025 Renzhi Li 及各上游项目，采用 SIL Open Font License 1.1。
-完整版权声明与许可见 licenses/Sarasa-Gothic-OFL.txt。
-官方来源、原始与裁切文件校验记录见 assets/fonts/manifest.json。
-字库保留界面全部简繁中文与英文用字、适量常用字和常见符号，保留 hinting。
-自定义名称中未内置的字由系统字体补齐；开发构建时可自动补入新增的界面用字。
-裁切后的内部名称为 Mono Sarasa UI SC，可用 tools/subset-ui-fonts.py 从完整原字体重新生成。
-中文标题采用字体自带的 Bold 字重，文字覆盖图使用 Windows DirectWrite，失败时回退 Swash。
+This application includes countdown timers, stopwatch, compact floating mini-window,
+alarms, weekly schedules, custom audio management, focus analytics, and Windows tray integration.
 
-Slint 1.18.1：采用 Slint Royalty-free Desktop, Mobile, and Web Applications
-License 2.0。设置 → 关于中保留官方 AboutSlint 署名组件。
-完整文本见 licenses/Slint-Royalty-free-2.0.md。
+Fonts:
+- English, Latin, and numeric digits use Segoe UI and native Windows system fonts.
+- Hindi interface uses Nirmala UI.
+- Chinese interface embeds subsets of Sarasa UI SC (Regular / Bold).
+  Sarasa Gothic Copyright (c) 2015-2025 Renzhi Li and upstream contributors, licensed under the SIL Open Font License 1.1 (licenses/Sarasa-Gothic-OFL.txt).
 
-FFmpeg：应用内包含可替换的音频解码组件，采用 LGPL 2.1 或更高版本，
-未启用 GPL / nonfree。许可与构建说明见 licenses/FFmpeg-NOTICE.txt。
-对应源码、构建脚本、配置选项在本版本源码包 third-party/FFmpeg 中。
-可将兼容的 ffmpeg.exe 及其依赖放在主程序旁的 codecs 目录中替换内置组件。
-不使用网络音频解码，不修改导入的原文件。
+UI Framework:
+- Slint 1.18.1: Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0 (licenses/Slint-Royalty-free-2.0.md).
 
-其他 Rust 依赖、Windows GNU 运行时的许可见 licenses 目录。
-默认发布使用 Slint 软件光栅渲染器，不链接 FemtoVG / OpenGL 后端，保留读屏支持。
-软件字体适配说明见 vendor/i-slint-renderer-software/Mono-NATIVE-FONTS.md。
-源码可通过 gpu 特性另行构建 FemtoVG 后端，使用 --renderer=gpu 选择；
-对应许可见 licenses/FemtoVG-MIT.txt 和 licenses/FemtoVG-NOTICE.txt。
-单 EXE 已嵌入许可资料，可在设置 → 关于 → 第三方许可证中打开。
+Audio Decoders:
+- FFmpeg audio components: Licensed under the GNU Lesser General Public License (LGPL) version 2.1 or later (licenses/FFmpeg-NOTICE.txt). Source and build scripts provided in third-party/FFmpeg.
 
-发布 EXE 不做可执行文件压缩，直接分发链接器产出的原生 PE。
-
-安装程序使用 NSIS / Modern UI 2 和 LZMA 固实压缩，许可见 licenses/NSIS.txt。
-本版打包器为 w64devkit 2.10.1 随附的 NSIS，版本标识 11-Oct-2026.cvs。
-沿用素材的 Apache 版权声明见 licenses/Apache-2.0.txt。
-
-Windows compatibility source copy / 2026-10-16:
-- Separate x86_64-win7-windows-gnu and i686-win7-windows-gnu builds.
-- Local windows-link patch: COM exports resolved from ole32.dll on Win7 targets.
-- Local Slint winit-backend patch: dynamic DPI API with Win7 system-metrics fallback.
-- Upstream copyright and license notices are retained in vendor/ and licenses/.
-- x86 audio decoder notices: licenses/FFmpeg-Win7-x86-NOTICE.txt.
-- One maintained source tree supplies both architectures and the same UI/behavior.
-- Compilation and static PE/source inspection only; Windows 7 runtime not verified.
+Runtime & Dependencies:
+- MinGW-w64 runtime (licenses/MinGW-w64-runtime.txt).
+- Additional Rust crate dependencies and their respective licenses are listed in licenses/.
+- NSIS installer: Licensed under the zlib/libpng license (licenses/NSIS.txt).

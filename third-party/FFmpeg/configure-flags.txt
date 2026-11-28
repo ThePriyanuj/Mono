@@ -37,4 +37,4 @@
 --enable-filter=aformat,anull,atrim,aresample
 --extra-cflags=-Os -ffunction-sections -fdata-sections
 --extra-ldflags=-static -static-libgcc -Wl,--gc-sections
---extra-version=Tidsro-audio-20261015
+--extra-version=Mono-audio-20261015

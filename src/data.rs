@@ -321,7 +321,7 @@ pub fn load(folders: &Folders) -> (Document, String) {
                 if legacy.join("sounds/custom.wav").is_file() {
                     let _ = fs::copy(legacy.join("sounds/custom.wav"), folders.custom());
                 }
-                let message = format!("已从上一版复制设置与 {} 项闹钟。", doc.alarms.len());
+                let message = format!("Copied settings and {} alarms from previous version.", doc.alarms.len());
                 return (doc, message);
             }
         }

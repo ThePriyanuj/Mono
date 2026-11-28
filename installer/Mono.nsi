@@ -33,22 +33,23 @@ SetDatablockOptimize on
 ManifestDPIAware true
 Icon "..\assets\mono.ico"
 UninstallIcon "..\assets\mono.ico"
-BrandingText "Mono"
+BrandingText "Mono by Priyanuj Das"
 VIProductVersion "${APP_VERSION}.0"
 VIAddVersionKey "ProductName" "Mono"
 VIAddVersionKey "ProductVersion" "${APP_VERSION}"
-VIAddVersionKey "FileDescription" "Mono 安装程序"
+VIAddVersionKey "FileDescription" "Mono Installer"
 VIAddVersionKey "FileVersion" "${APP_VERSION}.0"
-VIAddVersionKey "LegalCopyright" ""
+VIAddVersionKey "CompanyName" "Priyanuj Das"
+VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 Priyanuj Das"
 
 !define MUI_ABORTWARNING
 !define MUI_ICON "..\assets\mono.ico"
 !define MUI_UNICON "..\assets\mono.ico"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\Mono.exe"
 !define MUI_FINISHPAGE_RUN_NOTCHECKED
-!define MUI_FINISHPAGE_RUN_TEXT "运行 Mono"
-!define MUI_WELCOMEPAGE_TITLE "欢迎安装 Mono"
-!define MUI_WELCOMEPAGE_TEXT "专注计时、闹钟计划与每周安排。$\r$\n$\r$\n安装在当前用户目录，无需额外运行库。"
+!define MUI_FINISHPAGE_RUN_TEXT "Run Mono"
+!define MUI_WELCOMEPAGE_TITLE "Welcome to Mono Setup"
+!define MUI_WELCOMEPAGE_TEXT "Minimalist focus timer, alarm clock, and weekly schedules.$\r$\n$\r$\nInstalls to current user profile without requiring additional runtimes."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_LICENSE "..\LICENSE"
 !insertmacro MUI_PAGE_COMPONENTS
@@ -57,14 +58,14 @@ VIAddVersionKey "LegalCopyright" ""
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
-!insertmacro MUI_LANGUAGE "SimpChinese"
+!insertmacro MUI_LANGUAGE "English"
 
 !macro RunningCheck Prefix
 Function ${Prefix}CheckRunning
   System::Call 'kernel32::OpenMutexW(i 0x100000, i 0, w "Local\Mono.Native.SingleInstance.v1") p.r0'
   StrCmp $0 0 available
   System::Call 'kernel32::CloseHandle(p r0)'
-  MessageBox MB_OK|MB_ICONINFORMATION "请先从系统托盘退出 Mono，然后重新运行安装或卸载程序。" /SD IDOK
+  MessageBox MB_OK|MB_ICONINFORMATION "Please exit Mono from the system tray before running setup or uninstall." /SD IDOK
   Abort
   available:
 FunctionEnd
@@ -75,17 +76,17 @@ FunctionEnd
 Function .onInit
 !if "${APP_ARCH}" == "x64"
   ${IfNot} ${RunningX64}
-    MessageBox MB_OK|MB_ICONSTOP "此安装包需要 64 位 Windows。32 位系统请下载 x86 安装包。" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "This installer requires 64-bit Windows. For 32-bit systems, please download the x86 installer." /SD IDOK
     Abort
   ${EndIf}
 !endif
   ${IfNot} ${AtLeastWin7}
-    MessageBox MB_OK|MB_ICONSTOP "Mono 需要 Windows 7 SP1 或更高版本。" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "Mono requires Windows 7 SP1 or newer." /SD IDOK
     Abort
   ${EndIf}
   ${If} ${IsWin7}
   ${AndIfNot} ${AtLeastServicePack} 1
-    MessageBox MB_OK|MB_ICONSTOP "请先安装 Windows 7 Service Pack 1。" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "Please install Windows 7 Service Pack 1." /SD IDOK
     Abort
   ${EndIf}
   SetShellVarContext current
@@ -126,7 +127,7 @@ Section "Mono" Main
   WriteRegStr HKCU "Software\Mono" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mono" "DisplayName" "Mono"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mono" "DisplayVersion" "${APP_VERSION}"
-  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mono" "Publisher" "Mono"
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mono" "Publisher" "Priyanuj Das"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mono" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mono" "DisplayIcon" "$INSTDIR\Mono.exe"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mono" "UninstallString" '"$INSTDIR\Uninstall.exe"'
@@ -138,7 +139,7 @@ Section "Mono" Main
   CreateShortcut "$SMPROGRAMS\Mono.lnk" "$INSTDIR\Mono.exe"
 SectionEnd
 
-Section "桌面快捷方式" Desktop
+Section "Desktop Shortcut" Desktop
   CreateShortcut "$DESKTOP\Mono.lnk" "$INSTDIR\Mono.exe"
 SectionEnd
 

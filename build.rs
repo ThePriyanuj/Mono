@@ -97,6 +97,8 @@ fn main() {
         resource.set("ProductName", "Mono");
         resource.set("FileDescription", "Mono - Minimalist Timer");
         resource.set("ProductVersion", env!("CARGO_PKG_VERSION"));
+        resource.set("CompanyName", "Priyanuj Das");
+        resource.set("LegalCopyright", "Copyright (c) 2026 Priyanuj Das");
         resource.set_manifest_file("app.manifest");
         resource.compile().expect("Windows application resources");
     }
