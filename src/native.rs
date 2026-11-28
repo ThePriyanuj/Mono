@@ -388,10 +388,12 @@ pub fn place_mini(window: &slint::Window, parent: &slint::Window) {
         if GetMonitorInfoW(MonitorFromWindow(parent_hwnd, MONITOR_DEFAULTTONEAREST), &mut info) == 0 { return; }
         let scale = window.scale_factor();
         let size = window.size();
-        let margin_right = (8.0 * scale) as i32;
-        let margin_top = (42.0 * scale) as i32;
-        let x = (info.rcWork.right - size.width as i32 - margin_right).clamp(info.rcWork.left, (info.rcWork.right - size.width as i32).max(info.rcWork.left));
-        let y = (info.rcWork.top + margin_top).clamp(info.rcWork.top, (info.rcWork.bottom - size.height as i32).max(info.rcWork.top));
+        let margin_top = (24.0 * scale) as i32;
+        let work_width = info.rcWork.right - info.rcWork.left;
+        let x = (info.rcWork.left + (work_width - size.width as i32) / 2)
+            .clamp(info.rcWork.left, (info.rcWork.right - size.width as i32).max(info.rcWork.left));
+        let y = (info.rcWork.top + margin_top)
+            .clamp(info.rcWork.top, (info.rcWork.bottom - size.height as i32).max(info.rcWork.top));
         window.set_position(slint::PhysicalPosition::new(x, y));
     }
 }
