@@ -45,7 +45,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     slint::platform::set_platform(Box::new(Canvas { windows: windows.clone() }))?;
     let ui = MainWindow::new()?;
     ui.global::<SwatchArtwork>().on_render(swatch_artwork::render);
-    let language = std::env::args().nth(2).and_then(|v| v.parse::<i32>().ok()).unwrap_or(0).clamp(0, 2);
+    let language = std::env::args().nth(2).and_then(|v| v.parse::<i32>().ok()).unwrap_or(0).clamp(0, 3);
     i18n::select(language); ui.set_language_index(language);
     let light = std::env::args().nth(3).is_some_and(|v| v == "light");
     ui.global::<Theme>().set_dark(!light); ui.set_theme_index(if light {1} else {0});
