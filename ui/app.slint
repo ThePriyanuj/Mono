@@ -906,6 +906,11 @@ export component MiniWindow inherits Window {
     in property<bool> chime-active: false;
     in property<string> chime-title: "CHIME";
     in property<string> chime-time: "18:00";
+
+    // Alert / Alarm properties
+    in property<bool> alert-active: false;
+    in property<string> alert-title: "ALARM";
+    in property<string> alert-time: "00:00:00";
     
     callback caption-action(string);
     // Main container: Set background to #010101 for complete see-through,
@@ -923,9 +928,36 @@ export component MiniWindow inherits Window {
                 mouse-cursor: pointer;
                 clicked => { root.caption-action("click"); }
                 // ==========================================
-                // 1. Hourly Chime View (Shown when chime-active == true)
+                // 1. Alert / Alarm View (Shown when alert-active == true)
                 // ==========================================
-                if root.chime-active: VerticalLayout {
+                if root.alert-active: VerticalLayout {
+                    width: 100%;
+                    height: 100%;
+                    alignment: center;
+                    spacing: 2px;
+                    Text {
+                        text: root.alert-title;
+                        color: #888888;
+                        font-family: Typography.latin-family;
+                        font-size: 11px;
+                        font-weight: 500;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                    Text {
+                        text: root.alert-time;
+                        color: #ffffff;
+                        font-family: Typography.number-family;
+                        font-size: 34px;
+                        font-weight: 600;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                }
+                // ==========================================
+                // 2. Hourly Chime View (Shown when chime-active == true && !alert-active)
+                // ==========================================
+                if root.chime-active && !root.alert-active: VerticalLayout {
                     width: 100%;
                     height: 100%;
                     alignment: center;
@@ -933,6 +965,7 @@ export component MiniWindow inherits Window {
                     Text {
                         text: root.chime-title;
                         color: #888888;
+                        font-family: Typography.latin-family;
                         font-size: 11px;
                         font-weight: 500;
                         horizontal-alignment: center;
@@ -942,16 +975,16 @@ export component MiniWindow inherits Window {
                         text: root.chime-time;
                         color: #ffffff;
                         font-family: Typography.number-family;
-                        font-size: 30px;
+                        font-size: 34px;
                         font-weight: 600;
                         horizontal-alignment: center;
                         vertical-alignment: center;
                     }
                 }
                 // ==========================================
-                // 2. Timer Digits View (Shown when chime-active == false)
+                // 3. Timer Digits View (Shown when !chime-active && !alert-active)
                 // ==========================================
-                if !root.chime-active: Rectangle {
+                if !root.chime-active && !root.alert-active: Rectangle {
                     width: 100%;
                     height: 100%;
                     // Crisp white timer numerals (dimmed to #888888 when paused)
@@ -981,11 +1014,13 @@ export component MiniWindow inherits Window {
 }
 
 export component AlertWindow inherits Window {
-    title: @tr("Mono 提醒"); width: 360px;
-    height: (root.clock-chime ? 132px : root.warning ? 146px : 192px) + alert-message.preferred-height;
-    background: Theme.bg; default-font-family: Typography.body-family;
-    icon: @image-url("../assets/logo.svg");
+    title: "MonoAlert";
+    no-frame: true;
     always-on-top: true;
+    preferred-width: 180px;
+    preferred-height: 52px;
+    background: #010101;
+    icon: @image-url("../assets/logo.svg");
     in property<string> heading;
     in property<string> label;
     in property<bool> warning;
@@ -993,18 +1028,43 @@ export component AlertWindow inherits Window {
     in property<bool> clock-chime;
     in property<[string]> quick-labels;
     callback dismiss(); callback quick-round(int); callback restart();
-    VerticalLayout { padding: 22px; spacing: 14px;
-        EmphasisText { text: root.heading; color: Theme.accent-text; font-size: 24px; height: 34px; }
-        alert-message := Text { text: root.label; color: Theme.text; font-size: 15px; wrap: word-wrap; vertical-stretch: 0; }
-        if !root.warning && !root.clock-chime: HorizontalLayout { spacing: 8px; height: 32px;
-            for value[index] in root.quick-labels: ActionButton {
-                label: value; quiet: true; preferred-height: 32px; min-height: 28px; text-size: 12px;
-                clicked => { root.quick-round(index); }
+    Rectangle {
+        background: #010101;
+        width: 100%;
+        height: 100%;
+        WindowMoveArea {
+            width: 100%;
+            height: 100%;
+            TouchArea {
+                width: 100%;
+                height: 100%;
+                mouse-cursor: pointer;
+                clicked => { root.dismiss(); }
+                VerticalLayout {
+                    width: 100%;
+                    height: 100%;
+                    alignment: center;
+                    spacing: 2px;
+                    Text {
+                        text: root.heading;
+                        color: #888888;
+                        font-family: Typography.latin-family;
+                        font-size: 11px;
+                        font-weight: 500;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                    Text {
+                        text: root.label;
+                        color: #ffffff;
+                        font-family: Typography.number-family;
+                        font-size: 34px;
+                        font-weight: 600;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                    }
+                }
             }
-        }
-        HorizontalLayout { spacing: 8px; height: 40px;
-            if root.countdown && !root.warning: ActionButton { label: @tr("再来一轮"); clicked => { root.restart(); } }
-            ActionButton { label: @tr("我知道了"); primary: true; clicked => { root.dismiss(); } }
         }
     }
 }

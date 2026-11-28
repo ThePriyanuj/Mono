@@ -146,7 +146,10 @@ impl App {
     }
     fn set_compact(&mut self, compact: bool) {
         self.commit(); self.compact = compact; self.refresh();
-        if !compact { self.mini.set_chime_active(false); }
+        if !compact {
+            self.mini.set_chime_active(false);
+            self.mini.set_alert_active(false);
+        }
         if let Some(ui) = self.ui.upgrade() {
             if compact {
                 native::configure_chrome(self.mini.window(), true);
@@ -470,6 +473,7 @@ impl App {
         }
     }
     fn close_alert(&mut self) {
+        self.mini.set_alert_active(false);
         if let Some(alert) = self.alert.take() {
             // Dismissing an older window must not stop the sound of a newer reminder.
             if self.sound_owner.as_deref() == Some(alert.token.as_str()) {
@@ -571,9 +575,14 @@ fn ensure_alert_window(controller: &Controller) -> Option<AlertWindow> {
 }
 
 fn show_alert_window(controller: &Controller, ui: &AlertWindow) {
-    let parent = controller.borrow().ui.upgrade();
-    let state = controller.borrow();
-    show_owned(ui, if state.compact { Some(state.mini.window()) } else { parent.as_ref().map(|main| main.window()) });
+    let _ = ui.show();
+    if let Some(hwnd) = native::hwnd(ui.window()) {
+        native::apply_mini_transparent_layered(hwnd);
+        let parent = controller.borrow().ui.upgrade();
+        if let Some(main) = parent {
+            native::place_mini(ui.window(), main.window());
+        }
+    }
 }
 
 fn present_alert(controller: &Controller) {
@@ -599,6 +608,18 @@ fn present_alert(controller: &Controller) {
     ui.set_heading(i18n::t(&alert.title).into());
     ui.set_label(if alert.default_label { i18n::t(&alert.label).into() } else { alert.label.clone().into() });
     ui.set_warning(alert.warning); ui.set_countdown(alert.countdown);
+    let is_compact = controller.borrow().compact;
+    if is_compact {
+        {
+            let mut app = controller.borrow_mut();
+            app.mini.set_alert_active(true);
+            app.mini.set_alert_title(i18n::t(&alert.title).into());
+            app.mini.set_alert_time(if alert.default_label { i18n::t(&alert.label).into() } else { alert.label.clone().into() });
+            app.alert = Some(alert);
+            app.refresh_alert_options();
+        }
+        return;
+    }
     {
         let mut app = controller.borrow_mut();
         app.alert = Some(alert); app.refresh_alert_options();
@@ -1083,6 +1104,10 @@ fn bind(controller: &Controller, ui: &MainWindow) {
         if let Some(app) = weak.upgrade() {
             match verb.as_str() {
                 "click" => {
+                    if app.borrow().mini.get_alert_active() {
+                        app.borrow_mut().close_alert();
+                        return;
+                    }
                     let is_chime = app.borrow().mini.get_chime_active();
                     if is_chime {
                         let is_double_click = if let Some((instant, timer)) = click_state.borrow_mut().take() {
