@@ -9,9 +9,9 @@ import "../assets/fonts/SarasaUiSC-Bold.ttf";
 // Keep the bundled language signal and use the actual Regular/Bold font faces.
 export global Typography {
     private property<string> language-family: @tr("Microsoft YaHei UI");
-    out property<string> body-family: self.language-family == self.latin-family ? self.latin-family : "Mono Sarasa UI SC";
     out property<string> latin-family: "Segoe UI";
-    out property<bool> cjk: self.body-family != self.latin-family;
+    out property<string> body-family: self.language-family == "Nirmala UI" ? "Nirmala UI" : (self.language-family == self.latin-family ? self.latin-family : "Mono Sarasa UI SC");
+    out property<bool> cjk: self.body-family == "Mono Sarasa UI SC";
     // Sarasa UI SC ships its own Bold face at 700.
     out property<int> emphasis-weight: self.cjk ? 700 : 600;
     out property<length> heading-size: 15px;

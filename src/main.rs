@@ -77,7 +77,7 @@ fn finish_label(engine: &Engine, timer: &data::Countdown) -> String {
     let end = Local::now() + chrono::Duration::milliseconds(engine.remaining(timer).min(360_000_000) as i64);
     let clock = if end.date_naive() == Local::now().date_naive() { end.format("%H:%M").to_string() }
         else { format!("{} {}", i18n::date(end.date_naive()), end.format("%H:%M")) };
-    if i18n::language() == 2 { format!("{} {}", i18n::t("结束"), clock) } else { format!("{} {}", clock, i18n::t("结束")) }
+    if i18n::language() == 2 || i18n::language() == 3 { format!("{} {}", i18n::t("结束"), clock) } else { format!("{} {}", clock, i18n::t("结束")) }
 }
 
 fn sync_model<T: Clone + PartialEq + 'static>(model: &VecModel<T>, rows: Vec<T>) {
@@ -1021,7 +1021,7 @@ fn bind(controller: &Controller, ui: &MainWindow) {
     });
     action!(on_change_language, |app, language| {
         let mut app = app.borrow_mut();
-        app.engine.doc.settings.language = language.clamp(0, 2);
+        app.engine.doc.settings.language = language.clamp(0, 3);
         app.relocalize(); app.commit(); app.refresh();
     });
     action!(on_change_startup, |app| {

@@ -670,7 +670,7 @@ export component MainWindow inherits Window {
                     language-content := VerticalLayout { padding: 18px; spacing: 10px; alignment: start;
                         SectionTitle { text: @tr("语言"); }
                         SelectBox {
-                            choices: [@tr("简体中文"), @tr("繁體中文"), "English", "हिन्दी (Hindi)"];
+                            choices: [@tr("简体中文"), @tr("繁體中文"), "English", "हिन्दी"];
                             selected <=> root.language-index;
                             changed(index) => { root.change-language(index); }
                         }
