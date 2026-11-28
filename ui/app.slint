@@ -899,8 +899,8 @@ export component MiniWindow inherits Window {
     title: "MiniTimer";
     no-frame: true;
     always-on-top: true;
-    preferred-width: 170px;
-    preferred-height: 48px;
+    preferred-width: 180px;
+    preferred-height: 52px;
     min-width: 140px;
     min-height: 38px;
     icon: @image-url("../assets/logo.svg");
@@ -924,8 +924,7 @@ export component MiniWindow inherits Window {
     in property<string> alert-time: "00:00:00";
     
     callback caption-action(string);
-    // Main container: Set background to #010101 for complete see-through,
-    // or #000000 with border for a minimal dark floating pill.
+    // Main container: Set background to #010101 for complete see-through
     Rectangle {
         background: #010101; // completely transparent background
         width: 100%;
@@ -951,7 +950,8 @@ export component MiniWindow inherits Window {
                         color: #888888;
                         font-family: Typography.latin-family;
                         font-size: 11px;
-                        font-weight: 500;
+                        font-weight: 600;
+                        letter-spacing: 1.5px;
                         horizontal-alignment: center;
                         vertical-alignment: center;
                     }
@@ -978,7 +978,8 @@ export component MiniWindow inherits Window {
                         color: #888888;
                         font-family: Typography.latin-family;
                         font-size: 11px;
-                        font-weight: 500;
+                        font-weight: 600;
+                        letter-spacing: 1.5px;
                         horizontal-alignment: center;
                         vertical-alignment: center;
                     }
@@ -1028,7 +1029,7 @@ export component AlertWindow inherits Window {
     title: "MonoAlert";
     no-frame: true;
     always-on-top: true;
-    preferred-width: 180px;
+    preferred-width: 190px;
     preferred-height: 52px;
     background: #010101;
     icon: @image-url("../assets/logo.svg");
@@ -1061,7 +1062,8 @@ export component AlertWindow inherits Window {
                         color: #888888;
                         font-family: Typography.latin-family;
                         font-size: 11px;
-                        font-weight: 500;
+                        font-weight: 600;
+                        letter-spacing: 1.5px;
                         horizontal-alignment: center;
                         vertical-alignment: center;
                     }

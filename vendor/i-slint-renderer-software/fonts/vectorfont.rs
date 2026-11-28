@@ -258,7 +258,16 @@ impl VectorFont {
                     .render(&mut scaler, glyph_id.get())?;
 
                 let placement = image.placement;
-                let alpha_map: Rc<[u8]> = image.data.into();
+                let mut data = image.data;
+                // Sharpen coverage map to eliminate color-key fringing on transparent layered windows.
+                for alpha in data.iter_mut() {
+                    if *alpha < 36 {
+                        *alpha = 0;
+                    } else {
+                        *alpha = ((*alpha as u16 - 36) * 255 / (255 - 36)) as u8;
+                    }
+                }
+                let alpha_map: Rc<[u8]> = data.into();
 
                 Some(RenderableVectorGlyph {
                     x: Fixed::from_integer(placement.left),

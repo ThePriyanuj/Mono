@@ -177,6 +177,16 @@ impl FontFace {
                     ((u16::from(rgb[0]) + u16::from(rgb[1]) + u16::from(rgb[2]) + 1) / 3) as u8
                 }).collect();
             }
+            // Sharpen coverage map to eliminate color-key fringing on transparent layered windows.
+            // Alpha values below 36 (faint subpixel bleeding) become 0 so they punch out to 100% transparent
+            // instead of becoming opaque dark fringe pixels against LWA_COLORKEY.
+            for alpha in coverage.iter_mut() {
+                if *alpha < 36 {
+                    *alpha = 0;
+                } else {
+                    *alpha = ((*alpha as u16 - 36) * 255 / (255 - 36)) as u8;
+                }
+            }
             Some(GlyphImage { left: bounds.left, top: bounds.top.checked_neg()?, width, height, coverage })
         }
     }

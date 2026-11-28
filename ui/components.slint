@@ -11,7 +11,7 @@ export global Typography {
     private property<string> language-family: @tr("Microsoft YaHei UI");
     out property<string> latin-family: "Peyton";
     out property<string> body-family: self.language-family == "Nirmala UI" ? "Nirmala UI" : (self.language-family == self.latin-family ? self.latin-family : "Mono Sarasa UI SC");
-    out property<string> number-family: self.body-family == "Peyton" ? "Peyton" : "Bahnschrift";
+    out property<string> number-family: "Bahnschrift";
     out property<bool> cjk: self.body-family == "Mono Sarasa UI SC";
     // Sarasa UI SC ships its own Bold face at 700.
     out property<int> emphasis-weight: self.cjk ? 700 : 600;
