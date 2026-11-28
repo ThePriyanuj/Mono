@@ -1,4 +1,4 @@
-Timoa Windows 7 x86 audio component
+Mono Windows 7 x86 audio component
 Built from unmodified FFmpeg source commit 46d899d7a02bc63237472cc4897258d5ddf274ac.
 Architecture: i686 / 32-bit Windows, _WIN32_WINNT=0x0601.
 Same audio codecs and demuxers as the x64 component.

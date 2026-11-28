@@ -76,7 +76,9 @@ unsafe fn add_tray(hwnd: HWND) {
         icon.cbSize = std::mem::size_of_val(&icon) as u32;
         icon.hWnd = hwnd; icon.uID = 1; icon.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
         icon.uCallbackMessage = TRAY_MESSAGE;
-        icon.hIcon = LoadImageW(GetModuleHandleW(std::ptr::null()), 1usize as _, IMAGE_ICON, 32, 32, LR_SHARED) as _;
+        let cx_sm = GetSystemMetrics(SM_CXSMICON);
+        let cy_sm = GetSystemMetrics(SM_CYSMICON);
+        icon.hIcon = LoadImageW(GetModuleHandleW(std::ptr::null()), 1usize as _, IMAGE_ICON, cx_sm, cy_sm, LR_SHARED) as _;
         if icon.hIcon.is_null() { icon.hIcon = LoadIconW(std::ptr::null_mut(), IDI_APPLICATION); }
         put_tip(&mut icon, i18n::t("Mono · 专注此刻"));
         Shell_NotifyIconW(NIM_ADD, &icon);
@@ -202,11 +204,15 @@ pub fn theme_frame(window: &slint::Window, owner: Option<HWND>, palette: FramePa
 pub fn set_window_icon(hwnd: HWND) {
     unsafe {
         let instance = GetModuleHandleW(std::ptr::null());
-        let icon_big = LoadImageW(instance, 1usize as _, IMAGE_ICON, 32, 32, LR_SHARED);
+        let cx_big = GetSystemMetrics(SM_CXICON);
+        let cy_big = GetSystemMetrics(SM_CYICON);
+        let icon_big = LoadImageW(instance, 1usize as _, IMAGE_ICON, cx_big, cy_big, LR_SHARED);
         if !icon_big.is_null() {
             SendMessageW(hwnd, WM_SETICON, ICON_BIG as _, icon_big as _);
         }
-        let icon_small = LoadImageW(instance, 1usize as _, IMAGE_ICON, 16, 16, LR_SHARED);
+        let cx_sm = GetSystemMetrics(SM_CXSMICON);
+        let cy_sm = GetSystemMetrics(SM_CYSMICON);
+        let icon_small = LoadImageW(instance, 1usize as _, IMAGE_ICON, cx_sm, cy_sm, LR_SHARED);
         if !icon_small.is_null() {
             SendMessageW(hwnd, WM_SETICON, ICON_SMALL as _, icon_small as _);
         }
@@ -388,7 +394,6 @@ pub fn startup(enabled: bool) -> Result<(), String> {
             let command = wide(format!("\"{}\" --startup", exe.display()));
             RegSetValueExW(key, name.as_ptr(), 0, REG_SZ, command.as_ptr().cast(), (command.len() * 2) as u32)
         } else {
-            let _ = RegDeleteValueW(key, wide("TIMO").as_ptr());
             RegDeleteValueW(key, name.as_ptr())
         };
         RegCloseKey(key);
@@ -409,13 +414,11 @@ pub fn startup_enabled() -> bool {
     let expected = format!("\"{}\" --startup", exe.display());
     unsafe {
         let key = wide("Software\\Microsoft\\Windows\\CurrentVersion\\Run");
-        let mut name = wide("Mono");
+        let name = wide("Mono");
         let mut size = 0u32;
         if RegGetValueW(HKEY_CURRENT_USER, key.as_ptr(), name.as_ptr(), RRF_RT_REG_SZ,
             std::ptr::null_mut(), std::ptr::null_mut(), &mut size) != 0 || !(2..=65536).contains(&size) {
-            name = wide("TIMO");
-            if RegGetValueW(HKEY_CURRENT_USER, key.as_ptr(), name.as_ptr(), RRF_RT_REG_SZ,
-                std::ptr::null_mut(), std::ptr::null_mut(), &mut size) != 0 || !(2..=65536).contains(&size) { return false; }
+            return false;
         }
         let mut buffer = vec![0u16; (size as usize).div_ceil(2)];
         if RegGetValueW(HKEY_CURRENT_USER, key.as_ptr(), name.as_ptr(), RRF_RT_REG_SZ,

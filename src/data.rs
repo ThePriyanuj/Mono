@@ -103,7 +103,7 @@ pub struct Document {
     pub stopwatch: Stopwatch,
 }
 impl Default for Document {
-    fn default() -> Self { Self { format: "TIMO.Native.v1".into(), settings: Settings::default(),
+    fn default() -> Self { Self { format: "Mono.Native.v1".into(), settings: Settings::default(),
         alarms: vec![], countdowns: vec![], total_focus_ms: 0, focus_stats_initialized: false, stopwatch: Stopwatch::default(), focus_days: vec![],
         countdown_names: vec![], alarm_names: vec![], name_history_initialized: false } }
 }
@@ -113,12 +113,11 @@ pub struct Folders { pub roaming: PathBuf, pub local: PathBuf }
 impl Folders {
     pub fn system() -> Self {
         let profile = std::env::var_os("USERPROFILE").map(PathBuf::from).unwrap_or_default();
-        Self {
-            roaming: std::env::var_os("APPDATA").map(PathBuf::from)
-                .unwrap_or_else(|| profile.join("AppData/Roaming")).join("TIMO"),
-            local: std::env::var_os("LOCALAPPDATA").map(PathBuf::from)
-                .unwrap_or_else(|| profile.join("AppData/Local")).join("TIMO"),
-        }
+        let roaming = std::env::var_os("APPDATA").map(PathBuf::from)
+            .unwrap_or_else(|| profile.join("AppData/Roaming")).join("Mono");
+        let local = std::env::var_os("LOCALAPPDATA").map(PathBuf::from)
+            .unwrap_or_else(|| profile.join("AppData/Local")).join("Mono");
+        Self { roaming, local }
     }
     pub fn data(&self) -> PathBuf { self.roaming.join("data.json") }
     pub fn custom(&self) -> PathBuf { self.roaming.join("sounds/custom.wav") }
@@ -185,7 +184,7 @@ pub fn previous_occurrence(before: i64, hour: u32, minute: u32, days: u8) -> Opt
 }
 
 pub fn sanitize(mut doc: Document) -> Document {
-    doc.format = "TIMO.Native.v1".into();
+    doc.format = "Mono.Native.v1".into();
     doc.settings.default_sound = sound(doc.settings.default_sound);
     doc.settings.custom_name = text(&doc.settings.custom_name);
     if !doc.settings.width.is_finite() { doc.settings.width = 480.; }
@@ -254,7 +253,7 @@ pub fn parse(bytes: &[u8]) -> Result<Document, String> {
     let bytes = bytes.strip_prefix(&[0xef, 0xbb, 0xbf]).unwrap_or(bytes);
     let value: Value = serde_json::from_slice(bytes).map_err(|_| "这不是有效的 Mono 备份文件。")?;
     if let Some(format) = field(&value, "format") {
-        if format.as_str() != Some("TIMO.Native.v1") { return Err("无法识别这个文件，请选择 Mono 导出的 JSON 备份。".into()); }
+        if format.as_str() != Some("Mono.Native.v1") { return Err("无法识别这个文件，请选择 Mono 导出的 JSON 备份。".into()); }
         if !value.get("settings").is_some_and(Value::is_object)
             || !value.get("alarms").is_some_and(Value::is_array)
             || !value.get("countdowns").is_some_and(Value::is_array) {

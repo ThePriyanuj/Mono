@@ -1,6 +1,6 @@
 > 以下为合并前 Win7 独立源码的历史记录。当前统一 Windows 构建与验证范围见 [WINDOWS-SUPPORT.md](WINDOWS-SUPPORT.md)。
 
-# Timoa 1.1.5 · Windows 兼容版本
+# Mono 1.1.5 · Windows 兼容版本
 
 此目录是从正式版提交 `03be438d34ab1592a5226d40401ee71b9d93ec18` 独立复制的兼容源码。
 不与正常版共享源文件，不修改正常版分支。后续兼容修改应继续在此目录维护。
@@ -50,7 +50,7 @@ Slint 官方桌面支持范围主要为 Windows 10 / 11；本兼容适配不代�
 rustup toolchain install 1.99.0-x86_64-pc-windows-gnu --profile minimal --component rust-src
 rustup target add --toolchain 1.99.0-x86_64-pc-windows-gnu i686-pc-windows-gnu
 rustup override set 1.99.0-x86_64-pc-windows-gnu
-$env:CARGO_TARGET_DIR = 'D:\TimoaBuild\target-compat'
+$env:CARGO_TARGET_DIR = 'D:\MonoBuild\target-compat'
 .\build.ps1 -Architecture All -Setup -ToolchainBin 'D:\w64devkit\bin' -NsisCompiler 'D:\w64devkit\share\nsis\Bin\makensis.exe'
 ```
 

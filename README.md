@@ -1,12 +1,12 @@
-<p align="center"><img src="assets/logo.svg" width="88" height="88" alt="Timoa icon" /></p>
-<h1 align="center">Timoa</h1>
+<p align="center"><img src="assets/logo.svg" width="88" height="88" alt="Mono icon" /></p>
+<h1 align="center">Mono</h1>
 <p align="center">轻量级 Windows 倒计时、闹钟与专注计时工具<br/>A lightweight countdown timer, alarm clock and focus timer for Windows.</p>
-<p align="center"><a href="README.en.md">English</a> · <a href="https://github.com/mofan6/Timoa/releases/latest">下载 Download</a> · <a href="https://github.com/mofan6/Timoa/issues">反馈 Issues</a></p>
+<p align="center"><a href="README.en.md">English</a> · <a href="https://github.com/mofan6/Mono/releases/latest">下载 Download</a> · <a href="https://github.com/mofan6/Mono/issues">反馈 Issues</a></p>
 
-![Timoa 界面预览：倒计时、闹钟、一周安排与设置](assets/timoa-overview-2026-10-23.png)
+![Mono 界面预览：倒计时、闹钟、一周安排与设置](assets/mono-overview-2026-10-23.png)
 
 <p align="center">
-  <img src="assets/mini-window.png" width="516" alt="Timoa 精简悬浮窗：专注倒计时与预计结束时间" />
+  <img src="assets/mini-window.png" width="516" alt="Mono 精简悬浮窗：专注倒计时与预计结束时间" />
   <br />
   <sub>精简悬浮窗</sub>
 </p>
@@ -17,8 +17,8 @@
 
 | 架构 | 便携版 | 安装包 |
 | --- | --- | --- |
-| 64 位 x64 | [Timoa-1.3.1-windows-x64.exe](https://github.com/mofan6/Timoa/releases/download/v1.3.1/Timoa-1.3.1-windows-x64.exe) | [Timoa-1.3.1-windows-x64-setup.exe](https://github.com/mofan6/Timoa/releases/download/v1.3.1/Timoa-1.3.1-windows-x64-setup.exe) |
-| 32 位 x86 | [Timoa-1.3.1-windows-x86.exe](https://github.com/mofan6/Timoa/releases/download/v1.3.1/Timoa-1.3.1-windows-x86.exe) | [Timoa-1.3.1-windows-x86-setup.exe](https://github.com/mofan6/Timoa/releases/download/v1.3.1/Timoa-1.3.1-windows-x86-setup.exe) |
+| 64 位 x64 | [Mono-1.3.1-windows-x64.exe](https://github.com/mofan6/Mono/releases/download/v1.3.1/Mono-1.3.1-windows-x64.exe) | [Mono-1.3.1-windows-x64-setup.exe](https://github.com/mofan6/Mono/releases/download/v1.3.1/Mono-1.3.1-windows-x64-setup.exe) |
+| 32 位 x86 | [Mono-1.3.1-windows-x86.exe](https://github.com/mofan6/Mono/releases/download/v1.3.1/Mono-1.3.1-windows-x86.exe) | [Mono-1.3.1-windows-x86-setup.exe](https://github.com/mofan6/Mono/releases/download/v1.3.1/Mono-1.3.1-windows-x86-setup.exe) |
 
 目标系统为 Windows 7 SP1、8、8.1、10、11。x86 需要 SSE2，可通过 WOW64 在 x64 Windows 上运行；没有单独的 Windows 11 32 位系统。无需另装 .NET、VC++、Java 或 WebView2。
 
@@ -51,9 +51,9 @@
 
 - JSON 备份包含计划、设置、主题、报时开关、名称历史、下一轮快捷时长、循环偏好和专注统计，**不包含自定义音频**。
 - 恢复备份前会保存当前数据到 `data-before-import.json`。
-- 数据目录沿用 `%APPDATA%\TIMO`，以便从 TIMO 升级后继续使用原来的数据。
+- 数据目录沿用 `%APPDATA%\Mono`，以便从 Mono 升级后继续使用原来的数据。
 - 自定义音频位于上述目录中的 `sounds` 文件夹；需要时可单独备份。
-- 音频解码缓存位于 `%LOCALAPPDATA%\TIMO\codecs`；首次导入音频无需联网。
+- 音频解码缓存位于 `%LOCALAPPDATA%\Mono\codecs`；首次导入音频无需联网。
 - 卸载保留用户数据。请先从托盘退出旧版，再使用新版。
 
 ## 构建与许可
@@ -73,7 +73,7 @@ Windows countdown timer, stopwatch, desktop alarm clock, focus timer, floating t
 
 ## 致谢 / Acknowledgements
 
-感谢 [@malinfossum](https://github.com/malinfossum) 的 [Tidsro](https://github.com/malinfossum/tidsro) 项目：Timoa 的最初灵感与六段基础铃声来自这个项目。
+感谢 [@malinfossum](https://github.com/malinfossum) 的 [Tidsro](https://github.com/malinfossum/tidsro) 项目：Mono 的最初灵感与六段基础铃声来自这个项目。
 
 Thank you to [@malinfossum](https://github.com/malinfossum) and [Tidsro](https://github.com/malinfossum/tidsro) for the initial inspiration and the six original chimes.
 

@@ -12,7 +12,7 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
-FAMILY = "Timoa Sarasa UI SC"
+FAMILY = "Mono Sarasa UI SC"
 MASTERS = {
     "Regular": "81fc5857cbc9b05a16a75c7ad3e848032df52dddd29192f14b48d4b449c973f7",
     "Bold": "b3e6ef6ce5df339d103fcfa9a146d8338c67eb48333308397861d97b4408aca9",
@@ -73,8 +73,8 @@ def main():
         job.populate(unicodes=retained)
         job.subset(font)
         # Distinct internal names avoid colliding with installed full masters.
-        replacements = {1: FAMILY, 2: style, 3: f"Timoa-Sarasa-1.0.42-{style}-subset",
-                        4: f"{FAMILY} {style}", 6: f"TimoaSarasaUiSC-{style}",
+        replacements = {1: FAMILY, 2: style, 3: f"Mono-Sarasa-1.0.42-{style}-subset",
+                        4: f"{FAMILY} {style}", 6: f"MonoSarasaUiSC-{style}",
                         16: FAMILY, 17: style}
         for entry in font["name"].names:
             if entry.nameID in replacements:

@@ -1,6 +1,6 @@
 # 致谢 / Acknowledgements
 
-感谢 [@malinfossum](https://github.com/malinfossum) 的 [Tidsro](https://github.com/malinfossum/tidsro) 项目。Timoa 的最初灵感与内置铃声来自这个项目。
+感谢 [@malinfossum](https://github.com/malinfossum) 的 [Tidsro](https://github.com/malinfossum/tidsro) 项目。Mono 的最初灵感与内置铃声来自这个项目。
 
 Thank you to [@malinfossum](https://github.com/malinfossum) and [Tidsro](https://github.com/malinfossum/tidsro) for the initial inspiration and the built-in chimes.
 

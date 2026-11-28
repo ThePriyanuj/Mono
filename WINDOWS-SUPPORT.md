@@ -22,7 +22,7 @@ Slint 的系统字体查询同样动态检测 SystemParametersInfoForDpi；新�
 Rust 1.99.0 x86_64-pc-windows-gnu、rust-src、i686-pc-windows-gnu 启动对象与完整 x86 MinGW CRT；Slint 1.18.1 与锁定依赖；w64devkit 2.10.1、NSIS。
 
 ```powershell
-$env:CARGO_TARGET_DIR = 'D:\TimoaBuild\target'
+$env:CARGO_TARGET_DIR = 'D:\MonoBuild\target'
 .\build.ps1 -Architecture All -Setup -ToolchainBin 'D:\w64devkit\bin' -NsisCompiler 'D:\w64devkit\share\nsis\Bin\makensis.exe'
 ```
 
@@ -38,7 +38,7 @@ $env:CARGO_TARGET_DIR = 'D:\TimoaBuild\target'
 
 主题渐变与名称菜单阴影使用可供两种渲染路径使用的 SVG 资源。1.3.1 的主题按钮按实际物理像素尺寸生成 SVG，并根据屏幕缩放固定圆角和边线；只缓存最近 32 份矢量图，避免拖动窗口时持续积累资源。默认 EXE 不包含 OpenGL/FemtoVG，且不进行 UPX 压缩；安装包通过 LZMA 压缩下载内容。普通 PE 可以按需映射代码页，避免启动时将整个压缩映像解到专用内存中；因此便携文件会比旧版更大。
 
-源码保留可选的 `gpu` 特性，开发者可在相同目标与链接参数的 Cargo 构建中加入 `--features gpu`，再用 `Timoa.exe --renderer=gpu` 启用。默认四份成品没有该特性，不能通过命令行加载一个未编译的 GPU 后端。
+源码保留可选的 `gpu` 特性，开发者可在相同目标与链接参数的 Cargo 构建中加入 `--features gpu`，再用 `Mono.exe --renderer=gpu` 启用。默认四份成品没有该特性，不能通过命令行加载一个未编译的 GPU 后端。
 
 ## 验证范围
 

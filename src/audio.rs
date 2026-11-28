@@ -108,7 +108,7 @@ fn decoder(folders: &Folders, cancel: &AtomicBool) -> Result<PathBuf, String> {
             let mut output = fs::File::create(staging.join(safe_name)).map_err(|e| e.to_string())?;
             std::io::copy(&mut entry, &mut output).map_err(|e| e.to_string())?;
         }
-        fs::write(staging.join("complete"), b"TIMO audio-only 20261015").map_err(|e| e.to_string())?;
+        fs::write(staging.join("complete"), b"MONO audio-only 20261015").map_err(|e| e.to_string())?;
         if target.exists() { fs::remove_dir_all(&target).map_err(|e| e.to_string())?; }
         fs::rename(&staging, &target).map_err(|e| e.to_string())?;
         Ok(executable)

@@ -15,12 +15,12 @@ python tools/subset-ui-fonts.py --master-dir PATH_TO_FULL_SARASA_UI_SC_FONTS
 ```
 
 When new CJK UI characters are missing, build.rs invokes this generator if
-`TIMO_FONT_PYTHON` and `TIMO_FONT_MASTER_DIR` are set (and fontTools is
+`MONO_FONT_PYTHON` and `MONO_FONT_MASTER_DIR` are set (and fontTools is
 available to that Python). The development preview build configures them.
 Otherwise the build gives a clear instruction instead of shipping missing
 Chinese UI glyphs. The coverage file is a build input, not a runtime resource.
 
-The subset's internal family is `Timoa Sarasa UI SC`, distinct from an
+The subset's internal family is `Mono Sarasa UI SC`, distinct from an
 installed full font. `manifest.json` records exact source and output hashes,
 sizes, coverage and tool version. Full masters remain in the development
 backup and are available from the linked official upstream release.

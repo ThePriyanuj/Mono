@@ -27,7 +27,7 @@
   "installerExecuted": false,
   "reports": [
     {
-      "file": "Timoa.exe",
+      "file": "Mono.exe",
       "bytes": 18056192,
       "sha256": "4B3984486E08B9D98FE53676CB0A4112D68D08298607C7517F868130F096E73A",
       "architecture": "x64",
@@ -424,7 +424,7 @@
       "role": "raw-application"
     },
     {
-      "file": "Timoa-1.1.5-windows-x64.exe",
+      "file": "Mono-1.1.5-windows-x64.exe",
       "bytes": 11035648,
       "sha256": "8FD46780B64AC4875C25344F4D81DB3E671C07A6AA36D3F268FBE1A7290992ED",
       "architecture": "x64",
@@ -496,7 +496,7 @@
       "role": "portable"
     },
     {
-      "file": "Timoa-1.1.5-windows-x64-setup.exe",
+      "file": "Mono-1.1.5-windows-x64-setup.exe",
       "bytes": 11340537,
       "sha256": "D62AFE198D1622FC0C35C330EF755E533536235495FAB775641F6A97D1402C4D",
       "architecture": "x64",
@@ -1023,7 +1023,7 @@
       "role": "dialog-plugin"
     },
     {
-      "file": "Timoa.exe",
+      "file": "Mono.exe",
       "bytes": 17548800,
       "sha256": "A96C41CFAE2DC06955F099AF91839014B4FC4145F298F46843819827A5C1F9E8",
       "architecture": "x86",
@@ -1494,7 +1494,7 @@
       "role": "raw-application"
     },
     {
-      "file": "Timoa-1.1.5-windows-x86.exe",
+      "file": "Mono-1.1.5-windows-x86.exe",
       "bytes": 10807808,
       "sha256": "7EDA525568699100A51DD6D0CD797104E145B9EB4AAF2D2D05D14EBC371B4609",
       "architecture": "x86",
@@ -1566,7 +1566,7 @@
       "role": "portable"
     },
     {
-      "file": "Timoa-1.1.5-windows-x86-setup.exe",
+      "file": "Mono-1.1.5-windows-x86-setup.exe",
       "bytes": 11098027,
       "sha256": "14DC6991E679B3849BEF2F91B773569577644BDE38015C19E5C29F06BB100932",
       "architecture": "x86",

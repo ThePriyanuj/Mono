@@ -5,7 +5,7 @@ param(
     [string]$NsisCompiler
 )
 $ErrorActionPreference='Stop'
-if (Test-Path Env:TIMO_SKIP_RESOURCES) { throw 'Unset TIMO_SKIP_RESOURCES before building release packages.' }
+if (Test-Path Env:MONO_SKIP_RESOURCES) { throw 'Unset MONO_SKIP_RESOURCES before building release packages.' }
 Set-Location -LiteralPath $PSScriptRoot
 $taskPackageVersion = [regex]::Match([IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Cargo.toml')), '(?m)^version\s*=\s*"([^"]+)"').Groups[1].Value
 if (!$taskPackageVersion) { throw 'Cannot read the application version from Cargo.toml.' }
@@ -63,12 +63,12 @@ foreach ($taskArch in $taskArchitectures) {
     $env:CC_x86_64_win7_windows_gnu='x86_64-w64-mingw32-gcc'
     $env:AR_i686_win7_windows_gnu='ar'
     $env:AR_x86_64_win7_windows_gnu='ar'
-    & cargo build --release --locked --bin Timoa --target $taskTarget -Z build-std=std,panic_abort -Z host-config -Z target-applies-to-host --config $taskHostConfig
+    & cargo build --release --locked --bin Mono --target $taskTarget -Z build-std=std,panic_abort -Z host-config -Z target-applies-to-host --config $taskHostConfig
     if ($LASTEXITCODE -ne 0) { throw "$taskArch build failed." }
     $taskDist=Join-Path $PSScriptRoot "dist\windows-$taskArch"
     New-Item -ItemType Directory -Path $taskDist -Force | Out-Null
-    $taskExe=Join-Path $taskDist "Timoa-$taskPackageVersion-windows-$taskArch.exe"
-    Copy-Item -LiteralPath (Join-Path $taskTargetDir "$taskTarget\release\Timoa.exe") -Destination $taskExe -Force
+    $taskExe=Join-Path $taskDist "Mono-$taskPackageVersion-windows-$taskArch.exe"
+    Copy-Item -LiteralPath (Join-Path $taskTargetDir "$taskTarget\release\Mono.exe") -Destination $taskExe -Force
     # Keep the executable as a normal, demand-paged PE image. Compress the
     # installer payload instead of unpacking the entire executable at startup.
     if ($Setup) {
@@ -77,7 +77,7 @@ foreach ($taskArch in $taskArchitectures) {
             if (!$taskNsis) { throw 'Pass -NsisCompiler for an NSIS compiler with x86/amd64 Unicode stubs and System plugins.' }
             $NsisCompiler=$taskNsis.Source
         }
-        & $NsisCompiler /V3 /INPUTCHARSET UTF8 /OUTPUTCHARSET UTF8 "/DAPP_VERSION=$taskPackageVersion" "/DAPP_ARCH=$taskArch" "/DAPP_EXE=$taskExe" "/DPACKAGE_DIR=$taskDist" 'installer\Timoa.nsi'
+        & $NsisCompiler /V3 /INPUTCHARSET UTF8 /OUTPUTCHARSET UTF8 "/DAPP_VERSION=$taskPackageVersion" "/DAPP_ARCH=$taskArch" "/DAPP_EXE=$taskExe" "/DPACKAGE_DIR=$taskDist" 'installer\Mono.nsi'
         if ($LASTEXITCODE -ne 0) { throw "$taskArch installer build failed." }
     }
     Get-ChildItem -LiteralPath $taskDist -File | Select-Object Name,Length

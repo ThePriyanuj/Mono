@@ -22,7 +22,7 @@ fn reports_and_raw_names_roundtrip() {
 
 #[test]
 fn old_profiles_default_reports_off_and_migrate_names_once() {
-    let mut document = data::parse(br#"{"format":"TIMO.Native.v1","settings":{},"alarms":[{"label":"Alarm","hour":8,"minute":0,"fireAt":2000000000}],"countdowns":[{"label":"Focus","originalMs":60000,"remainingMs":60000,"paused":true}]}"#).unwrap();
+    let mut document = data::parse(br#"{"format":"Mono.Native.v1","settings":{},"alarms":[{"label":"Alarm","hour":8,"minute":0,"fireAt":2000000000}],"countdowns":[{"label":"Focus","originalMs":60000,"remainingMs":60000,"paused":true}]}"#).unwrap();
     assert!(!document.settings.hourly_chime && !document.settings.half_hour_chime);
     assert_eq!(document.countdown_names, ["Focus"]);
     assert_eq!(document.alarm_names, ["Alarm"]);

@@ -862,7 +862,7 @@ impl i_slint_core::platform::Platform for Backend {
         }
         #[cfg(target_os = "windows")]
         if let Some(ctx) = _ctx.upgrade() {
-            // Timoa compatibility adaptation: resolve the Win10 DPI API at runtime.
+            // Mono compatibility adaptation: resolve the Win10 DPI API at runtime.
             // Win7 provides the same metrics in system pixels; normalize to 96 DPI.
             use windows::Win32::System::LibraryLoader::{GetModuleHandleW, GetProcAddress};
             use windows::Win32::Graphics::Gdi::{GetDC, GetDeviceCaps, ReleaseDC, LOGPIXELSY};

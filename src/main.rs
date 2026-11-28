@@ -874,7 +874,7 @@ fn about(controller: &Controller) {
     ui.on_licenses(move || { if let Some(app) = weak.upgrade() {
         let folders = app.borrow().folders.clone();
         let path = folders.roaming.join("licenses/Third-party-licenses.txt");
-        let mut text = concat!("Timoa\r\nApache License 2.0\r\n\r\n",
+        let mut text = concat!("Mono\r\nApache License 2.0\r\n\r\n",
             include_str!("../licenses/Apache-2.0.txt"), "\r\n\r\nSlint\r\n",
             include_str!("../licenses/Slint-Royalty-free-2.0.md"), "\r\n\r\nSarasa Gothic / Sarasa UI SC\r\n",
             include_str!("../licenses/Sarasa-Gothic-OFL.txt"), "\r\n\r\nFFmpeg\r\n",
@@ -1144,12 +1144,8 @@ fn bind(controller: &Controller, ui: &MainWindow) {
     ui.window().on_close_requested(move || { if let Some(app) = weak.upgrade() { app.borrow_mut().commit(); } slint::CloseRequestResponse::HideWindow });
 }
 
-fn trace(msg: &str) {
-    use std::io::Write;
-    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open("C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\bc76706c-758c-4f7e-ae08-dcada83a1f3f\\scratch\\mono_trace.log") {
-        let _ = writeln!(f, "[{}] {}", Local::now(), msg);
-    }
-}
+#[inline(always)]
+fn trace(_msg: &str) {}
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     trace("run() called");

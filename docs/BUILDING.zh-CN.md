@@ -1,6 +1,6 @@
 > 本文件保留早期版本的项目结构与历史开发资料。当前统一 x64 / x86 的目标系统、构建命令和检查范围以 [WINDOWS-SUPPORT.md](../WINDOWS-SUPPORT.md) 为准；下文旧构建步骤不适用于当前统一发布。
 
-# Timoa 1.1.0
+# Mono 1.1.0
 
 面向 Windows 10 / 11 x64 的中文倒计时与闹钟。
 
@@ -53,7 +53,7 @@ Windows 自带字体由系统动态使用，不是需要额外安装的运行库
 
 发布前备份与开机启动的静态审查记录见 `docs/代码审查.md`；未实际执行备份恢复、修改启动注册表或安装验证。
 
-数据目录 `%APPDATA%\TIMO`；解码缓存 `%LOCALAPPDATA%\TIMO\codecs`。
+数据目录 `%APPDATA%\Mono`；解码缓存 `%LOCALAPPDATA%\Mono\codecs`。
 首次运行复制旧版 `%APPDATA%\Tidsro\data.json` 与 `sounds/custom.wav`。
 不会修改 WPF 版的文件或开机启动项。旧版计时器只在其进程中存在，无法迁移正在运行的计时。
 请先退出旧版再用新版，避免重复闹钟以及全局快捷键争用。
@@ -111,4 +111,4 @@ FFmpeg 为 LGPL 2.1+ 的音频构建。对应源代码、配置与脚本在 `thi
 https://sourceforge.net/projects/nsis/files/NSIS%203/3.11/nsis-3.11.zip/download
 沿用素材的 Apache 版权声明保留在 `licenses/Apache-2.0.txt`。
 
-显示名称为 Timoa，沿用 `%APPDATA%\TIMO` 数据目录、JSON 格式与系统注册标识，保证从 TIMO 升级不丢数据。
+显示名称为 Mono，沿用 `%APPDATA%\Mono` 数据目录、JSON 格式与系统注册标识，保证从 Mono 升级不丢数据。

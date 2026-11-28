@@ -1,12 +1,12 @@
-<p align="center"><img src="assets/logo.svg" width="88" height="88" alt="Timoa icon" /></p>
-<h1 align="center">Timoa</h1>
+<p align="center"><img src="assets/logo.svg" width="88" height="88" alt="Mono icon" /></p>
+<h1 align="center">Mono</h1>
 <p align="center">A lightweight countdown timer, alarm clock and focus timer for Windows.</p>
-<p align="center"><a href="README.md">简体中文</a> · <a href="https://github.com/mofan6/Timoa/releases/latest">Download</a> · <a href="https://github.com/mofan6/Timoa/issues">Issues</a></p>
+<p align="center"><a href="README.md">简体中文</a> · <a href="https://github.com/mofan6/Mono/releases/latest">Download</a> · <a href="https://github.com/mofan6/Mono/issues">Issues</a></p>
 
-![Timoa interface: timers, alarms, weekly schedule and settings](assets/timoa-overview-en-2026-10-23.png)
+![Mono interface: timers, alarms, weekly schedule and settings](assets/mono-overview-en-2026-10-23.png)
 
 <p align="center">
-  <img src="assets/mini-window.png" width="516" alt="Timoa mini window showing the focus countdown and expected finish time" />
+  <img src="assets/mini-window.png" width="516" alt="Mono mini window showing the focus countdown and expected finish time" />
   <br />
   <sub>Mini window</sub>
 </p>
@@ -17,8 +17,8 @@ Version **1.3.1**. One source tree provides x64 and x86 builds with the same fea
 
 | Architecture | Portable EXE | Installer |
 | --- | --- | --- |
-| x64 | [Timoa-1.3.1-windows-x64.exe](https://github.com/mofan6/Timoa/releases/download/v1.3.1/Timoa-1.3.1-windows-x64.exe) | [Timoa-1.3.1-windows-x64-setup.exe](https://github.com/mofan6/Timoa/releases/download/v1.3.1/Timoa-1.3.1-windows-x64-setup.exe) |
-| x86 | [Timoa-1.3.1-windows-x86.exe](https://github.com/mofan6/Timoa/releases/download/v1.3.1/Timoa-1.3.1-windows-x86.exe) | [Timoa-1.3.1-windows-x86-setup.exe](https://github.com/mofan6/Timoa/releases/download/v1.3.1/Timoa-1.3.1-windows-x86-setup.exe) |
+| x64 | [Mono-1.3.1-windows-x64.exe](https://github.com/mofan6/Mono/releases/download/v1.3.1/Mono-1.3.1-windows-x64.exe) | [Mono-1.3.1-windows-x64-setup.exe](https://github.com/mofan6/Mono/releases/download/v1.3.1/Mono-1.3.1-windows-x64-setup.exe) |
+| x86 | [Mono-1.3.1-windows-x86.exe](https://github.com/mofan6/Mono/releases/download/v1.3.1/Mono-1.3.1-windows-x86.exe) | [Mono-1.3.1-windows-x86-setup.exe](https://github.com/mofan6/Mono/releases/download/v1.3.1/Mono-1.3.1-windows-x86-setup.exe) |
 
 Targets Windows 7 SP1, 8, 8.1, 10 and 11. x86 requires SSE2 and also runs through WOW64 on x64 Windows. Windows 11 has no x86 OS edition. No separate .NET, VC++, Java or WebView2 runtime installation is required.
 
@@ -49,7 +49,7 @@ Alarms cannot sound while the computer is shut down, asleep or the application i
 
 JSON backups contain plans, settings, theme and chime preferences, name history and focus statistics. **Custom audio files are not included.** A pre-import snapshot is saved as `data-before-import.json` before restoring a backup.
 
-For compatibility with earlier TIMO versions, user data remains in `%APPDATA%\TIMO`. Custom audio is stored in its `sounds` folder and may be backed up separately. Decoder files are cached in `%LOCALAPPDATA%\TIMO\codecs`; importing audio does not require a network connection.
+For compatibility with earlier Mono versions, user data remains in `%APPDATA%\Mono`. Custom audio is stored in its `sounds` folder and may be backed up separately. Decoder files are cached in `%LOCALAPPDATA%\Mono\codecs`; importing audio does not require a network connection.
 
 Uninstallation preserves user data. Exit an older version from the tray before running the new one.
 
@@ -73,6 +73,6 @@ Windows countdown timer, alarm clock, desktop timer, focus timer, study timer, e
 
 Thank you to [@malinfossum](https://github.com/malinfossum) and [Tidsro](https://github.com/malinfossum/tidsro) for the initial inspiration and the six original chimes.
 
-感谢 [@malinfossum](https://github.com/malinfossum) 的 Tidsro 项目，提供了 Timoa 最初的灵感与六段基础铃声。
+感谢 [@malinfossum](https://github.com/malinfossum) 的 Tidsro 项目，提供了 Mono 最初的灵感与六段基础铃声。
 
 <p align="center">Designed By MOTAN</p>

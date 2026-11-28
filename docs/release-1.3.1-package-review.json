@@ -13,7 +13,7 @@
   "functionalTestsPerformed": false,
   "reports": [
     {
-      "file": "Timoa.exe",
+      "file": "Mono.exe",
       "bytes": 19086336,
       "sha256": "913D731C09509B7BEAA66D94AD91A828A58E14A42395F20FB2A0878A810F3CE5",
       "architecture": "x64",
@@ -391,7 +391,7 @@
       "packageArchitecture": "x64"
     },
     {
-      "file": "Timoa-1.3.1-windows-x64.exe",
+      "file": "Mono-1.3.1-windows-x64.exe",
       "bytes": 19086336,
       "sha256": "913D731C09509B7BEAA66D94AD91A828A58E14A42395F20FB2A0878A810F3CE5",
       "architecture": "x64",
@@ -769,7 +769,7 @@
       "packageArchitecture": "x64"
     },
     {
-      "file": "Timoa-1.3.1-windows-x64-setup.exe",
+      "file": "Mono-1.3.1-windows-x64-setup.exe",
       "bytes": 11722003,
       "sha256": "06F1A002162BBA95F155795809CB78623FAC908480D8C06DCDE8F2D38B6258F7",
       "architecture": "x64",
@@ -1532,7 +1532,7 @@
       "packageArchitecture": "x64"
     },
     {
-      "file": "Timoa.exe",
+      "file": "Mono.exe",
       "bytes": 18586112,
       "sha256": "70760263FBF111987AD5474709D57C32C377680103A5F7B174923C1B30E5B978",
       "architecture": "x86",
@@ -1977,7 +1977,7 @@
       "packageArchitecture": "x86"
     },
     {
-      "file": "Timoa-1.3.1-windows-x86.exe",
+      "file": "Mono-1.3.1-windows-x86.exe",
       "bytes": 18586112,
       "sha256": "70760263FBF111987AD5474709D57C32C377680103A5F7B174923C1B30E5B978",
       "architecture": "x86",
@@ -2422,7 +2422,7 @@
       "packageArchitecture": "x86"
     },
     {
-      "file": "Timoa-1.3.1-windows-x86-setup.exe",
+      "file": "Mono-1.3.1-windows-x86-setup.exe",
       "bytes": 11744514,
       "sha256": "D182D6FBCFC4B116489F76B865D240DA616BA5B0FB79298706A6381270A4CF39",
       "architecture": "x86",
@@ -3190,24 +3190,24 @@
   ],
   "versionResources": [
     {
-      "file": "Timoa-1.3.1-windows-x64.exe",
+      "file": "Mono-1.3.1-windows-x64.exe",
       "version": "1.3.1",
-      "product": "Timoa"
+      "product": "Mono"
     },
     {
-      "file": "Timoa-1.3.1-windows-x64-setup.exe",
+      "file": "Mono-1.3.1-windows-x64-setup.exe",
       "version": "1.3.1.0",
-      "product": "Timoa"
+      "product": "Mono"
     },
     {
-      "file": "Timoa-1.3.1-windows-x86.exe",
+      "file": "Mono-1.3.1-windows-x86.exe",
       "version": "1.3.1",
-      "product": "Timoa"
+      "product": "Mono"
     },
     {
-      "file": "Timoa-1.3.1-windows-x86-setup.exe",
+      "file": "Mono-1.3.1-windows-x86-setup.exe",
       "version": "1.3.1.0",
-      "product": "Timoa"
+      "product": "Mono"
     }
   ]
 }

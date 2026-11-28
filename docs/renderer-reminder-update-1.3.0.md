@@ -8,7 +8,7 @@
 
 软件渲染器中的原生字体适配继续使用相同的字体匹配与字形编号，字形覆盖图由
 DirectWrite 产生，失败时回退 Swash。字库共享、16 项字体面缓存和 1 MiB
-字形缓存的边界见 vendor/i-slint-renderer-software/Timoa-NATIVE-FONTS.md。
+字形缓存的边界见 vendor/i-slint-renderer-software/Mono-NATIVE-FONTS.md。
 
 Slint 1.18.1 的软件图像着色不支持渐变，框阴影也未实现。因此主题按钮将渐变
 放进 SVG 本身，名称菜单使用可拉伸的 SVG 阴影。主题色、几何尺寸和布局继续

@@ -1,4 +1,4 @@
-# Timoa 1.3.1 · 2026-11-14
+# Mono 1.3.1 · 2026-11-14
 
 - 修复主题颜色按钮的模糊和横向拉伸变形，按按钮实际尺寸与屏幕缩放绘制。
 - 固定圆角与选中边框的尺寸和居中关系，去掉模糊光晕，保留原有渐变配色、悬浮及按下反馈。
@@ -8,7 +8,7 @@ English: Sharper theme buttons at their actual size and display scale, consisten
 
 ---
 
-# Timoa 1.3.0 · 2026-11-08
+# Mono 1.3.0 · 2026-11-08
 
 - 默认使用软件渲染，减少 GPU 驱动和渲染资源占用，保留读屏支持。
 - 重复提醒复用同一个窗口；优化多条提醒的衔接，倒计时与闹钟优先显示，过时的报时提示不再延后弹出。
@@ -20,7 +20,7 @@ English: Software rendering by default, retained accessibility and native Window
 
 ---
 
-# Timoa 1.2.0 · 2026-10-23
+# Mono 1.2.0 · 2026-10-23
 
 - 新增六套配色主题：默认金、雾蓝、青竹、暮紫、玫瑰、暖橘，每套均适配浅色与深色模式。
 - 中文界面采用更纱黑体 Sarasa UI SC 的真实常规与加粗字重，裁切内置字库并保留字形微调信息；未内置的自定义文字由系统字体补齐。
@@ -33,7 +33,7 @@ English: Software rendering by default, retained accessibility and native Window
 
 ---
 
-# Timoa 1.1.5 · 2026-10-17
+# Mono 1.1.5 · 2026-10-17
 
 - Windows 版本统一为 64 位 x64 和 32 位 x86，同一套源码，目标支持 Windows 7 SP1–11；每种架构提供单 EXE 与安装包，无需另装运行库。
 - 专注页面支持 1 秒内三次 M 开始、继续或再开一轮，N 暂停。
@@ -53,7 +53,7 @@ Designed By MOTAN
 
 ---
 
-# Timoa V1.1.0
+# Mono V1.1.0
 
 - 新增单一专注：设置与倒计时合并到首页卡片，提供进度、暂停、重置与移除。
 - 新增正计时：支持暂停、继续、重置和完成本轮；完成后计入总专注时长。
@@ -66,7 +66,7 @@ Designed By MOTAN
 - 操作提示在 10 秒后自动消失。
 - 新增界面覆盖简体中文、繁体中文、英文和深浅色主题。
 
-## Timoa V1.0.1
+## Mono V1.0.1
 
 音频选项增加独立试听按钮和悬浮反馈；闹钟新建/编辑、删除确认在页面内完成；
 空状态主按钮居中；滚动条留出独立空间；统一按钮选中、按下与焦点处理；
@@ -92,6 +92,6 @@ Designed By MOTAN
 
 ## 致谢 / Acknowledgements
 
-感谢 [@malinfossum](https://github.com/malinfossum) 的 [Tidsro](https://github.com/malinfossum/tidsro) 项目，提供 Timoa 最初的灵感与内置铃声。
+感谢 [@malinfossum](https://github.com/malinfossum) 的 [Tidsro](https://github.com/malinfossum/tidsro) 项目，提供 Mono 最初的灵感与内置铃声。
 
 Thank you to @malinfossum and Tidsro for the initial inspiration and the built-in chimes.

@@ -464,7 +464,7 @@ mod tests {
         let defaults = Settings::default();
         assert!(!defaults.single_focus); assert!(!defaults.stopwatch_enabled);
         assert_eq!(defaults.active_focus_mode, 0);
-        let doc = parse(br#"{"format":"TIMO.Native.v1","settings":{"selectedTab":3},"alarms":[],"countdowns":[]}"#).unwrap();
+        let doc = parse(br#"{"format":"Mono.Native.v1","settings":{"selectedTab":3},"alarms":[],"countdowns":[]}"#).unwrap();
         assert!(!doc.settings.single_focus); assert!(!doc.settings.stopwatch_enabled);
         assert_eq!(doc.settings.selected_tab, 3); assert_eq!(doc.stopwatch.elapsed_ms, 0);
         let mut doc = doc; doc.settings.selected_tab = 4;
@@ -605,7 +605,7 @@ mod tests {
         let restored = parse(&serde_json::to_vec(&document).unwrap()).unwrap();
         assert_eq!(restored.settings.quick_snooze_seconds, vec![1, 600, 5999]);
         assert!(restored.settings.auto_cycle); assert_eq!(restored.settings.cycle_interval_seconds, 3600);
-        let legacy = parse(br#"{"format":"TIMO.Native.v1","settings":{},"alarms":[],"countdowns":[]}"#).unwrap();
+        let legacy = parse(br#"{"format":"Mono.Native.v1","settings":{},"alarms":[],"countdowns":[]}"#).unwrap();
         assert!(!legacy.settings.auto_cycle);
         assert_eq!(legacy.settings.quick_snooze_seconds, vec![300, 600, 900]);
     }
@@ -678,7 +678,7 @@ mod tests {
         let restored = parse(&bytes).unwrap();
         assert_eq!(restored.settings.quick_snooze_seconds, vec![6, 900, 1200]);
         assert_eq!(restored.focus_days.iter().flat_map(|day| day.hours_ms).sum::<u64>(), 1000);
-        let legacy = parse(br#"{"format":"TIMO.Native.v1","settings":{"snoozeSeconds":42,"quickSnoozeSeconds":[6,900,1200]},"alarms":[],"countdowns":[]}"#).unwrap();
+        let legacy = parse(br#"{"format":"Mono.Native.v1","settings":{"snoozeSeconds":42,"quickSnoozeSeconds":[6,900,1200]},"alarms":[],"countdowns":[]}"#).unwrap();
         assert_eq!(legacy.settings.quick_snooze_seconds, vec![6, 900, 1200]);
         assert!(legacy.focus_days.is_empty());
     }

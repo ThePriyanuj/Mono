@@ -2,7 +2,7 @@
 
 Upstream: FemtoVG 0.27.0. Original MIT / Apache-2.0 notices and authors are retained.
 
-Timoa changes:
+Mono changes:
 
 - Windows static outline fonts use DirectWrite coverage maps inside the existing grayscale glyph atlas.
 - The exact shaped font bytes and TTC face index are passed through an immutable, bounds-checked COM stream.

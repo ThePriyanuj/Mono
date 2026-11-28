@@ -16,7 +16,7 @@ $taskFlags=$taskFlags | ForEach-Object {
     elseif ($_ -like '--cc=*') { "--cc=$($taskPrefix)gcc" }
     elseif ($_ -like '--ld=*') { "--ld=$($taskPrefix)gcc" }
     elseif ($_ -like '--extra-cflags=*') { $_+' -D_WIN32_WINNT=0x0601 -DWINVER=0x0601' }
-    elseif ($_ -like '--extra-version=*') { "--extra-version=Timoa-audio-win7-$Architecture" }
+    elseif ($_ -like '--extra-version=*') { "--extra-version=Mono-audio-win7-$Architecture" }
     else { $_ }
 }
 foreach ($taskFlag in $taskFlags) { if ($taskFlag.Contains("'")) { throw 'Unexpected shell quote in configure flags.' } }

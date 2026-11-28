@@ -13,14 +13,14 @@ fn check_ui_font_coverage() {
     println!("cargo:rerun-if-changed={}", coverage.display());
     println!("cargo:rerun-if-changed=tools/font-common-characters.txt");
     println!("cargo:rerun-if-changed=tools/subset-ui-fonts.py");
-    println!("cargo:rerun-if-env-changed=TIMO_FONT_PYTHON");
-    println!("cargo:rerun-if-env-changed=TIMO_FONT_MASTER_DIR");
+    println!("cargo:rerun-if-env-changed=MONO_FONT_PYTHON");
+    println!("cargo:rerun-if-env-changed=MONO_FONT_MASTER_DIR");
     let mut required = BTreeSet::new();
     for directory in ["src", "ui", "i18n"] { scan(Path::new(directory), &mut required); }
     let bundled: BTreeSet<char> = std::fs::read_to_string(coverage).unwrap_or_default().chars().collect();
     if required.is_subset(&bundled) { return; }
-    let python = std::env::var_os("TIMO_FONT_PYTHON");
-    let master = std::env::var_os("TIMO_FONT_MASTER_DIR");
+    let python = std::env::var_os("MONO_FONT_PYTHON");
+    let master = std::env::var_os("MONO_FONT_MASTER_DIR");
     if let (Some(python), Some(master)) = (python, master) {
         let status = std::process::Command::new(python).arg("tools/subset-ui-fonts.py")
             .arg("--master-dir").arg(master).status().expect("Font subset generator");
@@ -28,12 +28,12 @@ fn check_ui_font_coverage() {
         let regenerated: BTreeSet<char> = std::fs::read_to_string(coverage).unwrap().chars().collect();
         assert!(required.is_subset(&regenerated), "New UI glyphs were not included");
     } else {
-        panic!("New Chinese UI text needs font glyphs. Run tools/subset-ui-fonts.py with the full upstream masters, or set TIMO_FONT_PYTHON and TIMO_FONT_MASTER_DIR for automatic generation.");
+        panic!("New Chinese UI text needs font glyphs. Run tools/subset-ui-fonts.py with the full upstream masters, or set MONO_FONT_PYTHON and MONO_FONT_MASTER_DIR for automatic generation.");
     }
 }
 
 fn main() {
-    println!("cargo:rerun-if-env-changed=TIMO_SKIP_RESOURCES");
+    println!("cargo:rerun-if-env-changed=MONO_SKIP_RESOURCES");
     check_ui_font_coverage();
     let catalog: std::collections::BTreeMap<String, Vec<String>> = serde_json::from_str(
         &std::fs::read_to_string("i18n/messages.json").expect("Translation catalog")
@@ -48,7 +48,6 @@ fn main() {
             po += &format!("msgid {}\nmsgstr {}\n\n", serde_json::to_string(source).unwrap(), serde_json::to_string(target).unwrap());
         }
         std::fs::write(directory.join("mono.po"), &po).unwrap();
-        std::fs::write(directory.join("timoa.po"), po).unwrap();
     }
     println!("cargo:rerun-if-changed=i18n/messages.json");
     println!("cargo:rerun-if-changed=app.manifest");
@@ -59,11 +58,11 @@ fn main() {
         // Embed images and common-character subsets of Sarasa UI SC fonts.
         // Keep vector outlines available for dynamic text and native rasterization.
         .embed_resources(slint_build::EmbedResourcesKind::EmbedFiles)).expect("Slint UI compilation");
-    // `TIMO_SKIP_RESOURCES` lets `cargo check` run on hosts without the Windows
+    // `MONO_SKIP_RESOURCES` lets `cargo check` run on hosts without the Windows
     // SDK resource compiler. Release builds must not set it: the icon, version
     // info and DPI manifest would be missing from the executable.
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows")
-        && std::env::var_os("TIMO_SKIP_RESOURCES").is_none()
+        && std::env::var_os("MONO_SKIP_RESOURCES").is_none()
     {
         if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("gnu") {
             // Rust's bundled MinGW CRT omits this Windows shell import library.
@@ -81,8 +80,20 @@ fn main() {
         let mut resource = winresource::WindowsResource::new();
         if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("gnu") {
             resource.set_windres_path(if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("x86") { "i686-w64-mingw32-windres" } else { "x86_64-w64-mingw32-windres" });
+        } else {
+            let sdk_paths = [
+                r"C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64",
+                r"C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64",
+                r"C:\Program Files (x86)\Windows Kits\10\bin\x64",
+            ];
+            for path in sdk_paths {
+                if std::path::Path::new(path).join("rc.exe").is_file() {
+                    resource.set_toolkit_path(path);
+                    break;
+                }
+            }
         }
-        resource.set_icon("assets/timoa.ico");
+        resource.set_icon("assets/mono.ico");
         resource.set("ProductName", "Mono");
         resource.set("FileDescription", "Mono - Minimalist Timer");
         resource.set("ProductVersion", env!("CARGO_PKG_VERSION"));

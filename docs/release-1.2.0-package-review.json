@@ -13,7 +13,7 @@
   "functionalTestsPerformed": false,
   "reports": [
     {
-      "file": "Timoa.exe",
+      "file": "Mono.exe",
       "bytes": 19464704,
       "sha256": "EF5D51948F090FAAB14DAC792135373A9A80AD72048891C3FF6DF81ADB8CE303",
       "architecture": "x64",
@@ -410,7 +410,7 @@
       "packageArchitecture": "x64"
     },
     {
-      "file": "Timoa-1.2.0-windows-x64.exe",
+      "file": "Mono-1.2.0-windows-x64.exe",
       "bytes": 11373568,
       "sha256": "A9B11237196AE201502227CE635FCBB758BC769E4D55349B06B350E5E4A6B991",
       "architecture": "x64",
@@ -482,7 +482,7 @@
       "packageArchitecture": "x64"
     },
     {
-      "file": "Timoa-1.2.0-windows-x64-setup.exe",
+      "file": "Mono-1.2.0-windows-x64-setup.exe",
       "bytes": 11679364,
       "sha256": "ACB6A4D8F0C494D5A11A1A27E079F68CBE042B5E6A371990BCCA8F2ABA506466",
       "architecture": "x64",
@@ -1643,7 +1643,7 @@
       "executableCodeMatchesRaw": true
     },
     {
-      "file": "Timoa.exe",
+      "file": "Mono.exe",
       "bytes": 18947584,
       "sha256": "60C5D62CEA3654B72DD3FE56D1165F4D6EF31EDA9677EE64D8029BD891C15E87",
       "architecture": "x86",
@@ -2114,7 +2114,7 @@
       "packageArchitecture": "x86"
     },
     {
-      "file": "Timoa-1.2.0-windows-x86.exe",
+      "file": "Mono-1.2.0-windows-x86.exe",
       "bytes": 11352576,
       "sha256": "09B7C89CAC5DCFBBB9CB08953DECC7855CB90AA7CBC0E68F406228EE0933B570",
       "architecture": "x86",
@@ -2186,7 +2186,7 @@
       "packageArchitecture": "x86"
     },
     {
-      "file": "Timoa-1.2.0-windows-x86-setup.exe",
+      "file": "Mono-1.2.0-windows-x86-setup.exe",
       "bytes": 11643377,
       "sha256": "C53CBA226A0A4AE853E1D2C4B92F8FE1C4FA0ECC3E0B39B171FDA5A1C678209E",
       "architecture": "x86",
