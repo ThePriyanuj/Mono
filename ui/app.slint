@@ -1,4 +1,4 @@
-import { ScrollView, AboutSlint } from "std-widgets.slint";
+import { ScrollView } from "std-widgets.slint";
 import { Theme, SwatchArtwork, Typography, AppLogo, PageScroll, ActionButton, PreviewButton, ThemeSwatch, Field, NameField, NameHistoryMenu, Toggle, SelectBox, TimePicker, DurationPicker, Panel, SectionTitle, EmphasisText, InfoTip, CaptionButton } from "components.slint";
 
 export { Theme, SwatchArtwork }
@@ -1035,18 +1035,22 @@ export component ConfirmWindow inherits Window {
 }
 
 export component AboutWindow inherits Window {
-    title: @tr("关于 Mono"); width: 400px; height: 366px;
+    title: @tr("关于 Mono"); width: 380px; height: 320px;
     background: Theme.bg; default-font-family: Typography.body-family;
     icon: @image-url("../assets/logo.svg");
     callback licenses(); callback dismiss-about();
     in property<string> version-text;
-    VerticalLayout { padding: 26px; spacing: 16px;
-        Text { text: "Mono"; color: Theme.accent-text; font-family: Typography.latin-family; font-size: 22px; font-weight: 600; height: 32px; }
+    VerticalLayout { padding: 24px; spacing: 14px;
+        HorizontalLayout { spacing: 12px; height: 36px; alignment: start;
+            AppLogo { width: 36px; height: 36px; }
+            VerticalLayout { alignment: center;
+                Text { text: "Mono"; color: Theme.text; font-family: Typography.latin-family; font-size: 20px; font-weight: 600; letter-spacing: 1.5px; }
+            }
+        }
+        Text { text: "Built by Priyanuj Das"; color: Theme.accent-text; font-family: Typography.latin-family; font-size: 13px; font-weight: 500; height: 18px; }
         Text { text: root.version-text; color: Theme.muted; font-size: 12px; height: 18px; }
         Text { text: @tr("专注计时、闹钟计划与每周安排。") + "\n" + @tr("界面字体：Sarasa UI SC"); color: Theme.muted; font-size: 12px; wrap: word-wrap; vertical-stretch: 1; }
-        HorizontalLayout { height: 110px; alignment: center;
-            AboutSlint { preferred-width: 190px; max-width: 190px; preferred-height: 110px; max-height: 110px; }
-        }
+        Text { text: "Powered by Slint UI · Rust"; color: Theme.faint; font-family: Typography.latin-family; font-size: 11px; horizontal-alignment: center; }
         HorizontalLayout { spacing: 10px; height: 40px;
             ActionButton { label: @tr("第三方许可证"); clicked => { root.licenses(); } }
             ActionButton { label: @tr("关闭"); primary: true; clicked => { root.dismiss-about(); } }

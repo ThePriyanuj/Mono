@@ -37,7 +37,8 @@
 
 ## Architecture & Technology
 
-- Developed in **Rust** using **Slint UI 1.18.1** with native static linking.
+- Developed in **Rust** using [Slint UI 1.18.1](https://slint.dev) with native static linking.
+- Built with [Slint](https://slint.dev) — declarative native GUI toolkit.
 - Optimized software rasterization engine for minimal memory and GPU overhead.
 - Standalone portable executable with optional NSIS-based setup package.
 

@@ -195,6 +195,7 @@ pub fn theme_frame(window: &slint::Window, owner: Option<HWND>, palette: FramePa
             apply_mini_layered(window);
             return;
         }
+        set_window_icon(hwnd);
         let dark: i32 = palette.dark as i32;
         let color = color_ref(palette.caption);
         let border = color_ref(palette.border);

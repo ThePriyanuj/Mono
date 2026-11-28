@@ -519,6 +519,9 @@ where for<'a> Theme<'a>: slint::Global<'a, C> {
 fn show_owned<C: ComponentHandle + 'static>(window: &C, parent: Option<&slint::Window>)
 where for<'a> Theme<'a>: slint::Global<'a, C> {
     let _ = window.show();
+    if let Some(hwnd) = native::hwnd(window.window()) {
+        native::set_window_icon(hwnd);
+    }
     let owner = parent.and_then(native::hwnd);
     apply_native_theme(window, owner);
     if let Some(parent) = parent {
