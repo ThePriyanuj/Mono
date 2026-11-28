@@ -24,12 +24,7 @@ export global Typography {
 // Only in-page branding follows the theme. The native window/executable icon
 // continues to use the original asset in both modes.
 export component AppLogo inherits Image {
-    source: Theme.variant == 1 ? (Theme.dark ? @image-url("../assets/themes/blue-dark.svg") : @image-url("../assets/themes/blue-light.svg"))
-        : Theme.variant == 2 ? (Theme.dark ? @image-url("../assets/themes/bamboo-dark.svg") : @image-url("../assets/themes/bamboo-light.svg"))
-        : Theme.variant == 3 ? (Theme.dark ? @image-url("../assets/themes/violet-dark.svg") : @image-url("../assets/themes/violet-light.svg"))
-        : Theme.variant == 4 ? (Theme.dark ? @image-url("../assets/themes/rose-dark.svg") : @image-url("../assets/themes/rose-light.svg"))
-        : Theme.variant == 5 ? (Theme.dark ? @image-url("../assets/themes/amber-dark.svg") : @image-url("../assets/themes/amber-light.svg"))
-        : Theme.dark ? @image-url("../assets/logo.svg") : @image-url("../assets/logo-light.svg");
+    source: @image-url("../assets/logo.svg");
 }
 
 export component PageScroll inherits ScrollView {
@@ -76,13 +71,13 @@ export component CaptionButton inherits Rectangle {
     in property<string> label;
     callback clicked();
     width: 46px; height: 32px;
-    background: touch.has-hover ? (root.kind == "close" ? #c42b1c : Theme.hover) : transparent;
+    background: touch.has-hover ? (root.kind == "close" ? #333333 : Theme.hover) : transparent;
     animate background { duration: 100ms; }
     accessible-role: button; accessible-label: root.label;
     Path {
         x: (root.width - 16px) / 2; y: (root.height - 16px) / 2; width: 16px; height: 16px;
         viewbox-width: 16; viewbox-height: 16;
-        stroke: root.kind == "close" && touch.has-hover ? #ffffff : Theme.text;
+        stroke: Theme.text;
         stroke-width: 1.1px; fill: transparent;
         commands: root.kind == "minimize" ? "M 3 8 L 13 8"
             : root.kind == "maximize" ? "M 3 3 L 13 3 L 13 13 L 3 13 Z"

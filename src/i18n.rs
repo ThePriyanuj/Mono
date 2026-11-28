@@ -1,20 +1,38 @@
 //! One embedded catalog for declarative UI, system integration and application messages.
 use std::{collections::BTreeMap, sync::{OnceLock, atomic::{AtomicU8, Ordering}}};
 static LANGUAGE: AtomicU8 = AtomicU8::new(0);
-static CATALOG: OnceLock<BTreeMap<String, [String; 2]>> = OnceLock::new();
-fn catalog() -> &'static BTreeMap<String, [String; 2]> {
+static CATALOG: OnceLock<BTreeMap<String, Vec<String>>> = OnceLock::new();
+fn catalog() -> &'static BTreeMap<String, Vec<String>> {
     CATALOG.get_or_init(|| serde_json::from_str(include_str!("../i18n/messages.json")).expect("embedded language catalog"))
 }
 pub fn language() -> i32 { LANGUAGE.load(Ordering::Relaxed) as i32 }
 pub fn select(value: i32) {
-    let value = value.clamp(0, 2);
+    let value = value.clamp(0, 3);
     LANGUAGE.store(value as u8, Ordering::Relaxed);
-    let _ = slint::select_bundled_translation(["zh_CN", "zh_TW", "en"][value as usize]);
+    let code = match value {
+        0 => "zh_CN",
+        1 => "zh_TW",
+        2 => "en",
+        3 => "hi",
+        _ => "en",
+    };
+    let _ = slint::select_bundled_translation(code);
 }
 pub fn t(source: &str) -> &str {
     let language = language();
     if language == 0 { source }
-    else { catalog().get(source).map(|row| row[language as usize - 1].as_str()).unwrap_or(source) }
+    else {
+        let idx = (language - 1) as usize;
+        catalog().get(source)
+            .and_then(|row| row.get(idx))
+            .map(|s| s.as_str())
+            .unwrap_or_else(|| {
+                catalog().get(source)
+                    .and_then(|row| row.get(1))
+                    .map(|s| s.as_str())
+                    .unwrap_or(source)
+            })
+    }
 }
 fn parts(template: &str) -> Vec<&str> {
     let mut result = Vec::new(); let mut remaining = template;
@@ -46,7 +64,9 @@ pub fn message(input: &str) -> String {
         if row.iter().any(|value| value == input) { return t(source).into(); }
     }
     for (source, row) in catalog().iter().filter(|(source, _)| source.contains('{')) {
-        for template in [source.as_str(), row[0].as_str(), row[1].as_str()] {
+        let mut candidates = vec![source.as_str()];
+        for item in row { candidates.push(item.as_str()); }
+        for template in candidates {
             if let Some(values) = capture(template, input) {
                 let target = parts(t(source));
                 if target.len() != values.len() + 1 { continue; }
@@ -59,8 +79,18 @@ pub fn message(input: &str) -> String {
     input.into()
 }
 pub fn date(date: chrono::NaiveDate) -> String {
-    date.format(if language() == 2 { "%b %d" } else { "%m月%d日" }).to_string()
+    let lang = language();
+    if lang == 2 || lang == 3 {
+        date.format("%b %d").to_string()
+    } else {
+        date.format("%m月%d日").to_string()
+    }
 }
 pub fn weekday(index: usize) -> &'static str {
-    t(["周一", "周二", "周三", "周四", "周五", "周六", "周日"][index.min(6)])
+    let lang = language();
+    if lang == 3 {
+        ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"][index.min(6)]
+    } else {
+        t(["周一", "周二", "周三", "周四", "周五", "周六", "周日"][index.min(6)])
+    }
 }

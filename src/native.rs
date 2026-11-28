@@ -7,24 +7,27 @@ use windows_sys::Win32::{Foundation::*, System::{LibraryLoader::{GetModuleHandle
 pub enum Event { Show, Quit }
 static EVENTS: OnceLock<Sender<Event>> = OnceLock::new();
 static TASKBAR_CREATED: OnceLock<u32> = OnceLock::new();
-const CLASS: &str = "TIMOMessageWindow";
+const CLASS: &str = "MonoMessageWindow";
 const TRAY_MESSAGE: u32 = WM_APP + 31;
 const SHOW_MESSAGE: u32 = WM_APP + 32;
 pub fn wide(s: impl AsRef<OsStr>) -> Vec<u16> { s.as_ref().encode_wide().chain(Some(0)).collect() }
 pub fn error(message: &str) {
-    unsafe { MessageBoxW(std::ptr::null_mut(), wide(i18n::message(message)).as_ptr(), wide("Timoa").as_ptr(), MB_OK | MB_ICONERROR); }
+    unsafe { MessageBoxW(std::ptr::null_mut(), wide(i18n::message(message)).as_ptr(), wide("Mono").as_ptr(), MB_OK | MB_ICONERROR); }
 }
 
 pub struct Instance(HANDLE);
 impl Instance {
     pub fn claim(show_existing: bool) -> Result<Option<Self>, String> {
-        let mutex = unsafe { CreateMutexW(std::ptr::null(), 0, wide("Local\\TIMO.Native.SingleInstance.v1").as_ptr()) };
+        unsafe { SetLastError(0); }
+        let mutex = unsafe { CreateMutexW(std::ptr::null(), 0, wide("Local\\Mono.Native.SingleInstance.v1").as_ptr()) };
         if mutex.is_null() { return Err(i18n::t("无法建立程序实例锁。").into()); }
         if unsafe { GetLastError() } == ERROR_ALREADY_EXISTS {
             let hwnd = unsafe { FindWindowW(wide(CLASS).as_ptr(), std::ptr::null()) };
-            if show_existing && !hwnd.is_null() { unsafe { PostMessageW(hwnd, SHOW_MESSAGE, 0, 0); } }
-            unsafe { CloseHandle(mutex); }
-            return Ok(None);
+            if !hwnd.is_null() {
+                if show_existing { unsafe { PostMessageW(hwnd, SHOW_MESSAGE, 0, 0); } }
+                unsafe { CloseHandle(mutex); }
+                return Ok(None);
+            }
         }
         Ok(Some(Self(mutex)))
     }
@@ -75,7 +78,7 @@ unsafe fn add_tray(hwnd: HWND) {
         icon.uCallbackMessage = TRAY_MESSAGE;
         icon.hIcon = LoadImageW(GetModuleHandleW(std::ptr::null()), 1usize as _, IMAGE_ICON, 32, 32, LR_SHARED) as _;
         if icon.hIcon.is_null() { icon.hIcon = LoadIconW(std::ptr::null_mut(), IDI_APPLICATION); }
-        put_tip(&mut icon, i18n::t("Timoa · 专注此刻"));
+        put_tip(&mut icon, i18n::t("Mono · 专注此刻"));
         Shell_NotifyIconW(NIM_ADD, &icon);
     }
 }
@@ -106,7 +109,7 @@ unsafe extern "system" fn window_proc(hwnd: HWND, message: u32, w: WPARAM, l: LP
                 if let Some(sender) = EVENTS.get() { let _ = sender.send(Event::Show); }
             } else if event == WM_RBUTTONUP || event == WM_CONTEXTMENU {
                 let menu = CreatePopupMenu();
-                AppendMenuW(menu, MF_STRING, 1, wide(i18n::t("打开 Timoa")).as_ptr());
+                AppendMenuW(menu, MF_STRING, 1, wide(i18n::t("打开 Mono")).as_ptr());
                 AppendMenuW(menu, MF_SEPARATOR, 0, std::ptr::null());
                 AppendMenuW(menu, MF_STRING, 2, wide(i18n::t("退出")).as_ptr());
                 let mut point: POINT = std::mem::zeroed(); GetCursorPos(&mut point);
@@ -196,13 +199,30 @@ pub fn theme_frame(window: &slint::Window, owner: Option<HWND>, palette: FramePa
         if let Some(owner) = owner { SetWindowLongPtrW(hwnd, GWLP_HWNDPARENT, owner as _); }
     }
 }
-pub fn show(window: &slint::Window) {
-    let _ = window.show();
-    if let Some(hwnd) = hwnd(window) { unsafe { ShowWindow(hwnd, SW_RESTORE); SetForegroundWindow(hwnd); } }
+pub fn set_window_icon(hwnd: HWND) {
+    unsafe {
+        let instance = GetModuleHandleW(std::ptr::null());
+        let icon_big = LoadImageW(instance, 1usize as _, IMAGE_ICON, 32, 32, LR_SHARED);
+        if !icon_big.is_null() {
+            SendMessageW(hwnd, WM_SETICON, ICON_BIG as _, icon_big as _);
+        }
+        let icon_small = LoadImageW(instance, 1usize as _, IMAGE_ICON, 16, 16, LR_SHARED);
+        if !icon_small.is_null() {
+            SendMessageW(hwnd, WM_SETICON, ICON_SMALL as _, icon_small as _);
+        }
+    }
 }
 
-const FRAME_PROC: &str = "Timoa.OriginalWindowProc";
-const MINI_FRAME: &str = "Timoa.MiniWindow";
+pub fn show(window: &slint::Window) {
+    let _ = window.show();
+    if let Some(hwnd) = hwnd(window) {
+        set_window_icon(hwnd);
+        unsafe { ShowWindow(hwnd, SW_RESTORE); SetForegroundWindow(hwnd); }
+    }
+}
+
+const FRAME_PROC: &str = "Mono.OriginalWindowProc";
+const MINI_FRAME: &str = "Mono.MiniWindow";
 
 // Keep a native resizable frame and DWM shadow/corners, while the client draws
 // the caption. Each window stores its own previous procedure in a Win32 property.
@@ -218,6 +238,7 @@ pub fn configure_chrome(window: &slint::Window, mini: bool) {
         if original == 0 || SetPropW(hwnd, wide(FRAME_PROC).as_ptr(), original as HANDLE) == 0 { return; }
         SetWindowLongPtrW(hwnd, GWLP_WNDPROC, frame_proc as *const () as _);
         if !mini {
+            set_window_icon(hwnd);
             let mut style = GetWindowLongPtrW(hwnd, GWL_STYLE) as u32;
             style |= WS_CAPTION | WS_THICKFRAME | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX;
             SetWindowLongPtrW(hwnd, GWL_STYLE, style as _);
@@ -361,19 +382,22 @@ pub fn startup(enabled: bool) -> Result<(), String> {
         let result = RegCreateKeyExW(HKEY_CURRENT_USER, wide("Software\\Microsoft\\Windows\\CurrentVersion\\Run").as_ptr(),
             0, std::ptr::null(), 0, KEY_SET_VALUE, std::ptr::null(), &mut key, std::ptr::null_mut());
         if result != 0 { return Err(i18n::t("无法修改开机启动设置。").into()); }
-        let name = wide("TIMO");
+        let name = wide("Mono");
         let result = if enabled {
             let exe = executable.as_ref().unwrap();
             let command = wide(format!("\"{}\" --startup", exe.display()));
             RegSetValueExW(key, name.as_ptr(), 0, REG_SZ, command.as_ptr().cast(), (command.len() * 2) as u32)
-        } else { RegDeleteValueW(key, name.as_ptr()) };
+        } else {
+            let _ = RegDeleteValueW(key, wide("TIMO").as_ptr());
+            RegDeleteValueW(key, name.as_ptr())
+        };
         RegCloseKey(key);
         if enabled && result == 0 {
             // Enabling also clears this program's previous Task Manager disable flag.
             let approval = RegDeleteKeyValueW(HKEY_CURRENT_USER,
                 wide("Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run").as_ptr(), name.as_ptr());
             if approval != 0 && approval != ERROR_FILE_NOT_FOUND && approval != ERROR_PATH_NOT_FOUND {
-                return Err(i18n::t("无法更新 Windows 的启动许可，请在任务管理器中启用 Timoa。").into());
+                return Err(i18n::t("无法更新 Windows 的启动许可，请在任务管理器中启用 Mono。").into());
             }
         }
         if result == 0 || (!enabled && result == ERROR_FILE_NOT_FOUND) { Ok(()) }
@@ -384,10 +408,15 @@ pub fn startup_enabled() -> bool {
     let Ok(exe) = std::env::current_exe() else { return false; };
     let expected = format!("\"{}\" --startup", exe.display());
     unsafe {
-        let key = wide("Software\\Microsoft\\Windows\\CurrentVersion\\Run"); let name = wide("TIMO");
+        let key = wide("Software\\Microsoft\\Windows\\CurrentVersion\\Run");
+        let mut name = wide("Mono");
         let mut size = 0u32;
         if RegGetValueW(HKEY_CURRENT_USER, key.as_ptr(), name.as_ptr(), RRF_RT_REG_SZ,
-            std::ptr::null_mut(), std::ptr::null_mut(), &mut size) != 0 || !(2..=65536).contains(&size) { return false; }
+            std::ptr::null_mut(), std::ptr::null_mut(), &mut size) != 0 || !(2..=65536).contains(&size) {
+            name = wide("TIMO");
+            if RegGetValueW(HKEY_CURRENT_USER, key.as_ptr(), name.as_ptr(), RRF_RT_REG_SZ,
+                std::ptr::null_mut(), std::ptr::null_mut(), &mut size) != 0 || !(2..=65536).contains(&size) { return false; }
+        }
         let mut buffer = vec![0u16; (size as usize).div_ceil(2)];
         if RegGetValueW(HKEY_CURRENT_USER, key.as_ptr(), name.as_ptr(), RRF_RT_REG_SZ,
             std::ptr::null_mut(), buffer.as_mut_ptr().cast(), &mut size) != 0 { return false; }

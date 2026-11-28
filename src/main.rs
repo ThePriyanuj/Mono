@@ -833,9 +833,9 @@ fn choose_audio(controller: &Controller) {
 }
 fn export_data(controller: &Controller) {
     let document = controller.borrow().engine.snapshot();
-    let file = rfd::FileDialog::new().set_title(i18n::t("导出 Timoa 备份"))
-        .set_file_name(format!("timoa-backup-{}.json", Local::now().format("%Y-%m-%d")))
-        .add_filter(i18n::t("Timoa 备份"), &["json"]).save_file();
+    let file = rfd::FileDialog::new().set_title(i18n::t("导出 Mono 备份"))
+        .set_file_name(format!("mono-backup-{}.json", Local::now().format("%Y-%m-%d")))
+        .add_filter(i18n::t("Mono 备份"), &["json"]).save_file();
     if let Some(path) = file {
         let result = serde_json::to_vec_pretty(&document).map_err(|e| e.to_string()).and_then(|bytes| data::atomic_write(&path, &bytes));
         let mut app = controller.borrow_mut();
@@ -846,7 +846,7 @@ fn export_data(controller: &Controller) {
 }
 fn import_data(controller: &Controller) {
     if controller.borrow().import.is_some() { return; }
-    let file = rfd::FileDialog::new().set_title(i18n::t("导入 Timoa 备份")).add_filter(i18n::t("Timoa 备份"), &["json"]).pick_file();
+    let file = rfd::FileDialog::new().set_title(i18n::t("导入 Mono 备份")).add_filter(i18n::t("Mono 备份"), &["json"]).pick_file();
     if let Some(path) = file {
         let result = fs::metadata(&path).map_err(|e| e.to_string()).and_then(|m| {
             if m.len() > 5 * 1024 * 1024 { return Err(i18n::t("备份文件超过 5 MB。").into()); }
@@ -1144,9 +1144,23 @@ fn bind(controller: &Controller, ui: &MainWindow) {
     ui.window().on_close_requested(move || { if let Some(app) = weak.upgrade() { app.borrow_mut().commit(); } slint::CloseRequestResponse::HideWindow });
 }
 
+fn trace(msg: &str) {
+    use std::io::Write;
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open("C:\\Users\\Administrator\\.gemini\\antigravity\\brain\\bc76706c-758c-4f7e-ae08-dcada83a1f3f\\scratch\\mono_trace.log") {
+        let _ = writeln!(f, "[{}] {}", Local::now(), msg);
+    }
+}
+
 fn run() -> Result<(), Box<dyn std::error::Error>> {
+    trace("run() called");
     let startup = std::env::args().any(|s| s == "--startup");
-    let Some(_instance) = native::Instance::claim(!startup).map_err(std::io::Error::other)? else { return Ok(()); };
+    let claim = native::Instance::claim(!startup);
+    trace(&format!("claim ok: {}", claim.is_ok()));
+    let Some(_instance) = claim.map_err(std::io::Error::other)? else {
+        trace("claim returned None, exiting");
+        return Ok(());
+    };
+    trace("instance claimed");
     // Software rasterizer only: no OpenGL driver context per window. On Windows
     // a WGL context costs tens of megabytes of driver-private memory, which
     // dwarfs everything this app itself allocates.
@@ -1161,8 +1175,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     if folders.custom().is_file() && !document.settings.custom_sounds.iter().any(|s| s.id == 7) {
         document.settings.custom_sounds.insert(0, data::CustomSound { id: 7, name: if document.settings.custom_name.is_empty() { "自定义提示音".into() } else { document.settings.custom_name.clone() } });
     }
+    trace("creating MainWindow");
     let ui = MainWindow::new()?;
     ui.global::<SwatchArtwork>().on_render(swatch_artwork::render);
+    trace("creating MiniWindow");
     let mini = MiniWindow::new()?;
     i18n::select(document.settings.language);
     ui.window().set_size(slint::LogicalSize::new(document.settings.width, document.settings.height));
@@ -1235,7 +1251,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             last_second = second; app.refresh();
             let count = app.engine.doc.countdowns.iter().filter(|t| !t.finished).count();
             bridge_tick.borrow_mut().retry_hotkey();
-            bridge_tick.borrow().tooltip(&i18n::message(&format!("Timoa · {count} 项计时 · {}", Local::now().format("%H:%M"))));
+            bridge_tick.borrow().tooltip(&i18n::message(&format!("Mono · {count} 项计时 · {}", Local::now().format("%H:%M"))));
             if let Some(ui) = app.ui.upgrade() { ui.set_footer_text(if bridge_tick.borrow().hotkey {
                 i18n::t("关闭窗口后，在托盘中继续计时").into()
             } else { i18n::t("快捷键被占用，可从托盘唤起").into() }); }
@@ -1245,8 +1261,18 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         if show_alert { present_alert(&controller); }
         if show_clock { present_clock_alert(&controller); }
     });
+    trace("entering event loop");
     slint::run_event_loop_until_quit()?;
+    trace("event loop exited");
     app.borrow_mut().commit(); drop(timer); drop(bridge); Ok(())
 }
 
-fn main() { if let Err(error) = run() { native::error(&format!("Timoa 无法启动：{error}")); } }
+fn main() {
+    trace("main() called");
+    if let Err(error) = run() {
+        trace(&format!("run() error: {error}"));
+        native::error(&format!("Mono 无法启动：{error}"));
+    } else {
+        trace("main() finished cleanly");
+    }
+}

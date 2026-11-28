@@ -1,10 +1,10 @@
 [package]
-name = "timoa"
+name = "mono"
 version = "1.3.1"
 edition = "2024"
 license = "Apache-2.0"
 build = "build.rs"
-description = "Timoa：独立、轻量的中文计时与闹钟"
+description = "Mono：极简黑白计时与闹钟"
 
 [features]
 default = []
@@ -35,7 +35,7 @@ strip = true
 debug = 0
 
 [[bin]]
-name = "Timoa"
+name = "Mono"
 path = "src/main.rs"
 
 [[test]]

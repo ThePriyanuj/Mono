@@ -35,18 +35,19 @@ fn check_ui_font_coverage() {
 fn main() {
     println!("cargo:rerun-if-env-changed=TIMO_SKIP_RESOURCES");
     check_ui_font_coverage();
-    let catalog: std::collections::BTreeMap<String, [String; 2]> = serde_json::from_str(
+    let catalog: std::collections::BTreeMap<String, Vec<String>> = serde_json::from_str(
         &std::fs::read_to_string("i18n/messages.json").expect("Translation catalog")
     ).expect("Valid translation catalog");
     let bundle = std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap()).join("translations");
-    for (language, index) in [("zh_CN", None), ("zh_TW", Some(0)), ("en", Some(1))] {
+    for (language, index) in [("zh_CN", None), ("zh_TW", Some(0)), ("en", Some(1)), ("hi", Some(2))] {
         let directory = bundle.join(language).join("LC_MESSAGES");
         std::fs::create_dir_all(&directory).unwrap();
         let mut po = String::from("msgid \"\"\nmsgstr \"\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\"Plural-Forms: nplurals=2; plural=(n != 1);\\n\"\n\n");
         for (source, translated) in &catalog {
-            let target = index.map(|i| translated[i].as_str()).unwrap_or(source);
+            let target = index.and_then(|i| translated.get(i)).map(|s| s.as_str()).unwrap_or(source);
             po += &format!("msgid {}\nmsgstr {}\n\n", serde_json::to_string(source).unwrap(), serde_json::to_string(target).unwrap());
         }
+        std::fs::write(directory.join("mono.po"), &po).unwrap();
         std::fs::write(directory.join("timoa.po"), po).unwrap();
     }
     println!("cargo:rerun-if-changed=i18n/messages.json");
@@ -82,8 +83,8 @@ fn main() {
             resource.set_windres_path(if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("x86") { "i686-w64-mingw32-windres" } else { "x86_64-w64-mingw32-windres" });
         }
         resource.set_icon("assets/timoa.ico");
-        resource.set("ProductName", "Timoa");
-        resource.set("FileDescription", "Timoa 原生声明式计时与闹钟");
+        resource.set("ProductName", "Mono");
+        resource.set("FileDescription", "Mono - Minimalist Timer");
         resource.set("ProductVersion", env!("CARGO_PKG_VERSION"));
         resource.set_manifest_file("app.manifest");
         resource.compile().expect("Windows application resources");

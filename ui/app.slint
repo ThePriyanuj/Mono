@@ -141,7 +141,7 @@ export component MainWindow inherits Window {
             root.dismiss-name-history();
         }
     }
-    title: "Timoa";
+    title: "Mono";
     no-frame: true;
     preferred-width: 480px; preferred-height: 760px;
     min-width: 420px; min-height: 620px;
@@ -188,7 +188,7 @@ export component MainWindow inherits Window {
     in property<string> clock-text;
     in property<string> date-text;
     in property<string> message;
-    in property<string> footer-text: @tr("关闭窗口后，在托盘中继续计时");
+    in property<string> footer-text: "";
     in-out property<int> draft-hour: 0;
     in-out property<int> draft-minute: 25;
     in-out property<int> draft-second: 0;
@@ -277,7 +277,7 @@ export component MainWindow inherits Window {
         Rectangle {
             AppLogo { x: 12px; y: (parent.height - self.height) / 2; width: 16px; height: 16px; }
             Text { x: 35px; width: max(0px, parent.width - 43px); height: parent.height;
-                text: "Timoa"; color: Theme.text; font-family: Typography.latin-family; font-size: 12px; vertical-alignment: center; }
+                text: "Mono"; color: Theme.text; font-family: Typography.latin-family; font-size: 12px; vertical-alignment: center; }
             WindowMoveArea { }
         }
         CaptionButton { kind: "compact"; label: @tr("精简模式"); clicked => { root.caption-action("compact"); } }
@@ -291,9 +291,8 @@ export component MainWindow inherits Window {
             height: 44px; spacing: 12px; padding-right: 20px;
             AppLogo { width: 40px; height: 40px; }
             VerticalLayout {
-                spacing: 2px;
-                Text { text: "Timoa"; color: Theme.text; font-family: Typography.latin-family; font-size: 21px; font-weight: 600; height: 26px; }
-                Text { text: @tr("专注计时 · 从容计划"); color: Theme.faint; font-size: Typography.caption-size; height: 16px; }
+                alignment: center;
+                Text { text: "MONO"; color: Theme.text; font-family: Typography.latin-family; font-size: 18px; font-weight: 600; letter-spacing: 2px; }
             }
             VerticalLayout {
                 alignment: end; spacing: 0px;
@@ -344,8 +343,8 @@ export component MainWindow inherits Window {
                         padding: 20px; spacing: 12px;
                         HorizontalLayout {
                             height: 20px;
-                            EmphasisText { text: @tr("专注计时"); color: Theme.accent-text; font-size: Typography.cjk ? 13px : 12px; }
-                            Text { text: root.single-focus && root.focus-active ? root.focus-end-label : @tr("点击数字，滑动设定"); color: Theme.faint; font-size: Typography.caption-size; horizontal-alignment: right; }
+                            EmphasisText { text: "TIMER"; color: Theme.accent-text; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; }
+                            Text { text: root.single-focus && root.focus-active ? root.focus-end-label : ""; color: Theme.faint; font-size: Typography.caption-size; horizontal-alignment: right; }
                         }
                         if !root.single-focus || !root.focus-active: TimePicker { height: 82px; large: true; with-seconds: true; hour-limit: 100;
                             hour <=> root.draft-hour; minute <=> root.draft-minute; second <=> root.draft-second;
@@ -363,19 +362,19 @@ export component MainWindow inherits Window {
                         HorizontalLayout {
                             spacing: 6px; height: 32px;
                             for minutes in [5, 10, 25, 45, 60]: ActionButton {
-                                label: @tr("{} 分钟", minutes); quiet: true; preferred-height: 32px; min-height: 28px; text-size: 11px;
+                                label: @tr("{}m", minutes); quiet: true; preferred-height: 32px; min-height: 28px; text-size: 11px;
                                 selected: root.draft-hour * 60 + root.draft-minute == minutes && root.draft-second == 0;
                                 enabled: !root.single-focus || !root.focus-active;
                                 clicked => { root.draft-hour = Math.floor(minutes / 60); root.draft-minute = Math.mod(minutes, 60); root.draft-second = 0; root.draft-changed(); }
                             }
                         }
-                        goal-name := NameField { value <=> root.draft-label; history: root.countdown-names; placeholder: @tr("本轮目标，例如：英语阅读 2 篇"); enabled: !root.single-focus || !root.focus-active;
+                        goal-name := NameField { value <=> root.draft-label; history: root.countdown-names; placeholder: @tr("Focus Goal"); enabled: !root.single-focus || !root.focus-active;
                             history-requested(left, top, width) => { root.show-name-history(0, left, top, width); }
                             editing-changed(value) => { root.focus-shortcuts-editing = value; } }
                         HorizontalLayout {
                             spacing: 10px; height: 44px;
                             SelectBox { choices: root.sounds; selected <=> root.draft-sound; enabled: !root.single-focus || !root.focus-active; previewable: true; sound-available: root.sound-available; playing-index: root.preview-index; preview(index) => { root.preview-sound(index); } }
-                            ActionButton { label: root.single-focus && root.focus-active ? root.focus-status : @tr("开始专注");
+                            ActionButton { label: root.single-focus && root.focus-active ? root.focus-status : @tr("START");
                                 primary: !root.single-focus || !root.focus-active; enabled: !root.single-focus || !root.focus-active;
                                 width: 118px; height: 44px; clicked => { root.start-countdown(); } }
                         }
@@ -395,11 +394,10 @@ export component MainWindow inherits Window {
                     Text { text: root.timers.length == 0 ? @tr("准备好就开始") : @tr("{} 项", root.timers.length); color: Theme.faint; font-size: Typography.caption-size; horizontal-alignment: right; vertical-alignment: center; }
                 }
                 if !root.single-focus && root.timers.length == 0: Rectangle {
-                    height: 116px; background: Theme.panel; border-radius: 16px; border-width: 0.8px; border-color: Theme.line;
+                    height: 60px; background: Theme.panel; border-radius: 10px; border-width: 0.8px; border-color: Theme.line;
                     VerticalLayout {
-                        padding: 20px; spacing: 8px; alignment: center;
-                        Text { text: @tr("给每道题，留一段专注的时间"); color: Theme.muted; font-size: 13px; horizontal-alignment: center; }
-                        Text { text: @tr("选一个时长，计时从这里开始。"); color: Theme.faint; font-size: Typography.caption-size; horizontal-alignment: center; }
+                        alignment: center;
+                        Text { text: "No Active Timers"; color: Theme.faint; font-size: 12px; horizontal-alignment: center; }
                     }
                 }
                 for item in root.visible-timers: Panel {
@@ -668,37 +666,14 @@ export component MainWindow inherits Window {
                     }
                 }
                 Panel {
-                    height: appearance-content.preferred-height;
-                    appearance-content := VerticalLayout { padding: 18px; spacing: 16px; alignment: start;
-                      HorizontalLayout { height: 80px; spacing: 14px;
-                      VerticalLayout { spacing: 10px;
-                        SectionTitle { text: @tr("外观"); }
-                        SelectBox { choices: [@tr("深色"), @tr("浅色")]; selected <=> root.theme-index; changed(index) => { root.change-theme(index); } }
-                      }
-                      VerticalLayout { spacing: 10px;
+                    height: language-content.preferred-height;
+                    language-content := VerticalLayout { padding: 18px; spacing: 10px; alignment: start;
                         SectionTitle { text: @tr("语言"); }
                         SelectBox {
-                            choices: [@tr("简体中文"), @tr("繁體中文"), "English"];
+                            choices: [@tr("简体中文"), @tr("繁體中文"), "English", "हिन्दी (Hindi)"];
                             selected <=> root.language-index;
                             changed(index) => { root.change-language(index); }
                         }
-                      }
-                      }
-                      Rectangle { height: 1px; background: Theme.line; }
-                      HorizontalLayout { height: 26px; spacing: 8px;
-                          SectionTitle { text: @tr("主题"); }
-                          Text { text: [@tr("默认金"), @tr("雾蓝"), @tr("青竹"), @tr("暮紫"), @tr("玫瑰"), @tr("暖橘")][root.color-theme];
-                              color: Theme.muted; font-size: Typography.caption-size;
-                              horizontal-alignment: right; vertical-alignment: center; }
-                      }
-                      HorizontalLayout { height: 42px; spacing: 10px;
-                          for name[index] in [@tr("默认金"), @tr("雾蓝"), @tr("青竹"), @tr("暮紫"), @tr("玫瑰"), @tr("暖橘")]: ThemeSwatch {
-                              theme-index: index;
-                              label: name; selected: root.color-theme == index;
-                              swatch: Theme.swatch(index);
-                              clicked => { root.change-color-theme(index); }
-                          }
-                      }
                     }
                 }
                 Panel {
@@ -853,7 +828,7 @@ export component MainWindow inherits Window {
                         ActionButton { label: @tr("打开数据文件夹"); quiet: true; preferred-height: 30px; min-height: 28px; clicked => { root.open-data(); } }
                     }
                 }
-                ActionButton { label: @tr("关于 Timoa"); quiet: true; clicked => { root.about(); } }
+                ActionButton { label: @tr("关于 Mono"); quiet: true; clicked => { root.about(); } }
             }
         }
 
@@ -911,9 +886,9 @@ export component MainWindow inherits Window {
 }
 
 export component MiniWindow inherits Window {
-    title: "Timoa"; no-frame: true; always-on-top: true;
-    preferred-width: 180px; preferred-height: 52px;
-    min-width: 150px; min-height: 40px;
+    title: "Mono"; no-frame: true; always-on-top: true;
+    preferred-width: 170px; preferred-height: 48px;
+    min-width: 140px; min-height: 38px;
     background: #010101; default-font-family: Typography.body-family;
     icon: @image-url("../assets/logo.svg");
     in property<string> focus-time: "00:25:00";
@@ -926,12 +901,15 @@ export component MiniWindow inherits Window {
     in property<int> upcoming-count;
     in property<string> upcoming-text;
     in property<bool> chime-active: false;
-    in property<string> chime-title: "半点报时";
+    in property<string> chime-title: "CHIME";
     in property<string> chime-time: "18:30";
     callback caption-action(string);
 
     Rectangle {
-        background: #010101;
+        background: #000000;
+        border-radius: 8px;
+        border-width: 1px;
+        border-color: #222222;
         width: 100%;
         height: 100%;
 
@@ -952,59 +930,46 @@ export component MiniWindow inherits Window {
                     alignment: center;
                     spacing: 2px;
 
-                    Rectangle {
-                        background: #010101;
-                        height: 18px;
-                        Text { x: 1px; y: 0px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: -1px; y: 0px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: 0px; y: 1px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: 0px; y: -1px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: 1px; y: 1px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: -1px; y: 1px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: 1px; y: -1px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: -1px; y: -1px; width: 100%; height: 100%; text: root.chime-title; color: #000000; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { width: 100%; height: 100%; text: root.chime-title; color: #f5c042; font-size: 13px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                    Text {
+                        text: root.chime-title;
+                        color: #888888;
+                        font-size: 11px;
+                        font-weight: 500;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
                     }
-
-                    Rectangle {
-                        background: #010101;
-                        height: 38px;
-                        Text { x: 2px; y: 0px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: -2px; y: 0px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: 0px; y: 2px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: 0px; y: -2px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: 2px; y: 2px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: -2px; y: -2px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: 2px; y: -2px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { x: -2px; y: 2px; width: 100%; height: 100%; text: root.chime-time; color: #000000; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                        Text { width: 100%; height: 100%; text: root.chime-time; color: #ffffff; font-family: "Bahnschrift"; font-size: 36px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                    Text {
+                        text: root.chime-time;
+                        color: #ffffff;
+                        font-family: "Bahnschrift";
+                        font-size: 30px;
+                        font-weight: 600;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
                     }
                 }
 
                 if !root.chime-active: Rectangle {
-                    background: #010101;
                     width: 100%; height: 100%;
 
-                    // 8-direction shadow / outline text in pure black #000000 so numbers are 100% visible on light/white backgrounds
-                    Text { x: 2px; y: 0px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                    Text { x: -2px; y: 0px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                    Text { x: 0px; y: 2px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                    Text { x: 0px; y: -2px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                    Text { x: 2px; y: 2px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                    Text { x: -2px; y: -2px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                    Text { x: 2px; y: -2px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-                    Text { x: -2px; y: 2px; width: 100%; height: 100%; text: root.focus-time; color: #000000; font-family: "Bahnschrift"; font-size: 42px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-
-                    // Main crisp white timer numbers (amber/gold #f5c042 when paused)
+                    // Main crisp white timer numbers (dimmed to #888888 when paused, strictly monochrome!)
                     Text {
                         width: 100%; height: 100%;
                         text: root.focus-time;
-                        color: root.is-paused ? #f5c042 : #ffffff;
+                        color: root.is-paused ? #888888 : #ffffff;
                         font-family: "Bahnschrift";
-                        font-size: 42px;
-                        font-weight: 700;
+                        font-size: 36px;
+                        font-weight: 600;
                         horizontal-alignment: center;
                         vertical-alignment: center;
+                    }
+
+                    // Minimal subtle progress bar at bottom (1px white line)
+                    if root.progress > 0: Rectangle {
+                        x: 0px; y: parent.height - 2px;
+                        width: parent.width * root.progress;
+                        height: 2px;
+                        background: #ffffff;
                     }
                 }
             }
@@ -1013,7 +978,7 @@ export component MiniWindow inherits Window {
 }
 
 export component AlertWindow inherits Window {
-    title: @tr("Timoa 提醒"); width: 360px;
+    title: @tr("Mono 提醒"); width: 360px;
     height: (root.clock-chime ? 132px : root.warning ? 146px : 192px) + alert-message.preferred-height;
     background: Theme.bg; default-font-family: Typography.body-family;
     icon: @image-url("../assets/logo.svg");
@@ -1042,7 +1007,7 @@ export component AlertWindow inherits Window {
 }
 
 export component ConfirmWindow inherits Window {
-    title: "Timoa"; width: 400px; height: root.show-import-settings ? 292px : 240px;
+    title: "Mono"; width: 400px; height: root.show-import-settings ? 292px : 240px;
     background: Theme.bg; default-font-family: Typography.body-family;
     icon: @image-url("../assets/logo.svg");
     in property<string> heading;
@@ -1066,13 +1031,13 @@ export component ConfirmWindow inherits Window {
 }
 
 export component AboutWindow inherits Window {
-    title: @tr("关于 Timoa"); width: 400px; height: 366px;
+    title: @tr("关于 Mono"); width: 400px; height: 366px;
     background: Theme.bg; default-font-family: Typography.body-family;
     icon: @image-url("../assets/logo.svg");
     callback licenses(); callback dismiss-about();
     in property<string> version-text;
     VerticalLayout { padding: 26px; spacing: 16px;
-        Text { text: "Timoa"; color: Theme.accent-text; font-family: Typography.latin-family; font-size: 22px; font-weight: 600; height: 32px; }
+        Text { text: "Mono"; color: Theme.accent-text; font-family: Typography.latin-family; font-size: 22px; font-weight: 600; height: 32px; }
         Text { text: root.version-text; color: Theme.muted; font-size: 12px; height: 18px; }
         Text { text: @tr("专注计时、闹钟计划与每周安排。") + "\n" + @tr("界面字体：Sarasa UI SC"); color: Theme.muted; font-size: 12px; wrap: word-wrap; vertical-stretch: 1; }
         HorizontalLayout { height: 110px; alignment: center;

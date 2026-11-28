@@ -1,1070 +1,1337 @@
 {
   "界面字体：Sarasa UI SC": [
     "介面字體：Sarasa UI SC",
-    "Interface font: Sarasa UI SC"
+    "Interface font: Sarasa UI SC",
+    "इंटरफ़ेस फ़ॉन्ट: Sarasa UI SC"
   ],
   "Microsoft YaHei UI": [
     "Microsoft JhengHei UI",
-    "Segoe UI"
+    "Segoe UI",
+    "Nirmala UI"
   ],
   "语言": [
     "語言",
-    "Language"
+    "Language",
+    "भाषा"
   ],
   "简体中文": [
+    "简体中文",
     "简体中文",
     "简体中文"
   ],
   "繁體中文": [
     "繁體中文",
+    "繁體中文",
     "繁體中文"
   ],
   "专注计时 · 从容计划": [
     "專注計時 · 從容計畫",
-    "Focus · Plan"
+    "Focus · Plan",
+    "Mono"
   ],
   "专注计时、闹钟计划与每周安排。": [
     "專注計時、鬧鐘計畫與每週安排。",
-    "Focus timers, alarms and weekly plans."
+    "Focus timers, alarms and weekly plans.",
+    "टाइमर, अलार्म और साप्ताहिक योजनाएँ।"
   ],
   "倒计时": [
     "倒數計時",
-    "Timers"
+    "Timers",
+    "टाइमर"
   ],
   "闹钟计划": [
     "鬧鐘計畫",
-    "Alarms"
+    "Alarms",
+    "अलार्म"
   ],
   "一周": [
     "一週",
-    "Week"
+    "Week",
+    "सप्ताह"
   ],
   "设置": [
     "設定",
-    "Settings"
+    "Settings",
+    "सेटिंग्स"
   ],
   "专注计时": [
     "專注計時",
-    "Focus timer"
+    "Focus timer",
+    "टाइमर"
   ],
   "点击数字，滑动设定": [
     "點選數字，滑動設定",
-    "Click to set time"
+    "Click to set time",
+    "समय सेट करें"
   ],
   "{} 分钟": [
     "{} 分鐘",
-    "{} min"
+    "{} min",
+    "{} मिनट"
   ],
   "{} 项": [
     "{} 項",
-    "{} total"
+    "{} total",
+    "{} आइटम"
   ],
   "{count} 项": [
     "{count} 項",
-    "{count} planned"
+    "{count} planned",
+    "{count} आइटम"
   ],
   "本轮目标，例如：英语阅读 2 篇": [
     "本輪目標，例如：英文閱讀 2 篇",
-    "Session goal, e.g. two reading passages"
+    "Session goal, e.g. two reading passages",
+    "लक्ष्य / कार्य"
   ],
   "开始专注": [
     "開始專注",
-    "Start"
+    "Start",
+    "शुरू करें"
   ],
   "我的计时": [
     "我的計時",
-    "My timers"
+    "My timers",
+    "सक्रिय टाइमर"
   ],
   "准备好就开始": [
     "準備好就開始",
-    "Ready when you are"
+    "Ready when you are",
+    "शुरू करने के लिए तैयार"
   ],
   "给每道题，留一段专注的时间": [
     "給每道題，留一段專注的時間",
-    "Make time for focused practice"
+    "Make time for focused practice",
+    "कोई टाइमर सक्रिय नहीं"
   ],
   "选一个时长，计时从这里开始。": [
     "選一個時長，計時從這裡開始。",
-    "Choose a duration to begin."
+    "Choose a duration to begin.",
+    "एक अवधि चुनें और शुरू करें।"
   ],
   "再来一轮": [
     "再來一輪",
-    "Again"
+    "Again",
+    "फिर से"
   ],
   "继续": [
     "繼續",
-    "Resume"
+    "Resume",
+    "जारी रखें"
   ],
   "暂停": [
     "暫停",
-    "Pause"
+    "Pause",
+    "रोकें"
   ],
   "重置": [
     "重設",
-    "Reset"
+    "Reset",
+    "रीसेट"
   ],
   "移除": [
     "移除",
-    "Remove"
+    "Remove",
+    "हटाएं"
   ],
   "+  新建": [
     "+  新增",
+    "+  Add",
     "+  Add"
   ],
   "下一项提醒": [
     "下一項提醒",
+    "Next reminder",
     "Next reminder"
   ],
   "添加一个闹钟，安排下一段时间": [
     "新增鬧鐘，安排下一段時間",
-    "Add an alarm to plan your next session"
+    "Add an alarm to plan your next session",
+    "अलार्म जोड़ें"
   ],
   "让计划，准时发生": [
     "讓計畫，準時發生",
+    "Keep your plans on time",
     "Keep your plans on time"
   ],
   "添加一次提醒，或设置每周重复的学习计划。": [
     "新增一次提醒，或設定每週重複的學習計畫。",
+    "Add a one-time reminder or a weekly study plan.",
     "Add a one-time reminder or a weekly study plan."
   ],
   "新建第一个闹钟": [
     "新增第一個鬧鐘",
+    "Add your first alarm",
     "Add your first alarm"
   ],
   "启用闹钟": [
     "啟用鬧鐘",
+    "Enable alarm",
     "Enable alarm"
   ],
   "编辑": [
     "編輯",
+    "Edit",
     "Edit"
   ],
   "删除": [
     "刪除",
+    "Delete",
     "Delete"
   ],
   "当日安排": [
     "當日安排",
+    "Daily agenda",
     "Daily agenda"
   ],
   "这一天，留给你的计划": [
     "這一天，留給你的計畫",
+    "A day for your plans",
     "A day for your plans"
   ],
   "重复闹钟与单次提醒会显示在这里。": [
     "重複鬧鐘與單次提醒會顯示在這裡。",
+    "Your scheduled reminders appear here.",
     "Your scheduled reminders appear here."
   ],
   "声音与提醒": [
     "聲音與提醒",
-    "Sounds & alerts"
+    "Sounds & alerts",
+    "ध्वनि और अलर्ट"
   ],
   "新倒计时的默认提示音": [
     "新倒數計時的預設提示音",
-    "Default sound for new timers"
+    "Default sound for new timers",
+    "डिफ़ॉल्ट ध्वनि"
   ],
   "自定义提示音": [
     "自訂提示音",
-    "Custom sound"
+    "Custom sound",
+    "कस्टम ध्वनि"
   ],
   "尚未选择提示音": [
     "尚未選擇提示音",
+    "No custom sound selected",
     "No custom sound selected"
   ],
   "选择音频…": [
     "選擇音訊…",
+    "Choose audio…",
     "Choose audio…"
   ],
   "试听": [
     "試聽",
+    "Preview",
     "Preview"
   ],
   "MP3、M4A、FLAC、OGG 等常见格式，导入时自动转换。": [
     "MP3、M4A、FLAC、OGG 等常見格式，匯入時自動轉換。",
+    "MP3, M4A, FLAC, OGG and more. Converted on import.",
     "MP3, M4A, FLAC, OGG and more. Converted on import."
   ],
   "正在导入音频…": [
     "正在匯入音訊…",
+    "Importing audio…",
     "Importing audio…"
   ],
   "取消": [
     "取消",
-    "Cancel"
+    "Cancel",
+    "रद्द करें"
   ],
   "开机启动": [
     "開機啟動",
+    "Launch at sign-in",
     "Launch at sign-in"
   ],
   "登录 Windows 后，在托盘中等待提醒。": [
     "登入 Windows 後，在系統匣中等待提醒。",
+    "Start in the system tray when you sign in.",
     "Start in the system tray when you sign in."
   ],
   "数据与备份": [
     "資料與備份",
+    "Data & backups",
     "Data & backups"
   ],
   "导出备份…": [
     "匯出備份…",
+    "Export…",
     "Export…"
   ],
   "导入备份…": [
     "匯入備份…",
+    "Import…",
     "Import…"
   ],
   "清除全部计划": [
     "清除全部計畫",
+    "Clear all plans",
     "Clear all plans"
   ],
   "恢复默认设置": [
     "還原預設設定",
+    "Reset settings",
     "Reset settings"
   ],
   "打开数据文件夹": [
     "開啟資料資料夾",
+    "Open data folder",
     "Open data folder"
   ],
-  "关于 Timoa": [
-    "關於 Timoa",
-    "About Timoa"
+  "关于 Mono": [
+    "關於 Mono",
+    "About Mono",
+    "Mono के बारे में"
   ],
   "关闭窗口后，在托盘中继续计时": [
     "關閉視窗後，在系統匣中繼續計時",
+    "Timers keep running in the tray",
     "Timers keep running in the tray"
   ],
   "编辑闹钟": [
     "編輯鬧鐘",
+    "Edit alarm",
     "Edit alarm"
   ],
   "新建闹钟": [
     "新增鬧鐘",
+    "New alarm",
     "New alarm"
   ],
   "编辑这项安排": [
     "編輯這項安排",
-    "Edit this reminder"
+    "Edit this reminder",
+    "संपादित करें"
   ],
   "为下一段时间做个安排": [
     "為下一段時間做個安排",
-    "Plan your next session"
+    "Plan your next session",
+    "नया अलार्म"
   ],
   "闹钟名称，例如：开始数学真题": [
     "鬧鐘名稱，例如：開始數學練習",
-    "Alarm name, e.g. maths practice"
+    "Alarm name, e.g. maths practice",
+    "अलार्म का नाम"
   ],
   "开始时间 · 点击后滑动选择": [
     "開始時間 · 點選後滑動選擇",
-    "Start time · click to choose"
+    "Start time · click to choose",
+    "प्रारंभ समय"
   ],
   "重复": [
     "重複",
-    "Repeat"
+    "Repeat",
+    "दोहराएं"
   ],
   "仅一次": [
     "僅一次",
-    "Once"
+    "Once",
+    "केवल एक बार"
   ],
   "每天": [
     "每天",
-    "Every day"
+    "Every day",
+    "प्रतिदिन"
   ],
   "工作日": [
     "平日",
-    "Weekdays"
+    "Weekdays",
+    "कार्यदिवस"
   ],
   "周末": [
     "週末",
-    "Weekends"
+    "Weekends",
+    "सप्ताहांत"
   ],
   "自定义": [
     "自訂",
-    "Custom"
+    "Custom",
+    "कस्टम"
   ],
   "日期": [
     "日期",
-    "Date"
+    "Date",
+    "तारीख"
   ],
   "一": [
     "一",
-    "Mon"
+    "Mon",
+    "सोम"
   ],
   "二": [
     "二",
-    "Tue"
+    "Tue",
+    "मंगल"
   ],
   "三": [
     "三",
-    "Wed"
+    "Wed",
+    "बुध"
   ],
   "四": [
     "四",
-    "Thu"
+    "Thu",
+    "गुरु"
   ],
   "五": [
     "五",
-    "Fri"
+    "Fri",
+    "शुक्र"
   ],
   "六": [
     "六",
-    "Sat"
+    "Sat",
+    "शनि"
   ],
   "日": [
     "日",
-    "Sun"
+    "Sun",
+    "रवि"
   ],
   "周一": [
     "週一",
-    "Mon"
+    "Mon",
+    "सोमवार"
   ],
   "周二": [
     "週二",
-    "Tue"
+    "Tue",
+    "मंगलवार"
   ],
   "周三": [
     "週三",
-    "Wed"
+    "Wed",
+    "बुधवार"
   ],
   "周四": [
     "週四",
-    "Thu"
+    "Thu",
+    "गुरुवार"
   ],
   "周五": [
     "週五",
-    "Fri"
+    "Fri",
+    "शुक्रवार"
   ],
   "周六": [
     "週六",
-    "Sat"
+    "Sat",
+    "शनिवार"
   ],
   "周日": [
     "週日",
-    "Sun"
+    "Sun",
+    "रविवार"
   ],
   "设置结束时间": [
     "設定結束時間",
-    "Set end time"
+    "Set end time",
+    "समाप्ति समय सेट करें"
   ],
   "提示音": [
     "提示音",
-    "Sound"
+    "Sound",
+    "ध्वनि"
   ],
   "提前 5 分钟提醒": [
     "提前 5 分鐘提醒",
-    "Notify 5 minutes early"
+    "Notify 5 minutes early",
+    "5 मिनट पहले याद दिलाएं"
   ],
   "提前五分钟提醒": [
     "提前五分鐘提醒",
-    "Notify five minutes early"
+    "Notify five minutes early",
+    "5 मिनट पहले अलर्ट"
   ],
   "保存修改": [
     "儲存變更",
-    "Save"
+    "Save",
+    "सहेजें"
   ],
   "添加闹钟": [
     "新增鬧鐘",
-    "Add alarm"
+    "Add alarm",
+    "अलार्म जोड़ें"
   ],
-  "Timoa 提醒": [
-    "Timoa 提醒",
-    "Timoa reminder"
+  "Mono 提醒": [
+    "Mono 提醒",
+    "Mono reminder",
+    "Mono अलर्ट"
   ],
   "+ 5 分钟": [
     "+ 5 分鐘",
+    "+ 5 min",
     "+ 5 min"
   ],
   "知道了": [
     "知道了",
+    "Dismiss",
     "Dismiss"
   ],
   "确定": [
     "確定",
-    "Confirm"
+    "Confirm",
+    "पुष्टि करें"
   ],
   "同时导入设置": [
     "同時匯入設定",
+    "Also import settings",
     "Also import settings"
   ],
   "第三方许可证": [
     "第三方授權條款",
+    "Third-party licenses",
     "Third-party licenses"
   ],
   "关闭": [
     "關閉",
+    "Close",
     "Close"
   ],
   "请选择": [
     "請選擇",
+    "Select",
     "Select"
   ],
   "小时": [
     "小時",
+    "Hours",
     "Hours"
   ],
   "分钟": [
     "分鐘",
+    "Minutes",
     "Minutes"
   ],
   "秒": [
     "秒",
+    "Seconds",
     "Seconds"
   ],
   "滑动选择时间": [
     "滑動選擇時間",
+    "Scroll to choose a time",
     "Scroll to choose a time"
   ],
   "静音": [
     "靜音",
+    "Silent",
     "Silent"
   ],
   "轻柔铃声": [
     "輕柔鈴聲",
+    "Soft chime",
     "Soft chime"
   ],
   "花火大会": [
     "花火大會",
+    "Fireworks Festival",
     "Fireworks Festival"
   ],
   "黄昏之时": [
     "黃昏之時",
+    "At Twilight",
     "At Twilight"
   ],
   "马林巴琴": [
     "馬林巴琴",
+    "Marimba",
     "Marimba"
   ],
   "钟声": [
     "鐘聲",
+    "Bell",
     "Bell"
   ],
   "钢琴旋律": [
     "鋼琴旋律",
+    "Piano jingle",
     "Piano jingle"
   ],
   "电钢琴旋律": [
     "電鋼琴旋律",
+    "Electric piano",
     "Electric piano"
   ],
   "铃声旋律": [
     "鈴聲旋律",
+    "Bell jingle",
     "Bell jingle"
   ],
   "自定义（请先导入）": [
     "自訂（請先匯入）",
+    "Custom (import first)",
     "Custom (import first)"
   ],
   "未命名闹钟": [
     "未命名鬧鐘",
+    "Untitled alarm",
     "Untitled alarm"
   ],
   " · 提前提醒": [
     " · 提前提醒",
+    " · Early notice",
     " · Early notice"
   ],
   " · 至 {:02}:{:02}": [
     " · 至 {:02}:{:02}",
+    " · Until {:02}:{:02}",
     " · Until {:02}:{:02}"
   ],
   "已完成": [
     "已完成",
+    "Finished",
     "Finished"
   ],
   "已暂停": [
     "已暫停",
+    "Paused",
     "Paused"
   ],
   "进行中": [
     "進行中",
+    "Running",
     "Running"
   ],
   "今天": [
     "今天",
+    "Today",
     "Today"
   ],
   "明天": [
     "明天",
+    "Tomorrow",
     "Tomorrow"
   ],
   "快捷键被占用，可从托盘唤起": [
     "快速鍵已被佔用，可從系統匣開啟",
+    "Shortcut busy; use the tray icon",
     "Shortcut busy; use the tray icon"
   ],
   "请至少选择一个重复日期。": [
     "請至少選擇一個重複日期。",
+    "Choose at least one day to repeat.",
     "Choose at least one day to repeat."
   ],
   "日期格式为 YYYY-MM-DD，例如 2026-10-16。": [
     "日期格式為 YYYY-MM-DD，例如 2026-10-16。",
+    "Use YYYY-MM-DD, for example 2026-10-16.",
     "Use YYYY-MM-DD, for example 2026-10-16."
   ],
   "请选择将来的日期与时间。": [
     "請選擇將來的日期與時間。",
+    "Choose a date and time in the future.",
     "Choose a date and time in the future."
   ],
   "无法安排这个时间，请重新选择。": [
     "無法安排這個時間，請重新選擇。",
+    "This time cannot be scheduled. Choose another.",
     "This time cannot be scheduled. Choose another."
   ],
   "结束时间需要晚于开始时间，且在同一天。": [
     "結束時間必須晚於開始時間，且在同一天。",
+    "The end time must be later on the same day.",
     "The end time must be later on the same day."
   ],
   "请先在设置中导入自定义提示音。": [
     "請先在設定中匯入自訂提示音。",
+    "Import a custom sound in Settings first.",
     "Import a custom sound in Settings first."
   ],
   "导入这份备份？": [
     "匯入這份備份？",
+    "Import this backup?",
     "Import this backup?"
   ],
   "导入备份": [
     "匯入備份",
+    "Import backup",
     "Import backup"
   ],
   "备份中有 {} 项闹钟与 {} 项倒计时。当前数据会先保存一份临时备份，然后由这些计划替换。": [
     "備份中有 {} 項鬧鐘與 {} 項倒數計時。會先備份目前資料，再以這些計畫取代。",
+    "This backup contains {} alarms and {} timers. Current data will be backed up before these plans replace it.",
     "This backup contains {} alarms and {} timers. Current data will be backed up before these plans replace it."
   ],
   "清除全部计划？": [
     "清除全部計畫？",
+    "Clear all plans?",
     "Clear all plans?"
   ],
   "将清除全部闹钟和倒计时，此操作无法撤销。": [
     "將清除全部鬧鐘和倒數計時，此操作無法復原。",
+    "All alarms and timers will be removed. This cannot be undone.",
     "All alarms and timers will be removed. This cannot be undone."
   ],
   "清除计划": [
     "清除計畫",
+    "Clear plans",
     "Clear plans"
   ],
   "恢复默认设置？": [
     "還原預設設定？",
+    "Reset settings?",
     "Reset settings?"
   ],
   "界面和提示音偏好将恢复默认，开机启动将关闭。已有闹钟与倒计时会继续保留。": [
     "介面和提示音偏好將還原預設，開機啟動將關閉。已有鬧鐘與倒數計時會保留。",
+    "Preferences will reset and launch at sign-in will be disabled. Existing alarms and timers will be kept.",
     "Preferences will reset and launch at sign-in will be disabled. Existing alarms and timers will be kept."
   ],
   "恢复默认": [
     "還原預設",
+    "Reset",
     "Reset"
   ],
   "删除这项闹钟？": [
     "刪除這項鬧鐘？",
+    "Delete this alarm?",
     "Delete this alarm?"
   ],
   "删除后，这项安排将不再提醒。": [
     "刪除後，這項安排將不再提醒。",
+    "You will no longer be reminded of this plan.",
     "You will no longer be reminded of this plan."
   ],
   "删除闹钟": [
     "刪除鬧鐘",
+    "Delete alarm",
     "Delete alarm"
   ],
   "导入已停止，无法创建当前数据的备份：{error}": [
     "匯入已停止，無法建立目前資料的備份：{error}",
+    "Import stopped: could not back up current data: {error}",
     "Import stopped: could not back up current data: {error}"
   ],
   "备份已导入。": [
     "備份已匯入。",
+    "Backup imported.",
     "Backup imported."
   ],
   "已清除全部计划。": [
     "已清除全部計畫。",
+    "All plans cleared.",
     "All plans cleared."
   ],
   "已恢复默认设置。": [
     "已還原預設設定。",
+    "Settings reset.",
     "Settings reset."
   ],
   "选择自定义提示音": [
     "選擇自訂提示音",
+    "Choose a custom sound",
     "Choose a custom sound"
   ],
   "音频文件": [
     "音訊檔案",
+    "Audio files",
     "Audio files"
   ],
   "所有文件": [
     "所有檔案",
+    "All files",
     "All files"
   ],
-  "导出 Timoa 备份": [
-    "匯出 Timoa 備份",
-    "Export Timoa backup"
+  "导出 Mono 备份": [
+    "匯出 Mono 備份",
+    "Export Mono backup",
+    "Export Mono backup"
   ],
-  "Timoa 备份": [
-    "Timoa 備份",
-    "Timoa backup"
+  "Mono 备份": [
+    "Mono 備份",
+    "Mono backup",
+    "Mono बैकअप"
   ],
   "备份已导出。自定义音频需单独保存。": [
     "備份已匯出。自訂音訊需另外儲存。",
+    "Backup exported. Back up your custom audio separately.",
     "Backup exported. Back up your custom audio separately."
   ],
   "导出失败：{error}": [
     "匯出失敗：{error}",
+    "Export failed: {error}",
     "Export failed: {error}"
   ],
-  "导入 Timoa 备份": [
-    "匯入 Timoa 備份",
-    "Import Timoa backup"
+  "导入 Mono 备份": [
+    "匯入 Mono 備份",
+    "Import Mono backup",
+    "Import Mono backup"
   ],
   "备份文件超过 5 MB。": [
     "備份檔案超過 5 MB。",
+    "The backup file exceeds 5 MB.",
     "The backup file exceeds 5 MB."
   ],
   "无法移除提示音文件，请检查文件是否被占用。": [
     "無法移除提示音檔案，請檢查檔案是否正在使用。",
+    "Cannot remove the sound file. It may be in use.",
     "Cannot remove the sound file. It may be in use."
   ],
   "音频转换任务意外结束。": [
     "音訊轉換工作意外結束。",
+    "The audio conversion ended unexpectedly.",
     "The audio conversion ended unexpectedly."
   ],
-  "Timoa · {count} 项计时 · {}": [
-    "Timoa · {count} 項計時 · {}",
-    "Timoa · {count} active · {}"
+  "Mono · {count} 项计时 · {}": [
+    "Mono · {count} 項計時 · {}",
+    "Mono · {count} active · {}",
+    "Mono · {count} active · {}"
   ],
-  "Timoa 无法启动：{error}": [
-    "Timoa 無法啟動：{error}",
-    "Timoa could not start: {error}"
+  "Mono 无法启动：{error}": [
+    "Mono 無法啟動：{error}",
+    "Mono could not start: {error}",
+    "Mono could not start: {error}"
   ],
   "未能保存数据，请检查磁盘空间与文件夹权限。": [
     "未能儲存資料，請檢查磁碟空間與資料夾權限。",
+    "Could not save data. Check disk space and folder permissions.",
     "Could not save data. Check disk space and folder permissions."
   ],
   "离开期间有 {missed} 项倒计时已结束。": [
     "離開期間有 {missed} 項倒數計時已結束。",
+    "While you were away, {missed} timers finished.",
     "While you were away, {missed} timers finished."
   ],
   "离开期间错过了 {missed} 项闹钟，已更新到下一次计划。": [
     "離開期間錯過了 {missed} 項鬧鐘，已更新至下一次計畫。",
+    "You missed {missed} alarms. Recurring alarms have been rescheduled.",
     "You missed {missed} alarms. Recurring alarms have been rescheduled."
   ],
   "请设置大于零、最多 99 小时的倒计时。": [
     "請設定大於零、最多 99 小時的倒數計時。",
+    "Choose a duration greater than zero and under 100 hours.",
     "Choose a duration greater than zero and under 100 hours."
   ],
   "最多同时保留 100 项倒计时，请先移除已完成项目。": [
     "最多可保留 100 項倒數計時，請先移除已完成項目。",
+    "You can keep up to 100 timers. Remove some finished timers first.",
     "You can keep up to 100 timers. Remove some finished timers first."
   ],
   "时间到了": [
     "時間到了",
+    "Time is up",
     "Time is up"
   ],
   "这一轮专注已完成。": [
     "這一輪專注已完成。",
+    "Your focus session is complete.",
     "Your focus session is complete."
   ],
   "还有 5 分钟": [
     "還有 5 分鐘",
+    "5 minutes to go",
     "5 minutes to go"
   ],
   "闹钟提醒": [
     "鬧鐘提醒",
+    "Alarm reminder",
     "Alarm reminder"
   ],
   "计划的时间到了。": [
     "計畫的時間到了。",
+    "It is time for your plan.",
     "It is time for your plan."
   ],
   "备份文件超过 5 MB，无法读取。": [
     "備份檔案超過 5 MB，無法讀取。",
+    "Cannot read backups larger than 5 MB.",
     "Cannot read backups larger than 5 MB."
   ],
-  "这不是有效的 Timoa 备份文件。": [
-    "這不是有效的 Timoa 備份檔案。",
-    "This is not a valid Timoa backup file."
+  "这不是有效的 Mono 备份文件。": [
+    "這不是有效的 Mono 備份檔案。",
+    "This is not a valid Mono backup file.",
+    "This is not a valid Mono backup file."
   ],
   "备份数据不完整。": [
     "備份資料不完整。",
+    "The backup data is incomplete.",
     "The backup data is incomplete."
   ],
-  "无法识别这个文件，请选择 Timoa 导出的 JSON 备份。": [
-    "無法識別這個檔案，請選擇 Timoa 匯出的 JSON 備份。",
-    "Unrecognized file. Choose a JSON backup exported by Timoa."
+  "无法识别这个文件，请选择 Mono 导出的 JSON 备份。": [
+    "無法識別這個檔案，請選擇 Mono 匯出的 JSON 備份。",
+    "Unrecognized file. Choose a JSON backup exported by Mono.",
+    "Unrecognized file. Choose a JSON backup exported by Mono."
   ],
   "本地数据无法读取，已保留损坏文件副本。": [
     "無法讀取本機資料，已保留損壞檔案的副本。",
+    "Local data could not be read. A copy of the damaged file was saved.",
     "Local data could not be read. A copy of the damaged file was saved."
   ],
   "已从上一版复制设置与 {} 项闹钟。": [
     "已複製既有設定與 {} 項鬧鐘。",
+    "Copied existing settings and {} alarms.",
     "Copied existing settings and {} alarms."
   ],
   "没有可写入的文件夹。": [
     "沒有可寫入的資料夾。",
+    "No writable folder is available.",
     "No writable folder is available."
   ],
   "无法创建保存目录：{e}": [
     "無法建立儲存目錄：{e}",
+    "Cannot create the save folder: {e}",
     "Cannot create the save folder: {e}"
   ],
   "无法保存文件：{}": [
     "無法儲存檔案：{}",
+    "Cannot save the file: {}",
     "Cannot save the file: {}"
   ],
   "无法读取内置提示音。": [
     "無法讀取內建提示音。",
+    "Cannot read the built-in sound.",
     "Cannot read the built-in sound."
   ],
   "提示音内容为空或已损坏。": [
     "提示音內容為空或已損壞。",
+    "The sound is empty or damaged.",
     "The sound is empty or damaged."
   ],
   "Windows 无法播放这段提示音，请重新导入。": [
     "Windows 無法播放這段提示音，請重新匯入。",
+    "Windows cannot play this sound. Please import it again.",
     "Windows cannot play this sound. Please import it again."
   ],
   "无法准备音频组件：{e}": [
     "無法準備音訊元件：{e}",
+    "Cannot prepare the audio component: {e}",
     "Cannot prepare the audio component: {e}"
   ],
   "内置音频组件损坏，请重新下载程序。": [
     "內建音訊元件已損壞，請重新下載程式。",
+    "The built-in audio component is damaged. Download the app again.",
     "The built-in audio component is damaged. Download the app again."
   ],
   "已取消导入。": [
     "已取消匯入。",
+    "Import cancelled.",
     "Import cancelled."
   ],
   "音频组件路径无效。": [
     "音訊元件路徑無效。",
+    "The audio component path is invalid.",
     "The audio component path is invalid."
   ],
   "找不到所选音频，请重新选择。": [
     "找不到所選音訊，請重新選擇。",
+    "The selected audio could not be found. Choose it again.",
     "The selected audio could not be found. Choose it again."
   ],
   "请选择非空、大小不超过 512 MB 的音频文件。": [
     "請選擇非空且不超過 512 MB 的音訊檔案。",
+    "Choose a non-empty audio file no larger than 512 MB.",
     "Choose a non-empty audio file no larger than 512 MB."
   ],
   "无法创建提示音目录：{e}": [
     "無法建立提示音目錄：{e}",
+    "Cannot create the sound folder: {e}",
     "Cannot create the sound folder: {e}"
   ],
   "无法启动内置音频组件：{e}": [
     "無法啟動內建音訊元件：{e}",
+    "Cannot start the built-in audio component: {e}",
     "Cannot start the built-in audio component: {e}"
   ],
   "转换超过 5 分钟，已停止。请先剪辑需要用作铃声的片段。": [
     "轉換超過 5 分鐘，已停止。請先剪輯要用作鈴聲的片段。",
+    "Conversion stopped after 5 minutes. Trim the audio to a shorter clip first.",
     "Conversion stopped after 5 minutes. Trim the audio to a shorter clip first."
   ],
   "这是音乐平台的加密下载文件，请使用可通用播放的 MP3、FLAC 等文件。": [
     "這是音樂平台的加密下載檔案，請使用通用的 MP3、FLAC 等檔案。",
+    "This is an encrypted music download. Use a standard MP3, FLAC or another unencrypted file.",
     "This is an encrypted music download. Use a standard MP3, FLAC or another unencrypted file."
   ],
   "无法解码这个文件，可能已严重损坏或使用不支持的编码。详细信息已保存到日志。": [
     "無法解碼此檔案，可能已損壞或使用不支援的編碼。詳細資訊已儲存至日誌。",
+    "Cannot decode this file. It may be damaged or use an unsupported codec. Details were saved to the log.",
     "Cannot decode this file. It may be damaged or use an unsupported codec. Details were saved to the log."
   ],
   "没有生成可播放音频。": [
     "未產生可播放的音訊。",
+    "No playable audio was generated.",
     "No playable audio was generated."
   ],
   "所选文件没有可播放的音轨。": [
     "所選檔案沒有可播放的音軌。",
+    "The selected file has no playable audio track.",
     "The selected file has no playable audio track."
   ],
   "转换后的音频超过 512 MB，请先剪辑较短的铃声片段。": [
     "轉換後的音訊超過 512 MB，請先剪輯較短的鈴聲片段。",
+    "Converted audio exceeds 512 MB. Trim it to a shorter clip first.",
     "Converted audio exceeds 512 MB. Trim it to a shorter clip first."
   ],
   "已导入，可点击试听。": [
     "已匯入，可點選試聽。",
+    "Imported. Click Preview to listen.",
     "Imported. Click Preview to listen."
   ],
   "已导入。文件含可恢复的格式错误，请试听确认。": [
     "已匯入。檔案含可復原的格式錯誤，請試聽確認。",
+    "Imported with recoverable format errors. Preview the sound to check it.",
     "Imported with recoverable format errors. Preview the sound to check it."
   ],
   "无法建立程序实例锁。": [
     "無法建立程式執行個體鎖。",
+    "Cannot create the application instance lock.",
     "Cannot create the application instance lock."
   ],
   "无法建立托盘消息窗口。": [
     "無法建立系統匣訊息視窗。",
+    "Cannot create the system tray message window.",
     "Cannot create the system tray message window."
   ],
-  "Timoa · 专注此刻": [
-    "Timoa · 專注此刻",
-    "Timoa · Focus on now"
+  "Mono · 专注此刻": [
+    "Mono · 專注此刻",
+    "Mono · Focus on now",
+    "Mono · Focus on now"
   ],
-  "打开 Timoa": [
-    "開啟 Timoa",
-    "Open Timoa"
+  "打开 Mono": [
+    "開啟 Mono",
+    "Open Mono",
+    "Open Mono"
   ],
   "退出": [
     "結束",
+    "Quit",
     "Quit"
   ],
   "无法修改开机启动设置。": [
     "無法變更開機啟動設定。",
+    "Cannot change the launch at sign-in setting.",
     "Cannot change the launch at sign-in setting."
   ],
   "未能保存开机启动设置。": [
     "未能儲存開機啟動設定。",
+    "Could not save the launch at sign-in setting.",
     "Could not save the launch at sign-in setting."
   ],
   "停止": [
     "停止",
-    "Stop"
+    "Stop",
+    "रोकें"
   ],
   "总专注时长": [
     "總專注時長",
-    "Total focus time"
+    "Total focus time",
+    "कुल समय"
   ],
   "累计已完成的专注计时，删除记录后仍会保留。": [
     "累計已完成的專注計時，刪除記錄後仍會保留。",
+    "Completed focus sessions stay counted even after records are removed.",
     "Completed focus sessions stay counted even after records are removed."
   ],
   "外观": [
     "外觀",
-    "Appearance"
+    "Appearance",
+    "दिखावट"
   ],
   "深色": [
     "深色",
-    "Dark"
+    "Dark",
+    "डार्क"
   ],
   "浅色": [
     "淺色",
-    "Light"
+    "Light",
+    "लाइट"
   ],
   "+ 导入音频": [
     "+ 匯入音訊",
-    "+ Import audio"
+    "+ Import audio",
+    "+ ऑडियो जोड़ें"
   ],
   "文件缺失": [
     "檔案遺失",
+    "Missing file",
     "Missing file"
   ],
   "可连续导入多段音频，分别试听和删除。": [
     "可連續匯入多段音訊，分別試聽和刪除。",
+    "Import multiple sounds, preview and remove them individually.",
     "Import multiple sounds, preview and remove them individually."
   ],
   "最多保留 1000 段自定义提示音。": [
     "最多保留 1000 段自訂提示音。",
+    "You can keep up to 1,000 custom sounds.",
     "You can keep up to 1,000 custom sounds."
   ],
   "已删除提示音，使用它的计划已改为静音。": [
     "已刪除提示音，使用它的計畫已改為靜音。",
+    "Sound removed. Plans using it are now silent.",
     "Sound removed. Plans using it are now silent."
   ],
   "请等待音频导入完成后，再导入备份。": [
     "請等待音訊匯入完成後，再匯入備份。",
+    "Wait for audio import to finish before restoring a backup.",
     "Wait for audio import to finish before restoring a backup."
   ],
   "导入失败，当前计划未更改：{error}": [
     "匯入失敗，目前計畫未變更：{error}",
+    "Import failed. Your current plans were not changed: {error}",
     "Import failed. Your current plans were not changed: {error}"
   ],
-  "无法更新 Windows 的启动许可，请在任务管理器中启用 Timoa。": [
-    "無法更新 Windows 的啟動許可，請在工作管理員中啟用 Timoa。",
-    "Unable to update Windows startup approval. Enable Timoa in Task Manager."
+  "无法更新 Windows 的启动许可，请在任务管理器中启用 Mono。": [
+    "無法更新 Windows 的啟動許可，請在工作管理員中啟用 Mono。",
+    "Unable to update Windows startup approval. Enable Mono in Task Manager.",
+    "Unable to update Windows startup approval. Enable Mono in Task Manager."
   ],
   "更多设置": [
     "更多設定",
+    "More settings",
     "More settings"
   ],
   "上一周": [
     "上一週",
+    "Previous week",
     "Previous week"
   ],
   "下一周": [
     "下一週",
+    "Next week",
     "Next week"
   ],
   "单一专注": [
     "單一專注",
-    "Single focus"
+    "Single focus",
+    "एकल ध्यान"
   ],
   "正计时": [
     "正計時",
-    "Stopwatch"
+    "Stopwatch",
+    "स्टॉपवॉच"
   ],
   "停止试听": [
     "停止試聽",
+    "Stop preview",
     "Stop preview"
   ],
   "开启后，首页的大数字会直接倒计时，并提供暂停、重置和移除按钮；下方“我的计时”列表会隐藏。": [
     "開啟後，首頁的大數字會直接倒數計時，並提供暫停、重設和移除按鈕；下方「我的計時」清單會隱藏。",
+    "Count down directly in the large timer on the home page, with Pause, Reset and Remove controls. The My timers list below will be hidden.",
     "Count down directly in the large timer on the home page, with Pause, Reset and Remove controls. The My timers list below will be hidden."
   ],
   "将设置和倒计时合并到上方专注卡片，隐藏“我的计时”。已有的其他计时仍会正常提醒。": [
     "將設定和倒數計時合併到上方專注卡片，隱藏「我的計時」。既有的其他計時仍會正常提醒。",
+    "Combine setup and countdown in the focus card and hide My timers. Other existing timers will still notify you.",
     "Combine setup and countdown in the focus card and hide My timers. Other existing timers will still notify you."
   ],
   "开启后，在顶部导航中显示正计时。": [
     "開啟後，在頂部導覽中顯示正計時。",
+    "Show Stopwatch in the top navigation.",
     "Show Stopwatch in the top navigation."
   ],
   "精简模式": [
     "精簡模式",
+    "Mini mode",
     "Mini mode"
   ],
   "返回完整窗口": [
     "返回完整視窗",
+    "Open full window",
     "Open full window"
   ],
   "最小化": [
     "最小化",
+    "Minimize",
     "Minimize"
   ],
   "还原窗口": [
     "還原視窗",
+    "Restore window",
     "Restore window"
   ],
   "最大化": [
     "最大化",
+    "Maximize",
     "Maximize"
   ],
   "开始正计时": [
     "開始正計時",
+    "Start",
     "Start"
   ],
   "完成本轮": [
     "完成本輪",
+    "Finish",
     "Finish"
   ],
   "从零开始，记录这一段专注。": [
     "從零開始，記錄這一段專注。",
+    "Start from zero and make time for focus.",
     "Start from zero and make time for focus."
   ],
   "完成本轮后计入总专注时长；重置不计入。退出软件后保留时长，下次打开时暂停。": [
     "完成本輪後計入總專注時長；重置不計入。退出軟體後保留時長，下次開啟時暫停。",
+    "Finish to add this session to total focus time. Reset discards it. Elapsed time is kept when you exit and restored paused.",
     "Finish to add this session to total focus time. Reset discards it. Elapsed time is kept when you exit and restored paused."
   ],
   "尚未开始": [
     "尚未開始",
+    "Not started",
     "Not started"
   ],
   " · 共 {} 项提醒": [
     " · 共 {} 項提醒",
+    " · {} reminders in total",
     " · {} reminders in total"
   ],
   "结束": [
     "結束",
+    "Ends",
     "Ends"
   ],
   "下一轮": [
     "下一輪",
+    "Next round",
     "Next round"
   ],
   "自动循环倒计时": [
     "自動循環倒計時",
-    "Loop countdowns"
+    "Loop countdowns",
+    "ऑटो-लूप टाइमर"
   ],
   "循环间隔": [
     "循環間隔",
-    "Loop interval"
+    "Loop interval",
+    "लूप अंतराल"
   ],
   "00:00 时，1 秒后关闭提醒并开始下一轮。": [
     "00:00 時，1 秒後關閉提醒並開始下一輪。",
+    "At 00:00, close the reminder and restart after 1 second.",
     "At 00:00, close the reminder and restart after 1 second."
   ],
   "滑动选择时长": [
     "滑動選擇時長",
+    "Scroll to set duration",
     "Scroll to set duration"
   ],
   "下一轮快捷时长": [
     "下一輪快捷時長",
+    "Next round presets",
     "Next round presets"
   ],
   "我知道了": [
     "我知道了",
-    "Got it"
+    "Got it",
+    "ठीक है"
   ],
   "每日专注": [
     "每日專注",
+    "Daily focus",
     "Daily focus"
   ],
   "24 小时分布": [
     "24 小時分布",
+    "Focus by hour",
     "Focus by hour"
   ],
   "单位：分钟": [
     "單位：分鐘",
+    "Minutes",
     "Minutes"
   ],
   "轮完成": [
     "輪完成",
+    "rounds completed",
     "rounds completed"
   ],
   "完成一轮专注后，就会留下记录。": [
     "完成一輪專注後，就會留下記錄。",
+    "Finish a focus round to see your record here.",
     "Finish a focus round to see your record here."
   ],
   "最专注的时段": [
     "最專注的時段",
+    "Most focused hour",
     "Most focused hour"
   ],
   "打开后，首页只留下一个大计时器。开始、暂停、继续都在这里操作，下面的计时列表会收起来。": [
     "開啟後，首頁只留下一個大計時器。開始、暫停、繼續都在這裡操作，下方的計時清單會收起來。",
+    "Keep one large timer on the home page. Start, pause and resume here; the timer list below is hidden.",
     "Keep one large timer on the home page. Start, pause and resume here; the timer list below is hidden."
   ],
   "打开后，这一轮结束就会自动再来一轮，时长不变。想停下来，可以点暂停、移除，或者关掉这个开关。": [
     "開啟後，這一輪結束就會自動再來一輪，時長不變。想停下來，可以點暫停、移除，或關掉這個開關。",
+    "Automatically start another round of the same length when this one ends. To stop, pause or remove the timer, or turn this off.",
     "Automatically start another round of the same length when this one ends. To stop, pause or remove the timer, or turn this off."
   ],
   "这是两轮之间休息多久。比如 00:03，就是等 3 秒再开始。最多 60 分钟；设成 00:00 也会等 1 秒，并关掉上一轮提醒。": [
     "這是兩輪之間休息多久。例如 00:03，就是等 3 秒再開始。最多 60 分鐘；設成 00:00 也會等 1 秒，並關掉上一輪提醒。",
+    "Choose the break between rounds. 00:03 means wait 3 seconds, up to 60 minutes. 00:00 still waits 1 second. The previous reminder closes when the next round starts.",
     "Choose the break between rounds. 00:03 means wait 3 seconds, up to 60 minutes. 00:00 still waits 1 second. The previous reminder closes when the next round starts."
   ],
   "把这三个时间设成你常用的时长。倒计时结束后，点提醒窗口里的一个，就会按这个时长开始新一轮；“再来一轮”则沿用上一轮时长。": [
     "把這三個時間設成你常用的時長。倒數計時結束後，點提醒視窗裡的一個，就會按這個時長開始新一輪；「再來一輪」則沿用上一輪時長。",
+    "Set three lengths you use often. When a countdown ends, pick one in the reminder to start a new round of that length. Another round repeats the previous length.",
     "Set three lengths you use often. When a countdown ends, pick one in the reminder to start a new round of that length. Another round repeats the previous length."
   ],
   "最近使用": [
     "最近使用",
+    "Recent names",
     "Recent names"
   ],
   "删除名称": [
     "刪除名稱",
+    "Delete name",
     "Delete name"
   ],
   "整点报时": [
     "整點報時",
-    "Hourly chime"
+    "Hourly chime",
+    "प्रति घंटा घंटी"
   ],
   "半点报时": [
     "半點報時",
-    "Half-hour chime"
+    "Half-hour chime",
+    "आधे घंटे की घंटी"
   ],
   "打开后，软件运行时，每到 8:00、9:00 这样的整点，就会弹窗并播放默认提示音。默认提示音选了静音时，只弹窗。": [
     "開啟後，軟體執行時，每到 8:00、9:00 這樣的整點，就會彈窗並播放預設提示音。預設提示音選了靜音時，只彈窗。",
-    "While Timoa is running, show a reminder and play the default sound at each full hour, such as 8:00 or 9:00. If the default sound is Silent, only the reminder appears."
+    "While Mono is running, show a reminder and play the default sound at each full hour, such as 8:00 or 9:00. If the default sound is Silent, only the reminder appears.",
+    "While Mono is running, show a reminder and play the default sound at each full hour, such as 8:00 or 9:00. If the default sound is Silent, only the reminder appears."
   ],
   "打开后，软件运行时，每到 8:30、9:30 这样的半点，就会弹窗并播放默认提示音。默认提示音选了静音时，只弹窗。": [
     "開啟後，軟體執行時，每到 8:30、9:30 這樣的半點，就會彈窗並播放預設提示音。預設提示音選了靜音時，只彈窗。",
-    "While Timoa is running, show a reminder and play the default sound at each half hour, such as 8:30 or 9:30. If the default sound is Silent, only the reminder appears."
+    "While Mono is running, show a reminder and play the default sound at each half hour, such as 8:30 or 9:30. If the default sound is Silent, only the reminder appears.",
+    "While Mono is running, show a reminder and play the default sound at each half hour, such as 8:30 or 9:30. If the default sound is Silent, only the reminder appears."
   ],
   "主题": [
     "主題",
-    "Theme"
+    "Theme",
+    "थीम"
   ],
   "默认金": [
     "預設金",
+    "Classic gold",
     "Classic gold"
   ],
   "雾蓝": [
     "霧藍",
+    "Mist blue",
     "Mist blue"
   ],
   "青竹": [
     "青竹",
+    "Bamboo",
     "Bamboo"
   ],
   "暮紫": [
     "暮紫",
+    "Dusk violet",
     "Dusk violet"
   ],
   "玫瑰": [
     "玫瑰",
+    "Rose",
     "Rose"
   ],
   "暖橘": [
     "暖橘",
+    "Warm amber",
     "Warm amber"
   ]
 }

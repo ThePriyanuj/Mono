@@ -208,7 +208,7 @@ pub fn sanitize(mut doc: Document) -> Document {
     doc.stopwatch.elapsed_ms = doc.stopwatch.elapsed_ms.min(359_999_000);
     doc.settings.theme = doc.settings.theme.clamp(0, 1);
     doc.settings.color_theme = doc.settings.color_theme.clamp(0, 5);
-    doc.settings.language = doc.settings.language.clamp(0, 2);
+    doc.settings.language = doc.settings.language.clamp(0, 3);
     let mut sound_ids = std::collections::HashSet::new();
     doc.settings.custom_sounds.retain(|s| s.id >= 7 && builtin_sound_index(s.id).is_none() && sound_ids.insert(s.id));
     doc.settings.custom_sounds.truncate(1000);
@@ -252,9 +252,9 @@ fn legacy_timestamp(value: &Value, name: &str) -> Option<i64> {
 pub fn parse(bytes: &[u8]) -> Result<Document, String> {
     if bytes.len() > 5 * 1024 * 1024 { return Err("备份文件超过 5 MB，无法读取。".into()); }
     let bytes = bytes.strip_prefix(&[0xef, 0xbb, 0xbf]).unwrap_or(bytes);
-    let value: Value = serde_json::from_slice(bytes).map_err(|_| "这不是有效的 Timoa 备份文件。")?;
+    let value: Value = serde_json::from_slice(bytes).map_err(|_| "这不是有效的 Mono 备份文件。")?;
     if let Some(format) = field(&value, "format") {
-        if format.as_str() != Some("TIMO.Native.v1") { return Err("无法识别这个文件，请选择 Timoa 导出的 JSON 备份。".into()); }
+        if format.as_str() != Some("TIMO.Native.v1") { return Err("无法识别这个文件，请选择 Mono 导出的 JSON 备份。".into()); }
         if !value.get("settings").is_some_and(Value::is_object)
             || !value.get("alarms").is_some_and(Value::is_array)
             || !value.get("countdowns").is_some_and(Value::is_array) {
@@ -265,7 +265,7 @@ pub fn parse(bytes: &[u8]) -> Result<Document, String> {
     let legacy_settings = field(&value, "Settings").unwrap_or(&value);
     if field(&value, "Alarms").is_none() && field(&value, "RecurringAlarms").is_none()
         && field(legacy_settings, "DefaultSound").is_none() && field(legacy_settings, "LaunchAtStartup").is_none() {
-        return Err("无法识别这个文件，请选择 Timoa 导出的 JSON 备份。".into());
+        return Err("无法识别这个文件，请选择 Mono 导出的 JSON 备份。".into());
     }
     let old_settings = field(&value, "Settings").unwrap_or(&value);
     let mut doc = Document::default();
