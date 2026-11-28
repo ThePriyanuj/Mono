@@ -886,50 +886,51 @@ export component MainWindow inherits Window {
 }
 
 export component MiniWindow inherits Window {
-    title: "Mono"; no-frame: true; always-on-top: true;
-    preferred-width: 170px; preferred-height: 48px;
-    min-width: 140px; min-height: 38px;
-    background: #010101; default-font-family: Typography.body-family;
+    title: "MiniTimer";
+    no-frame: true;
+    always-on-top: true;
+    preferred-width: 170px;
+    preferred-height: 48px;
+    min-width: 140px;
+    min-height: 38px;
     icon: @image-url("../assets/logo.svg");
+    
+    // CRITICAL: #010101 is the transparency key color.
+    // Windows DWM will punch out this exact color to 100% transparent.
+    background: #010101;
+    // State properties
     in property<string> focus-time: "00:25:00";
-    in property<string> focus-label;
-    in property<string> finish-label;
-    in property<string> focus-status;
-    in property<float> progress;
-    in property<bool> is-stopwatch;
     in property<bool> is-paused: false;
-    in property<int> upcoming-count;
-    in property<string> upcoming-text;
+    in property<float> progress: 0.0;
+    
+    // Hourly / Half-hourly chime properties
     in property<bool> chime-active: false;
     in property<string> chime-title: "CHIME";
-    in property<string> chime-time: "18:30";
+    in property<string> chime-time: "18:00";
+    
     callback caption-action(string);
-
+    // Main container: Set background to #010101 for complete see-through,
+    // or #000000 with border for a minimal dark floating pill.
     Rectangle {
-        background: #000000;
-        border-radius: 8px;
-        border-width: 1px;
-        border-color: #222222;
+        background: #010101; // completely transparent background
         width: 100%;
         height: 100%;
-
         WindowMoveArea {
             width: 100%;
             height: 100%;
-
             TouchArea {
                 width: 100%;
                 height: 100%;
                 mouse-cursor: pointer;
-                clicked => {
-                    root.caption-action("click");
-                }
-
+                clicked => { root.caption-action("click"); }
+                // ==========================================
+                // 1. Hourly Chime View (Shown when chime-active == true)
+                // ==========================================
                 if root.chime-active: VerticalLayout {
-                    width: 100%; height: 100%;
+                    width: 100%;
+                    height: 100%;
                     alignment: center;
                     spacing: 2px;
-
                     Text {
                         text: root.chime-title;
                         color: #888888;
@@ -948,13 +949,16 @@ export component MiniWindow inherits Window {
                         vertical-alignment: center;
                     }
                 }
-
+                // ==========================================
+                // 2. Timer Digits View (Shown when chime-active == false)
+                // ==========================================
                 if !root.chime-active: Rectangle {
-                    width: 100%; height: 100%;
-
-                    // Main crisp white timer numbers (dimmed to #888888 when paused, strictly monochrome!)
+                    width: 100%;
+                    height: 100%;
+                    // Crisp white timer numerals (dimmed to #888888 when paused)
                     Text {
-                        width: 100%; height: 100%;
+                        width: 100%;
+                        height: 100%;
                         text: root.focus-time;
                         color: root.is-paused ? #888888 : #ffffff;
                         font-family: "Bahnschrift";
@@ -963,10 +967,10 @@ export component MiniWindow inherits Window {
                         horizontal-alignment: center;
                         vertical-alignment: center;
                     }
-
-                    // Minimal subtle progress bar at bottom (1px white line)
+                    // Optional subtle 2px progress bar at the bottom
                     if root.progress > 0: Rectangle {
-                        x: 0px; y: parent.height - 2px;
+                        x: 0px;
+                        y: parent.height - 2px;
                         width: parent.width * root.progress;
                         height: 2px;
                         background: #ffffff;

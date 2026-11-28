@@ -148,33 +148,44 @@ fn color_ref(color: slint::Color) -> u32 {
     // Windows COLORREF is 0x00BBGGRR, unlike Slint's ARGB representation.
     color.red() as u32 | (color.green() as u32) << 8 | (color.blue() as u32) << 16
 }
-pub fn apply_mini_layered(window: &slint::Window) {
-    let Some(hwnd) = hwnd(window) else { return; };
+pub fn apply_mini_transparent_layered(hwnd: HWND) {
     unsafe {
+        // 1. Remove titlebar, borders, resize handles, and minimize/maximize buttons
         let mut style = GetWindowLongPtrW(hwnd, GWL_STYLE) as u32;
         style &= !(WS_CAPTION | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_SYSMENU | WS_BORDER | WS_DLGFRAME);
         style |= WS_POPUP;
         SetWindowLongPtrW(hwnd, GWL_STYLE, style as _);
-
+        // 2. Add WS_EX_LAYERED (for color keying) and WS_EX_TOOLWINDOW (hide from taskbar)
         let mut ex_style = GetWindowLongPtrW(hwnd, GWL_EXSTYLE) as u32;
         ex_style &= !(WS_EX_WINDOWEDGE | WS_EX_CLIENTEDGE | WS_EX_STATICEDGE | WS_EX_DLGMODALFRAME | WS_EX_APPWINDOW);
         ex_style |= WS_EX_TOOLWINDOW | WS_EX_LAYERED;
         SetWindowLongPtrW(hwnd, GWL_EXSTYLE, ex_style as _);
-
-        // Turn off DWM non-client rendering, borders, shadows, and rounded corners
+        // 3. Disable Windows 11 rounded corners and default DWM drop shadow halos
         let ncrp_disabled: i32 = 1;
-        DwmSetWindowAttribute(hwnd, 2, (&ncrp_disabled as *const i32).cast(), 4);
-        let border_none: u32 = 0xFFFFFFFE;
-        DwmSetWindowAttribute(hwnd, 34, (&border_none as *const u32).cast(), 4);
-        let corner_square: i32 = 1;
-        DwmSetWindowAttribute(hwnd, 33, (&corner_square as *const i32).cast(), 4);
+        DwmSetWindowAttribute(hwnd, 2 /* DWMWA_NCRENDERING_POLICY */, (&ncrp_disabled as *const i32).cast(), 4);
+        let border_none: u32 = 0xFFFFFFFE; // DWMWA_COLOR_NONE
+        DwmSetWindowAttribute(hwnd, 34 /* DWMWA_BORDER_COLOR */, (&border_none as *const u32).cast(), 4);
+        let corner_square: i32 = 1; // DWMWCP_DONOTROUND
+        DwmSetWindowAttribute(hwnd, 33 /* DWMWA_WINDOW_CORNER_PREFERENCE */, (&corner_square as *const i32).cast(), 4);
         let zero_margins = MARGINS { cxLeftWidth: 0, cxRightWidth: 0, cyTopHeight: 0, cyBottomHeight: 0 };
         DwmExtendFrameIntoClientArea(hwnd, &zero_margins);
-
-        SetWindowPos(hwnd, std::ptr::null_mut(), 0, 0, 0, 0,
-            SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        // 4. Update window frame
+        SetWindowPos(
+            hwnd,
+            std::ptr::null_mut(),
+            0, 0, 0, 0,
+            SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE,
+        );
+        // 5. COLOR KEY TRANSPARENCY:
+        // 0x00010101 = COLORREF for RGB(1, 1, 1) (#010101 in Slint).
+        // LWA_COLORKEY tells Windows to make every pixel matching this color 100% transparent.
         SetLayeredWindowAttributes(hwnd, 0x00010101, 0, LWA_COLORKEY);
     }
+}
+
+pub fn apply_mini_layered(window: &slint::Window) {
+    let Some(hwnd) = hwnd(window) else { return; };
+    apply_mini_transparent_layered(hwnd);
 }
 
 pub fn theme_frame(window: &slint::Window, owner: Option<HWND>, palette: FramePalette) {

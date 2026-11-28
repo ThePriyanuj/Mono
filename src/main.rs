@@ -131,9 +131,10 @@ impl App {
             apply_native_theme(&ui, None);
             ui.window().request_redraw();
         }
-        self.mini.global::<Theme>().set_dark(dark); self.mini.global::<Theme>().set_variant(variant);
         native::configure_chrome(self.mini.window(), true);
-        apply_native_theme(&self.mini, None);
+        if let Some(hwnd) = native::hwnd(self.mini.window()) {
+            native::apply_mini_transparent_layered(hwnd);
+        }
         self.mini.window().request_redraw();
         if let Some((ui, _)) = &self.confirm { ui.global::<Theme>().set_dark(dark); ui.global::<Theme>().set_variant(variant); apply_native_theme(ui, None); }
         if let Some(ui) = &self.alert_ui {
@@ -335,33 +336,20 @@ impl App {
                 .or_else(|| self.engine.doc.countdowns.iter().rev().find(|timer| !timer.finished))
         });
         let mini_stopwatch = self.engine.mini_uses_stopwatch();
-        self.mini.set_is_stopwatch(mini_stopwatch);
         if mini_stopwatch {
             self.mini.set_is_paused(!self.engine.doc.stopwatch.running);
             self.mini.set_focus_time(clock_duration(stopwatch_ms, false).into());
-            self.mini.set_focus_label(i18n::t("正计时").into()); self.mini.set_finish_label("".into());
-            self.mini.set_focus_status(i18n::t(if self.engine.doc.stopwatch.running { "进行中" } else if stopwatch_ms > 0 { "已暂停" } else { "尚未开始" }).into());
             self.mini.set_progress(0.);
         } else if let Some(timer) = mini_timer {
             self.mini.set_is_paused(timer.paused);
             let remaining = self.engine.remaining(timer);
             self.mini.set_focus_time(clock_duration(remaining, true).into());
-            self.mini.set_finish_label(if !timer.finished && !timer.paused { finish_label(&self.engine, timer).into() } else { "".into() });
-            self.mini.set_focus_label(if timer.label.is_empty() { i18n::t("专注计时").into() } else { timer.label.clone().into() });
-            self.mini.set_focus_status(i18n::t(if timer.finished { "已完成" } else if timer.paused { "已暂停" } else { "进行中" }).into());
             self.mini.set_progress((1. - remaining as f64 / timer.original_ms.max(1) as f64).clamp(0., 1.) as f32);
         } else {
             self.mini.set_is_paused(true);
             self.mini.set_focus_time(clock_duration(self.engine.doc.settings.focus_duration_seconds * 1000, true).into());
-            self.mini.set_focus_label(i18n::t("专注计时").into()); self.mini.set_finish_label("".into());
-            self.mini.set_focus_status(i18n::t("尚未开始").into()); self.mini.set_progress(0.);
+            self.mini.set_progress(0.);
         }
-        let upcoming = self.engine.upcoming_alarms(now.timestamp(), 1800);
-        self.mini.set_upcoming_count(upcoming.len() as i32);
-        let mut upcoming_text = upcoming.iter().take(2).map(|alarm| format!("{:02}:{:02}  {}", alarm.hour, alarm.minute,
-            if alarm.label.is_empty() { i18n::t("闹钟提醒") } else { &alarm.label })).collect::<Vec<_>>().join(" · ");
-        if upcoming.len() > 2 { upcoming_text.push_str(&i18n::message(&format!(" · 共 {} 项提醒", upcoming.len()))); }
-        self.mini.set_upcoming_text(upcoming_text.into());
         ui.set_import_notice(i18n::message(&self.import_notice).into());
         ui.set_language_index(self.engine.doc.settings.language);
         ui.set_hourly_chime(self.engine.doc.settings.hourly_chime);
@@ -1176,6 +1164,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     ui.global::<SwatchArtwork>().on_render(swatch_artwork::render);
     trace("creating MiniWindow");
     let mini = MiniWindow::new()?;
+    if let Some(hwnd) = native::hwnd(mini.window()) {
+        native::apply_mini_transparent_layered(hwnd);
+    }
     i18n::select(document.settings.language);
     ui.window().set_size(slint::LogicalSize::new(document.settings.width, document.settings.height));
     ui.set_page(document.settings.selected_tab);

@@ -127,6 +127,7 @@ impl Engine {
         self.doc.settings.auto_cycle = enabled;
         if !enabled { self.cycle_waits.clear(); }
     }
+    #[allow(dead_code)]
     pub fn upcoming_alarms(&self, now: i64, seconds: i64) -> Vec<&Alarm> {
         let until = now.saturating_add(seconds.max(0));
         let mut alarms: Vec<_> = self.doc.alarms.iter().filter(|alarm|
