@@ -252,6 +252,10 @@ impl WinitWindowOrNone {
     }
 
     fn set_window_icon(&self, icon: Option<winit::window::Icon>) {
+        if icon.is_none() {
+            #[cfg(target_family = "windows")]
+            return;
+        }
         match self {
             Self::HasWindow { window, .. } => {
                 #[cfg(target_family = "windows")]

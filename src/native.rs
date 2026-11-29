@@ -217,6 +217,76 @@ pub fn initialize_process() {
     unsafe {
         let app_id = wide("PriyanujDas.Mono.Timer.v1");
         let _ = SetCurrentProcessExplicitAppUserModelID(app_id.as_ptr());
+        SHChangeNotify(0x08000000 /* SHCNE_ASSOCCHANGED */, 0 /* SHCNF_IDLIST */, std::ptr::null(), std::ptr::null());
+    }
+}
+
+#[repr(C)]
+struct PROPERTYKEY {
+    fmtid: windows_sys::core::GUID,
+    pid: u32,
+}
+
+#[repr(C)]
+struct PROPVARIANT {
+    vt: u16,
+    w_reserved1: u16,
+    w_reserved2: u16,
+    w_reserved3: u16,
+    pwsz_val: *const u16,
+    padding: [u8; 8],
+}
+
+pub fn set_window_relaunch_properties(hwnd: HWND) {
+    unsafe {
+        let Ok(exe_path) = std::env::current_exe() else { return; };
+        let exe_str = exe_path.to_string_lossy();
+        let icon_resource = format!("{},0", exe_str);
+
+        let app_id_wide = wide("PriyanujDas.Mono.Timer.v1");
+        let exe_wide = wide(&*exe_str);
+        let name_wide = wide("Mono");
+        let icon_wide = wide(&icon_resource);
+
+        let iid_ipropertystore = windows_sys::core::GUID {
+            data1: 0x886d8eeb, data2: 0x8cf2, data3: 0x4446,
+            data4: [0x8d, 0x02, 0xcd, 0xba, 0x1d, 0xbd, 0xcf, 0x99]
+        };
+        let pkey_fmtid = windows_sys::core::GUID {
+            data1: 0x9f4c2855, data2: 0x9f79, data3: 0x4b39,
+            data4: [0xa8, 0xd0, 0xe1, 0xd4, 0x2d, 0xe1, 0xd5, 0xf3]
+        };
+
+        unsafe extern "system" {
+            fn SHGetPropertyStoreForWindow(hwnd: HWND, riid: *const windows_sys::core::GUID, ppv: *mut *mut std::ffi::c_void) -> i32;
+        }
+
+        let mut store_ptr: *mut std::ffi::c_void = std::ptr::null_mut();
+        if SHGetPropertyStoreForWindow(hwnd, &iid_ipropertystore, &mut store_ptr) == 0 && !store_ptr.is_null() {
+            let vtbl = *(store_ptr as *const *const usize);
+            let set_value: unsafe extern "system" fn(*mut std::ffi::c_void, *const PROPERTYKEY, *const PROPVARIANT) -> i32 = std::mem::transmute(*vtbl.add(6));
+            let commit: unsafe extern "system" fn(*mut std::ffi::c_void) -> i32 = std::mem::transmute(*vtbl.add(7));
+            let release: unsafe extern "system" fn(*mut std::ffi::c_void) -> u32 = std::mem::transmute(*vtbl.add(2));
+
+            let set_str = |pid: u32, wstr: &[u16]| {
+                let key = PROPERTYKEY { fmtid: pkey_fmtid, pid };
+                let var = PROPVARIANT {
+                    vt: 31, // VT_LPWSTR
+                    w_reserved1: 0, w_reserved2: 0, w_reserved3: 0,
+                    pwsz_val: wstr.as_ptr(),
+                    padding: [0; 8],
+                };
+                set_value(store_ptr, &key, &var);
+            };
+
+            set_str(5, &app_id_wide);    // PKEY_AppUserModel_ID
+            set_str(2, &exe_wide);       // PKEY_AppUserModel_RelaunchCommand
+            set_str(4, &name_wide);      // PKEY_AppUserModel_RelaunchDisplayNameResource
+            set_str(3, &icon_wide);      // PKEY_AppUserModel_RelaunchIconResource
+
+            commit(store_ptr);
+            release(store_ptr);
+        }
     }
 }
 
@@ -243,6 +313,7 @@ pub fn set_window_icon(hwnd: HWND) {
             SendMessageW(hwnd, WM_SETICON, ICON_SMALL as _, icon_small as _);
             SetClassLongPtrW(hwnd, -34 /* GCLP_HICONSM */, icon_small as _);
         }
+        set_window_relaunch_properties(hwnd);
     }
 }
 
@@ -307,6 +378,17 @@ unsafe extern "system" fn frame_proc(hwnd: HWND, message: u32, w: WPARAM, l: LPA
                 return 1;
             }
             return CallWindowProcW(Some(original), hwnd, message, w, l);
+        }
+        if message == WM_GETICON {
+            let cx = if w == ICON_BIG as WPARAM { GetSystemMetrics(SM_CXICON) } else { GetSystemMetrics(SM_CXSMICON) };
+            let cy = if w == ICON_BIG as WPARAM { GetSystemMetrics(SM_CYICON) } else { GetSystemMetrics(SM_CYSMICON) };
+            let icon = LoadImageW(GetModuleHandleW(std::ptr::null()), 1usize as _, IMAGE_ICON, cx, cy, LR_SHARED);
+            if !icon.is_null() {
+                return icon as LRESULT;
+            }
+        }
+        if message == WM_SETICON && l == 0 {
+            return 0;
         }
         if message == WM_ERASEBKGND {
             return 1;
