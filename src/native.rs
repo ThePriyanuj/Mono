@@ -213,20 +213,35 @@ pub fn theme_frame(window: &slint::Window, owner: Option<HWND>, palette: FramePa
         if let Some(owner) = owner { SetWindowLongPtrW(hwnd, GWLP_HWNDPARENT, owner as _); }
     }
 }
+pub fn initialize_process() {
+    unsafe {
+        let app_id = wide("PriyanujDas.Mono.Timer.v1");
+        let _ = SetCurrentProcessExplicitAppUserModelID(app_id.as_ptr());
+    }
+}
+
 pub fn set_window_icon(hwnd: HWND) {
     unsafe {
         let instance = GetModuleHandleW(std::ptr::null());
         let cx_big = GetSystemMetrics(SM_CXICON);
         let cy_big = GetSystemMetrics(SM_CYICON);
-        let icon_big = LoadImageW(instance, 1usize as _, IMAGE_ICON, cx_big, cy_big, LR_SHARED);
+        let mut icon_big = LoadImageW(instance, 1usize as _, IMAGE_ICON, cx_big, cy_big, LR_SHARED);
+        if icon_big.is_null() {
+            icon_big = LoadIconW(std::ptr::null_mut(), IDI_APPLICATION);
+        }
         if !icon_big.is_null() {
             SendMessageW(hwnd, WM_SETICON, ICON_BIG as _, icon_big as _);
+            SetClassLongPtrW(hwnd, -14 /* GCLP_HICON */, icon_big as _);
         }
         let cx_sm = GetSystemMetrics(SM_CXSMICON);
         let cy_sm = GetSystemMetrics(SM_CYSMICON);
-        let icon_small = LoadImageW(instance, 1usize as _, IMAGE_ICON, cx_sm, cy_sm, LR_SHARED);
+        let mut icon_small = LoadImageW(instance, 1usize as _, IMAGE_ICON, cx_sm, cy_sm, LR_SHARED);
+        if icon_small.is_null() {
+            icon_small = icon_big;
+        }
         if !icon_small.is_null() {
             SendMessageW(hwnd, WM_SETICON, ICON_SMALL as _, icon_small as _);
+            SetClassLongPtrW(hwnd, -34 /* GCLP_HICONSM */, icon_small as _);
         }
     }
 }
@@ -257,6 +272,10 @@ pub fn configure_chrome(window: &slint::Window, mini: bool) {
         SetWindowLongPtrW(hwnd, GWLP_WNDPROC, frame_proc as *const () as _);
         if !mini {
             set_window_icon(hwnd);
+            let mut ex_style = GetWindowLongPtrW(hwnd, GWL_EXSTYLE) as u32;
+            ex_style &= !WS_EX_TOOLWINDOW;
+            ex_style |= WS_EX_APPWINDOW;
+            SetWindowLongPtrW(hwnd, GWL_EXSTYLE, ex_style as _);
             let mut style = GetWindowLongPtrW(hwnd, GWL_STYLE) as u32;
             style |= WS_CAPTION | WS_THICKFRAME | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX;
             SetWindowLongPtrW(hwnd, GWL_STYLE, style as _);

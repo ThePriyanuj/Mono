@@ -200,7 +200,12 @@ impl App {
             native::show(self.mini.window());
             native::apply_mini_layered(self.mini.window());
         }
-        else if let Some(ui) = self.ui.upgrade() { native::show(ui.window()); }
+        else if let Some(ui) = self.ui.upgrade() {
+            native::show(ui.window());
+            if let Some(hwnd) = native::hwnd(ui.window()) {
+                native::set_window_icon(hwnd);
+            }
+        }
         self.apply_theme();
     }
     fn hide_current_window(&mut self) {
@@ -1181,6 +1186,7 @@ fn trace(_msg: &str) {}
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     trace("run() called");
+    native::initialize_process();
     let startup = std::env::args().any(|s| s == "--startup");
     let claim = native::Instance::claim(!startup);
     trace(&format!("claim ok: {}", claim.is_ok()));
@@ -1235,7 +1241,12 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     app.borrow_mut().commit();
     let (native_sender, native_receiver) = mpsc::channel();
     let bridge = Rc::new(RefCell::new(native::Bridge::new(native_sender).map_err(std::io::Error::other)?));
-    if !startup { ui.show()?; }
+    if !startup {
+        ui.show()?;
+        if let Some(hwnd) = native::hwnd(ui.window()) {
+            native::set_window_icon(hwnd);
+        }
+    }
     for delay in [0, 60, 180] {
         let weak = Rc::downgrade(&app);
         slint::Timer::single_shot(Duration::from_millis(delay), move || { if let Some(app) = weak.upgrade() { app.borrow().apply_theme(); } });
